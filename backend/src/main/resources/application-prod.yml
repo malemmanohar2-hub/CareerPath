@@ -1,0 +1,61 @@
+# Production profile: activated with SPRING_PROFILES_ACTIVE=prod (docker-compose.yml sets it).
+# Only values that DIFFER from application.yml (or harden it) are listed here.
+# Already set in application.yml and intentionally not repeated:
+#   management.endpoints.web.exposure.include=health, multipart limits (5MB file / 6MB request),
+#   ddl-auto=none, open-in-view=false, flyway enabled.
+
+server:
+  # Behind Caddy: trust X-Forwarded-For/-Proto so request.getRemoteAddr() is the real client
+  # (used by the login rate limiter and the audit log) and redirects/cookies see https.
+  # Safe because the backend port is never published; only the proxy can reach it.
+  forward-headers-strategy: framework
+  # Finish in-flight requests on "docker stop" instead of cutting them off.
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+  servlet:
+    session:
+      cookie:
+        secure: true
+  tomcat:
+    # Let Tomcat read and discard an oversize upload so the client gets a clean error instead of a reset connection.
+    max-swallow-size: 8MB
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  jpa:
+    show-sql: false
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 20000      # ms to wait for a free connection before failing
+      max-lifetime: 1500000          # 25 min: recycle connections well before MySQL/proxies drop idle ones
+      idle-timeout: 600000           # 10 min
+
+campushire:
+  cookie:
+    # Same variable as application.yml, but secure unless explicitly overridden.
+    secure: ${COOKIE_SECURE:true}
+  mail:
+    # Hard-wired in production: emails must really be sent, never just printed to the log.
+    dev-console: false
+  demo:
+    # Hard-wired in production: no demo accounts or sample data.
+    enabled: false
+
+management:
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+
+logging:
+  level:
+    root: WARN
+    com.campushire: INFO
+    org.flywaydb: INFO               # shows which migrations ran at startup
+    org.springframework.boot.web.embedded.tomcat.TomcatWebServer: INFO   # "Tomcat started on port 8085"

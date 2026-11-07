@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#14223d" />
+    <meta name="color-scheme" content="light dark" />
+    <title>You are offline - CampusHire</title>
+    <style>
+      :root { --bg: #f5f7fb; --card: #ffffff; --text: #1e293b; --muted: #64748b; --navy: #14223d; --sky: #2b8fe0; --line: #e2e8f0; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #0b1220; --card: #101a2e; --text: #e2e8f0; --muted: #8b9bb4; --navy: #f1f5f9; --line: rgba(255, 255, 255, 0.1); }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px;
+        font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--text);
+        background: radial-gradient(900px 480px at 100% -10%, rgba(43, 143, 224, 0.12), transparent 62%), var(--bg);
+      }
+      main {
+        width: 100%; max-width: 26rem; padding: 36px 28px; text-align: center;
+        background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+        box-shadow: 0 1px 2px rgba(20, 34, 61, 0.05), 0 18px 40px -16px rgba(20, 34, 61, 0.25);
+      }
+      .logo { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; color: var(--navy); }
+      .logo b { color: var(--sky); font-weight: 800; }
+      .logo svg { width: 36px; height: 36px; }
+      .icon { display: block; width: 64px; height: 64px; margin: 0 auto 18px; color: var(--sky); }
+      h1 { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.25; color: var(--navy); }
+      p { margin: 0 0 22px; font-size: 0.95rem; line-height: 1.55; color: var(--muted); }
+      button {
+        appearance: none; border: 0; cursor: pointer; padding: 12px 26px; border-radius: 12px;
+        font: inherit; font-weight: 600; color: #fff; background: linear-gradient(180deg, #2f4d86, #1d3055);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); transition: box-shadow 0.15s, filter 0.15s;
+      }
+      button:hover { box-shadow: 0 10px 30px -8px rgba(43, 143, 224, 0.45); filter: brightness(1.1); }
+      button:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+      small { display: block; margin-top: 18px; font-size: 0.78rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main role="main">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#14223d" /><path d="M8 20.5 16 9l8 11.5h-5.2L16 16.6 13.2 20.5z" fill="#2b8fe0" /><rect x="9" y="22" width="14" height="2.4" rx="1.2" fill="#fff" /></svg>
+        <span>Campus<b>Hire</b></span>
+      </div>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 8.8a15 15 0 0 1 20 0" /><path d="M5 12.6a10 10 0 0 1 14 0" /><path d="M8.5 16.2a5 5 0 0 1 7 0" /><path d="M12 20h.01" /><path d="M3 3l18 18" />
+      </svg>
+      <h1>You are offline</h1>
+      <p>CampusHire needs an internet connection to load your jobs, interviews and offers. Check your connection, then try again.</p>
+      <button type="button" id="retry">Retry</button>
+      <small>Your work is safe. Nothing is lost while you are offline.</small>
+    </main>
+    <script src="/offline.js" defer></script>
+  </body>
+</html>

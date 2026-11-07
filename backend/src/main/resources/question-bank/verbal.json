@@ -1,0 +1,674 @@
+[
+  {
+    "id": "VB-001",
+    "topic": "Verbal Ability",
+    "subtopic": "Reading Comprehension",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Read the passage and answer the question that follows.\n\nPassage:\nCities that expanded their bus networks without redesigning routes often saw ridership stagnate. Planners in one mid-sized city tried a different approach. Instead of adding buses to every line, they cut the number of routes, increased the frequency of the remaining ones, and spaced the stops further apart. Complaints rose at first, because some residents now had to walk farther to reach a stop. Within two years, however, ridership grew by almost a fifth. Buses on the main corridors arrived every ten minutes, so passengers no longer needed to consult a timetable. The planners concluded that predictability mattered more to riders than proximity.\n\nQuestion: Which of the following best states the central point of the passage?",
+    "options": [
+      {
+        "label": "Fewer routes with frequent, predictable service can attract more riders than wide coverage with infrequent buses.",
+        "correct": true
+      },
+      {
+        "label": "Reducing the walking distance to stops is the key to raising bus ridership.",
+        "correct": false
+      },
+      {
+        "label": "Public complaints are a reliable early sign that a transport reform will fail.",
+        "correct": false
+      },
+      {
+        "label": "Cities should stop expanding their bus networks altogether.",
+        "correct": false
+      }
+    ],
+    "explanation": "The city cut routes, raised frequency and widened stop spacing, and ridership rose because service became predictable. Options 2-4 contradict or go beyond the passage (the planners found predictability mattered more than proximity; complaints did not predict failure)."
+  },
+  {
+    "id": "VB-002",
+    "topic": "Verbal Ability",
+    "subtopic": "Reading Comprehension",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Read the passage and answer the question that follows.\n\nPassage:\nCities that expanded their bus networks without redesigning routes often saw ridership stagnate. Planners in one mid-sized city tried a different approach. Instead of adding buses to every line, they cut the number of routes, increased the frequency of the remaining ones, and spaced the stops further apart. Complaints rose at first, because some residents now had to walk farther to reach a stop. Within two years, however, ridership grew by almost a fifth. Buses on the main corridors arrived every ten minutes, so passengers no longer needed to consult a timetable. The planners concluded that predictability mattered more to riders than proximity.\n\nQuestion: Which of the following statements is directly supported by the passage?",
+    "options": [
+      {
+        "label": "The city bought many additional buses to raise the frequency of service.",
+        "correct": false
+      },
+      {
+        "label": "Complaints continued to rise throughout the two years.",
+        "correct": false
+      },
+      {
+        "label": "Some residents initially had to walk farther to reach a bus stop.",
+        "correct": true
+      },
+      {
+        "label": "Ridership rose by more than a fifth.",
+        "correct": false
+      }
+    ],
+    "explanation": "The passage says complaints rose at first because some residents now had to walk farther. It says the city did NOT add buses to every line, gives no complaint trend after the first stage, and says ridership grew by 'almost' a fifth, not more."
+  },
+  {
+    "id": "VB-003",
+    "topic": "Verbal Ability",
+    "subtopic": "Reading Comprehension",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Read the passage and answer the question that follows.\n\nPassage:\nCities that expanded their bus networks without redesigning routes often saw ridership stagnate. Planners in one mid-sized city tried a different approach. Instead of adding buses to every line, they cut the number of routes, increased the frequency of the remaining ones, and spaced the stops further apart. Complaints rose at first, because some residents now had to walk farther to reach a stop. Within two years, however, ridership grew by almost a fifth. Buses on the main corridors arrived every ten minutes, so passengers no longer needed to consult a timetable. The planners concluded that predictability mattered more to riders than proximity.\n\nQuestion: Which fact from the passage most strongly supports the planners' final conclusion?",
+    "options": [
+      {
+        "label": "Complaints rose at first after the stops were spaced further apart.",
+        "correct": false
+      },
+      {
+        "label": "Other cities that expanded their networks without redesigning routes saw stagnant ridership.",
+        "correct": false
+      },
+      {
+        "label": "The number of routes in the city was reduced.",
+        "correct": false
+      },
+      {
+        "label": "Ridership grew within two years even though some residents had to walk farther to reach a stop.",
+        "correct": true
+      }
+    ],
+    "explanation": "The conclusion is that predictability matters more than proximity. Ridership rising despite longer walks is the evidence for that. The complaints and the route cuts do not show riders preferring predictability, and the other-cities fact is about a different approach."
+  },
+  {
+    "id": "VB-004",
+    "topic": "Verbal Ability",
+    "subtopic": "Reading Comprehension",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Read the passage and answer the question that follows.\n\nPassage:\nFor decades, nutrition studies relied on participants recalling what they had eaten, a method that is cheap but notoriously unreliable. People forget, and many unconsciously underreport foods they regard as unhealthy. Researchers now increasingly supplement such questionnaires with biological markers measured in blood or urine. These markers cannot be shaded by memory or embarrassment, but they are no complete answer either, because they reflect only a handful of nutrients and say nothing about the foods that supplied them. The most credible studies therefore combine both approaches, treating each as a check on the other's weaknesses.\n\nQuestion: The passage is mainly concerned with",
+    "options": [
+      {
+        "label": "arguing that questionnaires should be abandoned in favour of biological markers.",
+        "correct": false
+      },
+      {
+        "label": "showing that neither questionnaires nor biological markers alone is adequate, so the best studies combine them.",
+        "correct": true
+      },
+      {
+        "label": "explaining why people deliberately lie about the foods they eat.",
+        "correct": false
+      },
+      {
+        "label": "proving that biological markers are too expensive for nutrition research.",
+        "correct": false
+      }
+    ],
+    "explanation": "The passage criticises questionnaires, notes the limits of markers, and concludes that credible studies combine both. It does not call for abandoning questionnaires, says underreporting is unconscious, and never discusses the cost of markers."
+  },
+  {
+    "id": "VB-005",
+    "topic": "Verbal Ability",
+    "subtopic": "Reading Comprehension",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Read the passage and answer the question that follows.\n\nPassage:\nFor decades, nutrition studies relied on participants recalling what they had eaten, a method that is cheap but notoriously unreliable. People forget, and many unconsciously underreport foods they regard as unhealthy. Researchers now increasingly supplement such questionnaires with biological markers measured in blood or urine. These markers cannot be shaded by memory or embarrassment, but they are no complete answer either, because they reflect only a handful of nutrients and say nothing about the foods that supplied them. The most credible studies therefore combine both approaches, treating each as a check on the other's weaknesses.\n\nQuestion: Which of the following can be most reasonably inferred from the passage?",
+    "options": [
+      {
+        "label": "A study that used only biological markers could not tell which foods supplied a participant's nutrients.",
+        "correct": true
+      },
+      {
+        "label": "Participants in questionnaire studies deliberately mislead researchers.",
+        "correct": false
+      },
+      {
+        "label": "Biological markers are cheaper to collect than questionnaire responses.",
+        "correct": false
+      },
+      {
+        "label": "Questionnaires have now been completely replaced by biological markers.",
+        "correct": false
+      }
+    ],
+    "explanation": "The passage says markers 'say nothing about the foods that supplied' the nutrients, so markers alone cannot show the food source. Option 2 contradicts 'unconsciously', option 3 contradicts questionnaires being the cheap method, option 4 contradicts 'supplement'."
+  },
+  {
+    "id": "VB-006",
+    "topic": "Verbal Ability",
+    "subtopic": "Reading Comprehension",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Read the passage and answer the question that follows.\n\nPassage:\nFor decades, nutrition studies relied on participants recalling what they had eaten, a method that is cheap but notoriously unreliable. People forget, and many unconsciously underreport foods they regard as unhealthy. Researchers now increasingly supplement such questionnaires with biological markers measured in blood or urine. These markers cannot be shaded by memory or embarrassment, but they are no complete answer either, because they reflect only a handful of nutrients and say nothing about the foods that supplied them. The most credible studies therefore combine both approaches, treating each as a check on the other's weaknesses.\n\nQuestion: The author's overall attitude to the methods used in nutrition research is best described as",
+    "options": [
+      {
+        "label": "dismissive of both methods.",
+        "correct": false
+      },
+      {
+        "label": "strongly partisan towards biological markers.",
+        "correct": false
+      },
+      {
+        "label": "measured, acknowledging the limitations of each method.",
+        "correct": true
+      },
+      {
+        "label": "nostalgic about older questionnaire methods.",
+        "correct": false
+      }
+    ],
+    "explanation": "The author calls questionnaires unreliable but keeps them, notes markers are 'no complete answer', and recommends combining both: a measured, balanced stance. No part of the passage is dismissive, partisan or nostalgic."
+  },
+  {
+    "id": "VB-007",
+    "topic": "Verbal Ability",
+    "subtopic": "Sentence Correction",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "label": "Neither the project lead nor the interns was told about the revised deadline.",
+        "correct": false
+      },
+      {
+        "label": "Neither the project lead nor the interns were told about the revised deadline.",
+        "correct": true
+      },
+      {
+        "label": "Neither the interns nor the project lead were told about the revised deadline.",
+        "correct": false
+      },
+      {
+        "label": "Neither the project lead nor the interns has been told about the revised deadline.",
+        "correct": false
+      }
+    ],
+    "explanation": "With 'neither...nor' the verb agrees with the nearest subject. In the correct sentence the nearest subject is 'the interns' (plural), so 'were'. In the sentence beginning 'Neither the interns nor the project lead' the nearest subject is singular, so 'were' is wrong there."
+  },
+  {
+    "id": "VB-008",
+    "topic": "Verbal Ability",
+    "subtopic": "Sentence Correction",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "label": "The scheme is designed not only to reduce costs but also improving the quality of service.",
+        "correct": false
+      },
+      {
+        "label": "The scheme is designed not only reducing costs but also to improve the quality of service.",
+        "correct": false
+      },
+      {
+        "label": "The scheme is designed to not only reduce costs but also improving the quality of service.",
+        "correct": false
+      },
+      {
+        "label": "The scheme is designed not only to reduce costs but also to improve the quality of service.",
+        "correct": true
+      }
+    ],
+    "explanation": "'Not only...but also' must join parallel forms. 'to reduce' and 'to improve' are parallel infinitives. Each other option pairs an infinitive with an -ing form, so the structures are not parallel."
+  },
+  {
+    "id": "VB-009",
+    "topic": "Verbal Ability",
+    "subtopic": "Sentence Correction",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "label": "Having reviewed the audit report, the committee found the discrepancies obvious.",
+        "correct": true
+      },
+      {
+        "label": "Having reviewed the audit report, the discrepancies were obvious to the committee.",
+        "correct": false
+      },
+      {
+        "label": "Having reviewed the audit report, the committee's findings made the discrepancies obvious.",
+        "correct": false
+      },
+      {
+        "label": "Having reviewed the audit report, obvious discrepancies were found by the committee.",
+        "correct": false
+      }
+    ],
+    "explanation": "A participial phrase must modify the subject of the main clause. Only the committee can have reviewed the report. In the other options the subject is 'discrepancies' or 'findings', so the modifier dangles."
+  },
+  {
+    "id": "VB-010",
+    "topic": "Verbal Ability",
+    "subtopic": "Sentence Correction",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Choose the grammatically correct sentence.",
+    "options": [
+      {
+        "label": "The cooling capacity of the new unit is greater than the old one.",
+        "correct": false
+      },
+      {
+        "label": "The cooling capacity of the new unit is greater than that of the old one.",
+        "correct": true
+      },
+      {
+        "label": "The cooling capacity of the new unit is more greater than that of the old one.",
+        "correct": false
+      },
+      {
+        "label": "The cooling capacity of the new unit is greater from that of the old one.",
+        "correct": false
+      }
+    ],
+    "explanation": "Comparisons must be between like things: capacity with capacity, hence 'than that of the old one'. 'greater than the old one' compares capacity with a unit, 'more greater' is a double comparative, and 'greater from' is the wrong preposition."
+  },
+  {
+    "id": "VB-011",
+    "topic": "Verbal Ability",
+    "subtopic": "Error Spotting",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Find the part of the sentence that contains an error.\n\n(A) The committee, along with (B) its three advisory members, (C) have submitted (D) a joint recommendation to the board.",
+    "options": [
+      {
+        "label": "The committee, along with",
+        "correct": false
+      },
+      {
+        "label": "its three advisory members,",
+        "correct": false
+      },
+      {
+        "label": "have submitted",
+        "correct": true
+      },
+      {
+        "label": "a joint recommendation to the board.",
+        "correct": false
+      }
+    ],
+    "explanation": "'Along with' does not make the subject plural: the subject is the singular 'committee', so the verb should be 'has submitted'. The other parts are correct."
+  },
+  {
+    "id": "VB-012",
+    "topic": "Verbal Ability",
+    "subtopic": "Error Spotting",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Find the part of the sentence that contains an error.\n\n(A) If the committee had been informed earlier, (B) it would approve (C) the proposal (D) before the audit began.",
+    "options": [
+      {
+        "label": "If the committee had been informed earlier,",
+        "correct": false
+      },
+      {
+        "label": "it would approve",
+        "correct": true
+      },
+      {
+        "label": "the proposal",
+        "correct": false
+      },
+      {
+        "label": "before the audit began.",
+        "correct": false
+      }
+    ],
+    "explanation": "A past unreal condition ('had been informed') takes 'would have' + past participle in the result clause: 'it would have approved'. The other parts are correct."
+  },
+  {
+    "id": "VB-013",
+    "topic": "Verbal Ability",
+    "subtopic": "Error Spotting",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Find the part of the sentence that contains an error.\n\n(A) The new manager is widely respected (B) for his fairness, and most employees (C) consider him far (D) preferable than his predecessor.",
+    "options": [
+      {
+        "label": "The new manager is widely respected",
+        "correct": false
+      },
+      {
+        "label": "for his fairness, and most employees",
+        "correct": false
+      },
+      {
+        "label": "consider him far",
+        "correct": false
+      },
+      {
+        "label": "preferable than his predecessor.",
+        "correct": true
+      }
+    ],
+    "explanation": "'Preferable' (like 'prefer') takes 'to', not 'than': 'preferable to his predecessor'. The other parts are correct."
+  },
+  {
+    "id": "VB-014",
+    "topic": "Verbal Ability",
+    "subtopic": "Para Jumbles",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Arrange the following sentences in the most logical order.\n\nP. So the panchayat offered her a spare room in the school building.\nQ. Her neighbours soon started donating their old books as well.\nR. A retired teacher in our village began lending books from her veranda.\nS. The veranda, however, could not hold all the donated books.\n\nWhich sequence gives the correct order?",
+    "options": [
+      {
+        "label": "R-Q-S-P",
+        "correct": true
+      },
+      {
+        "label": "Q-R-S-P",
+        "correct": false
+      },
+      {
+        "label": "R-S-Q-P",
+        "correct": false
+      },
+      {
+        "label": "R-Q-P-S",
+        "correct": false
+      }
+    ],
+    "explanation": "R introduces the teacher ('A retired teacher'); Q uses 'Her' and 'as well'; S needs 'the donated books' from Q and 'however' to turn the story; P begins with 'So', the result of S. Order: R-Q-S-P."
+  },
+  {
+    "id": "VB-015",
+    "topic": "Verbal Ability",
+    "subtopic": "Para Jumbles",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Arrange the following sentences in the most logical order.\n\n1. As the number of customers multiplied, however, maintenance costs and outages began to climb.\n2. Within a month of the move, outages had fallen sharply.\n3. Until recently, the firm stored all its customer records on servers in its own basement.\n4. Management therefore decided to move the records to a cloud provider.\n5. This arrangement worked well while the customer base was small.\n\nWhich sequence gives the correct order?",
+    "options": [
+      {
+        "label": "3-1-5-4-2",
+        "correct": false
+      },
+      {
+        "label": "5-3-1-4-2",
+        "correct": false
+      },
+      {
+        "label": "3-5-1-2-4",
+        "correct": false
+      },
+      {
+        "label": "3-5-1-4-2",
+        "correct": true
+      }
+    ],
+    "explanation": "3 introduces the arrangement; 5 'This arrangement' needs it and sets the small-base stage; 1 'however' reverses it as customers multiply; 4 'therefore' is the response; 2 'the move' needs 4. Order: 3-5-1-4-2."
+  },
+  {
+    "id": "VB-016",
+    "topic": "Verbal Ability",
+    "subtopic": "Para Jumbles",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Arrange the following sentences in the most logical order.\n\nP. The latter, by contrast, was cheaper and quicker, though it would raise output only modestly.\nQ. After weighing these trade-offs, the board approved the cheaper option.\nR. Two proposals were placed before the board: one to build a new plant abroad, the other to expand the existing plant at home.\nS. The former promised higher long-term returns but would need far more capital.\n\nWhich sequence gives the correct order?",
+    "options": [
+      {
+        "label": "S-R-P-Q",
+        "correct": false
+      },
+      {
+        "label": "R-S-Q-P",
+        "correct": false
+      },
+      {
+        "label": "R-S-P-Q",
+        "correct": true
+      },
+      {
+        "label": "P-R-S-Q",
+        "correct": false
+      }
+    ],
+    "explanation": "R introduces the two proposals; S 'The former' and P 'The latter, by contrast' need R, and P's 'by contrast' needs S's description first; Q 'these trade-offs' and 'the cheaper option' need both S and P. Order: R-S-P-Q."
+  },
+  {
+    "id": "VB-017",
+    "topic": "Verbal Ability",
+    "subtopic": "Para Jumbles",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Arrange the following sentences in the most logical order.\n\nP. When this moist air is forced upward, it cools and its vapour condenses into rain.\nQ. As a result, the air above the land rises, leaving an area of low pressure behind.\nR. Cooler, moist air from the ocean then rushes in to fill this gap.\nS. In summer, the land heats up much faster than the neighbouring ocean.\n\nWhich sequence gives the correct order?",
+    "options": [
+      {
+        "label": "S-Q-R-P",
+        "correct": true
+      },
+      {
+        "label": "S-R-Q-P",
+        "correct": false
+      },
+      {
+        "label": "Q-S-R-P",
+        "correct": false
+      },
+      {
+        "label": "S-Q-P-R",
+        "correct": false
+      }
+    ],
+    "explanation": "S states the cause (uneven heating); Q 'As a result' gives the effect (low pressure); R 'fill this gap' needs the gap from Q; P 'this moist air' needs the moist air from R. Order: S-Q-R-P."
+  },
+  {
+    "id": "VB-018",
+    "topic": "Verbal Ability",
+    "subtopic": "Fill in the Blanks",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Choose the pair of words that best completes the sentence.\n\nFar from being ______ by the setback, the young team grew more ______ with each failed trial.",
+    "options": [
+      {
+        "label": "emboldened / resolute",
+        "correct": false
+      },
+      {
+        "label": "daunted / resolute",
+        "correct": true
+      },
+      {
+        "label": "daunted / tentative",
+        "correct": false
+      },
+      {
+        "label": "emboldened / tentative",
+        "correct": false
+      }
+    ],
+    "explanation": "'Far from being X' means the opposite of X happened. The team grew more determined, so X must be 'daunted' (discouraged) and the second blank 'resolute'. 'Emboldened' and 'tentative' break the logic of the contrast."
+  },
+  {
+    "id": "VB-019",
+    "topic": "Verbal Ability",
+    "subtopic": "Fill in the Blanks",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Choose the pair of words that best completes the sentence.\n\nThe chief executive's remarks, though ostensibly ______, were widely read as a veiled ______ aimed at the rival firm.",
+    "options": [
+      {
+        "label": "conciliatory / threat",
+        "correct": true
+      },
+      {
+        "label": "hostile / threat",
+        "correct": false
+      },
+      {
+        "label": "placatory / apology",
+        "correct": false
+      },
+      {
+        "label": "courteous / invitation",
+        "correct": false
+      }
+    ],
+    "explanation": "'Though ostensibly...' signals contrast between the surface tone and the real meaning. Only 'conciliatory' on the surface with a hidden 'threat' underneath gives that contrast and fits 'aimed at the rival firm'. The other pairs show no contrast."
+  },
+  {
+    "id": "VB-020",
+    "topic": "Verbal Ability",
+    "subtopic": "Fill in the Blanks",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Choose the pair of words that best completes the sentence.\n\nThe heavy rains ______ the harvest badly, and the government's relief measures had little ______ on the farmers' distress.",
+    "options": [
+      {
+        "label": "effected / affect",
+        "correct": false
+      },
+      {
+        "label": "effected / effect",
+        "correct": false
+      },
+      {
+        "label": "affected / affect",
+        "correct": false
+      },
+      {
+        "label": "affected / effect",
+        "correct": true
+      }
+    ],
+    "explanation": "'Affect' (verb) means to influence, so the rains 'affected' the harvest; 'effected' means 'brought about'. 'Little ____ on' needs the noun 'effect' (a result). Hence 'affected / effect'."
+  },
+  {
+    "id": "VB-021",
+    "topic": "Verbal Ability",
+    "subtopic": "Vocabulary in Context",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Choose the word or phrase closest in meaning to 'obdurate' as used in the sentence.\n\n'Despite repeated appeals from the staff, the director remained obdurate and refused to reconsider the transfer orders.'",
+    "options": [
+      {
+        "label": "openly hostile",
+        "correct": false
+      },
+      {
+        "label": "quietly resentful",
+        "correct": false
+      },
+      {
+        "label": "stubbornly unyielding",
+        "correct": true
+      },
+      {
+        "label": "politely evasive",
+        "correct": false
+      }
+    ],
+    "explanation": "'Obdurate' means stubbornly refusing to change one's mind or course; the context (refused to reconsider despite appeals) confirms this. The other options describe attitudes the sentence does not state."
+  },
+  {
+    "id": "VB-022",
+    "topic": "Verbal Ability",
+    "subtopic": "Vocabulary in Context",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Choose the word most nearly OPPOSITE in meaning to 'sedulous' as used in the sentence.\n\n'The sedulous apprentice rechecked every measurement twice before cutting the glass.'",
+    "options": [
+      {
+        "label": "painstaking",
+        "correct": false
+      },
+      {
+        "label": "exacting",
+        "correct": false
+      },
+      {
+        "label": "conscientious",
+        "correct": false
+      },
+      {
+        "label": "slothful",
+        "correct": true
+      }
+    ],
+    "explanation": "'Sedulous' means diligent and persevering, as the rechecking shows. 'Slothful' (lazy, idle) is its opposite. 'Painstaking', 'exacting' and 'conscientious' are all close in meaning to 'sedulous'."
+  },
+  {
+    "id": "VB-023",
+    "topic": "Verbal Ability",
+    "subtopic": "Idioms and Usage",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Read the sentence and choose the best meaning of the idiom in quotation marks.\n\n'Faced with years of legal wrangling over the market site, the mayor cut the Gordian knot by relocating the market overnight.'\n\nIn this sentence, 'cut the Gordian knot' means",
+    "options": [
+      {
+        "label": "made the problem more tangled through hasty decisions",
+        "correct": false
+      },
+      {
+        "label": "solved a seemingly impossible problem with one bold, direct stroke",
+        "correct": true
+      },
+      {
+        "label": "postponed the decision until all parties were consulted",
+        "correct": false
+      },
+      {
+        "label": "followed the legal process patiently to its end",
+        "correct": false
+      }
+    ],
+    "explanation": "To 'cut the Gordian knot' is to solve an apparently intractable problem by a decisive, direct action instead of the conventional route. The mayor ended years of wrangling by an overnight move, which matches the first option."
+  },
+  {
+    "id": "VB-024",
+    "topic": "Verbal Ability",
+    "subtopic": "Idioms and Usage",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Which of the following sentences uses the idiom 'at the eleventh hour' correctly?",
+    "options": [
+      {
+        "label": "The bridge was inaugurated at the eleventh hour, a full month ahead of schedule.",
+        "correct": false
+      },
+      {
+        "label": "At the eleventh hour, the team calmly finished the whole project weeks in advance.",
+        "correct": false
+      },
+      {
+        "label": "The sponsors withdrew at the eleventh hour, leaving the organisers almost no time to find replacements.",
+        "correct": true
+      },
+      {
+        "label": "He booked his tickets at the eleventh hour, three months before the trip.",
+        "correct": false
+      }
+    ],
+    "explanation": "'At the eleventh hour' means at the last possible moment. Only the sponsors' withdrawal leaves almost no time. The other options describe events that happened well ahead of time, which contradicts the idiom."
+  }
+]

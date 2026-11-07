@@ -1,0 +1,162 @@
+# CampusHire production stack: MySQL + Spring Boot backend + Caddy (HTTPS, static SPA, /api proxy).
+#
+#   cp .env.production.example .env      # then edit .env (see comments inside)
+#   docker compose up -d --build
+#
+# Only the "web" service publishes ports (80/443). The database and the backend are reachable only
+# from inside the private "campushire" network.
+# Full guide: docs/DEPLOYMENT.md
+
+# Fixed project name => volumes are always called campushire_db_data, campushire_storage, ...
+# (the backup scripts rely on this, whatever the folder is called).
+name: campushire
+
+# Keep container logs from filling the disk.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+00:00
+      - --innodb-buffer-pool-size=256M
+      - --performance-schema=OFF
+    environment:
+      # These only take effect the FIRST time the db_data volume is created.
+      # Changing them later in .env does NOT change the existing database users (see docs/DEPLOYMENT.md).
+      MYSQL_DATABASE: campushire
+      MYSQL_USER: "${MYSQL_USER:-campushire_app}"
+      MYSQL_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks:
+      - campushire
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: "${DB_MEM_LIMIT:-640m}"
+    logging: *default-logging
+
+  backend:
+    build:
+      context: ./backend
+    image: campushire-backend:latest
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      JAVA_OPTS: "${BACKEND_JAVA_OPTS:--XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError}"
+
+      # Database (DB_PASSWORD is derived from MYSQL_PASSWORD: one source of truth)
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: campushire
+      DB_USER: "${MYSQL_USER:-campushire_app}"
+      DB_PASSWORD: "${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}"
+
+      # Security
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET in .env (openssl rand -base64 48)}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-true}"
+
+      # First admin account (only created when no admin exists yet; remove ADMIN_PASSWORD from .env afterwards)
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      ADMIN_NAME: "${ADMIN_NAME:-Placement Officer}"
+
+      # Public URL (no trailing slash). CORS is not needed in production (same origin) but must match.
+      FRONTEND_URL: "${FRONTEND_URL:?Set FRONTEND_URL in .env (https://your-domain)}"
+      CORS_ORIGINS: "${CORS_ORIGINS:-${FRONTEND_URL}}"
+
+      # Email
+      MAIL_HOST: "${MAIL_HOST:?Set MAIL_HOST in .env}"
+      MAIL_PORT: "${MAIL_PORT:-587}"
+      MAIL_USERNAME: "${MAIL_USERNAME:?Set MAIL_USERNAME in .env}"
+      MAIL_PASSWORD: "${MAIL_PASSWORD:?Set MAIL_PASSWORD in .env}"
+      MAIL_FROM: "${MAIL_FROM:-CampusHire <no-reply@campushire.local>}"
+      MAIL_DEV_CONSOLE: "false"   # fixed: must never be on in production
+
+      # Optional AI assistant (empty = BASIC mode: built-in answers, nothing leaves the server)
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      CAMPUSHIRE_AI_MODEL: "${CAMPUSHIRE_AI_MODEL:-claude-opus-5-5}"
+      CAMPUSHIRE_AI_MAX_TOKENS: "${CAMPUSHIRE_AI_MAX_TOKENS:-2000}"
+      CAMPUSHIRE_AI_EFFORT: "${CAMPUSHIRE_AI_EFFORT:-low}"
+
+      # Files and misc
+      STORAGE_ROOT: /data/storage
+      APP_TIMEZONE: "${APP_TIMEZONE:-Asia/Kolkata}"
+      DEMO_DATA: "false"          # fixed: demo accounts must never exist in production
+    volumes:
+      - storage:/data/storage
+    # Everything the app writes goes to the storage volume or /tmp, so the container filesystem can be read-only
+    # (Tomcat's work dir, multipart uploads and Apache POI temp files all use java.io.tmpdir = /tmp).
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - campushire
+    deploy:
+      resources:
+        limits:
+          memory: "${BACKEND_MEM_LIMIT:-896m}"
+    logging: *default-logging
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: campushire-web:latest
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    environment:
+      SITE_ADDRESS: "${SITE_ADDRESS:?Set SITE_ADDRESS in .env (your domain name)}"
+    volumes:
+      - caddy_data:/data      # certificates: keep this volume or Let's Encrypt limits may be hit
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - campushire
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+    logging: *default-logging
+
+networks:
+  campushire:
+    driver: bridge
+
+volumes:
+  db_data:
+  storage:
+  caddy_data:
+  caddy_config:

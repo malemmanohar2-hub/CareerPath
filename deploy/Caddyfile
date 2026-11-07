@@ -1,0 +1,82 @@
+# CampusHire web tier: HTTPS, static SPA, and reverse proxy for the API.
+#
+# Environment:
+#   SITE_ADDRESS   the public host name, e.g. placement.college.edu (automatic Let's Encrypt HTTPS),
+#                  or "localhost" / an internal host name for a local or intranet install
+#                  (Caddy then issues certificates from its own internal CA).
+#
+# Browser -> Caddy (80/443) -> /api/*  -> backend:8085   (Spring Boot, never published to the host)
+#                           -> others  -> static files in /srv, falling back to /index.html (SPA routing)
+#
+# The website and the API MUST share one origin: the auth cookies are SameSite=Strict.
+#
+# NOTE: the token __CSP_INLINE_SCRIPT_HASHES__ below is replaced at image build time by
+# deploy/csp-hash.mjs (see frontend/Dockerfile). Do not remove it.
+
+{$SITE_ADDRESS:localhost} {
+
+	encode zstd gzip
+
+	# JSON access log on stdout (view with: docker compose logs -f web).
+	# Caddy redacts Cookie / Authorization / Set-Cookie values from logs by default.
+	log {
+		output stdout
+		format json
+	}
+
+	# Security headers on every response (also overrides what the backend adds, thanks to "defer").
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# Only the app's own scripts/styles/fonts/images; API calls only to itself.
+		# - script-src: 'self' plus the SHA-256 of the tiny inline theme script (injected at build time).
+		# - style-src 'unsafe-inline': React/Recharts set inline style attributes.
+		# - frame-src blob: / img-src blob:: resume and document previews use a blob: URL in an iframe.
+		# - worker-src blob: kept for libraries that spawn blob workers.
+		# - object-src 'self' blob:: Chrome renders a PDF inside an iframe through its PDF viewer, which that directive governs; 'none' would show resume previews blank. Remote plugins stay blocked.
+		Content-Security-Policy "default-src 'self'; script-src 'self' __CSP_INLINE_SCRIPT_HASHES__; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; object-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		-Server
+		defer
+	}
+
+	# The actuator (health, metrics) is for the container health check only: never public.
+	handle /actuator/* {
+		respond "Not found" 404
+	}
+
+	# API: only /api/* ever reaches the backend.
+	handle /api/* {
+		# Resume cap is 5 MB; the backend accepts up to 6 MB per request (multipart overhead).
+		# 7 MB here leaves headroom so the backend produces its own friendly error first.
+		request_body {
+			max_size 7MB
+		}
+		# Caddy adds X-Forwarded-For / -Proto / -Host automatically (the backend runs with
+		# server.forward-headers-strategy=framework so it sees the real client IP and https).
+		reverse_proxy backend:8085 {
+			transport http {
+				dial_timeout 5s
+				response_header_timeout 60s
+			}
+		}
+	}
+
+	# Vite build output: file names contain a content hash, so they can be cached "forever".
+	handle /assets/* {
+		root * /srv
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# Everything else: static files, falling back to index.html for client-side routes (/login, /admin/...).
+	handle {
+		root * /srv
+		# index.html must always be re-fetched so a new release is picked up immediately.
+		header Cache-Control "no-store"
+		try_files {path} /index.html
+		file_server
+	}
+}

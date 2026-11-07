@@ -1,0 +1,27 @@
+# Integration tests run against a SEPARATE database so real data is never touched.
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/campushire_test?useSSL=false&allowPublicKeyRetrieval=true&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&characterEncoding=UTF-8
+
+campushire:
+  auth:
+    rate-limit-per-minute: 100000
+  mail:
+    dev-console: true
+    retry-initial-delay-ms: 3600000   # scheduled jobs must not run on their own during tests
+  offers:
+    expiry-initial-delay-ms: 3600000
+  admin:
+    email: ""
+    password: ""
+  ai:
+    api-key: ""          # tests never reach the network; AI mode is tested with a fake AiClient
+
+  storage:
+    root: ${java.io.tmpdir}/campushire-test-storage
+  interviews:
+    reminder-initial-delay-ms: 3600000
+  exams:
+    lifecycle-initial-delay-ms: 3600000
+  deadlines:
+    reminder-initial-delay-ms: 3600000

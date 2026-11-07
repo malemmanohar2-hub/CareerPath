@@ -1,0 +1,11 @@
+.env
+backend/.env
+backend/target/
+frontend/node_modules/
+frontend/dist/
+storage/*
+!storage/.gitkeep
+*.log
+.idea/
+.vscode/
+.tools/

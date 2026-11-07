@@ -1,0 +1,17 @@
+# NOTE: docker-compose builds the web image with the REPO ROOT as context (see frontend/Dockerfile),
+# so the ignore rules that actually apply there are in ../.dockerignore. This file is kept for tools
+# that build with context "frontend/".
+node_modules/
+dist/
+.env
+.env.*
+.tools/
+storage/
+*.log
+.idea/
+.vscode/
+.git/
+.playwright-mcp/
+coverage/
+test-results/
+playwright-report/

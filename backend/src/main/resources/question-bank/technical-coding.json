@@ -1,0 +1,1134 @@
+[
+  {
+    "id": "TC-001",
+    "topic": "Coding & Technical",
+    "subtopic": "Debugging and Fixing Code",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "For 0 <= obtained <= total <= 1000 (total > 0), percent must return floor(100 * obtained / total), e.g. 29 of 100 gives 29 and 1 of 3 gives 33. The code below returns only 0 or 100. Which replacement of the return line is correct for ALL such pairs?\n```java\n// 0 <= obtained <= total <= 1000, total > 0\n// required: floor(100 * obtained / total)\n// e.g. percent(29, 100) must be 29, percent(1, 3) must be 33\nstatic int percent(int obtained, int total) {\n    return (int) (obtained / total * 100);\n}\n```",
+    "options": [
+      {
+        "label": "return (int) (obtained / (double) total * 100);",
+        "correct": false
+      },
+      {
+        "label": "return obtained * 100 / total;",
+        "correct": true
+      },
+      {
+        "label": "return (int) Math.round(obtained * 100.0 / total);",
+        "correct": false
+      },
+      {
+        "label": "return (int) ((double) (obtained / total) * 100);",
+        "correct": false
+      }
+    ],
+    "explanation": "obtained * 100 / total is exact integer arithmetic (floor). The double version looks right but obtained / (double) total * 100 can land just below an integer (29 / 100.0 * 100 = 28.999999999999996 -> 28). Casting after integer division still gives 0, and Math.round rounds instead of flooring."
+  },
+  {
+    "id": "TC-002",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "HARD",
+    "kind": "MULTIPLE",
+    "marks": 2,
+    "prompt": "The program below runs on CPython (small integers from -5 to 256 are cached). After it runs, which of the following expressions evaluate to True? Select all that apply.\n```python\na = int(\"100\")\nb = int(\"100\")\nc = int(\"1000\")\nd = int(\"1000\")\nx = [c]\ny = x[:]\n```",
+    "options": [
+      {
+        "label": "a is b",
+        "correct": true
+      },
+      {
+        "label": "c is d",
+        "correct": false
+      },
+      {
+        "label": "c == d",
+        "correct": true
+      },
+      {
+        "label": "x is y",
+        "correct": false
+      },
+      {
+        "label": "x[0] is y[0]",
+        "correct": true
+      }
+    ],
+    "explanation": "int('100') returns the cached small int, so a is b. int('1000') builds two separate objects: c is d is False but c == d. y = x[:] is a new list (x is y False) holding the same element object, so x[0] is y[0] is True."
+  },
+  {
+    "id": "TC-003",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction JavaScript",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```javascript\nconst fa = [], fb = [], fc = [];\nfor (var i = 0; i < 3; i++) {\n  fa.push(() => i);\n  fc.push(((n) => () => n)(i));\n}\nfor (let j = 0; j < 3; j++) {\n  fb.push(() => j * 10);\n}\ni = 7;\nconst call = (fs) => fs.map((f) => f()).join(\",\");\nconsole.log(call(fa) + \" \" + call(fb) + \" \" + call(fc));\n```",
+    "options": [
+      {
+        "label": "3,3,3 0,10,20 0,1,2",
+        "correct": false
+      },
+      {
+        "label": "7,7,7 0,10,20 7,7,7",
+        "correct": false
+      },
+      {
+        "label": "7,7,7 30,30,30 0,1,2",
+        "correct": false
+      },
+      {
+        "label": "7,7,7 0,10,20 0,1,2",
+        "correct": true
+      }
+    ],
+    "explanation": "var i is a single shared variable: all closures in fa read its current value, 7 (assigned after the loops). let j is a fresh binding per iteration (0, 10, 20). The IIFE in fc copies i into n on each iteration, giving 0,1,2."
+  },
+  {
+    "id": "TC-004",
+    "topic": "Coding & Technical",
+    "subtopic": "Recursion and Dry Run",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print (value, then number of calls to f)?\n```python\ncalls = 0\nmemo = {}\n\ndef f(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return n\n    if n in memo:\n        return memo[n]\n    memo[n] = f(n - 1) + f(n - 2)\n    return memo[n]\n\nprint(f(8), calls)\n```",
+    "options": [
+      {
+        "label": "21 9",
+        "correct": false
+      },
+      {
+        "label": "21 67",
+        "correct": false
+      },
+      {
+        "label": "21 13",
+        "correct": false
+      },
+      {
+        "label": "21 15",
+        "correct": true
+      }
+    ],
+    "explanation": "f(8) = 21 (Fibonacci). Calls: f(8) down to f(2) descend once each (7), f(2) calls f(1) and f(0) (2), then each of f(3)..f(8) makes one more call for its f(n-2), a base case or memo hit (6). Total 15; without memo it would be 67."
+  },
+  {
+    "id": "TC-005",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```python\na = [1, 2, 3]\nb = a\nc = a[:]\nb += [4]\nc = c + [5]\na = a + [6]\nb.append(7)\nprint(a, b, c)\n```",
+    "options": [
+      {
+        "label": "[1, 2, 3, 4, 6, 7] [1, 2, 3, 4, 6, 7] [1, 2, 3, 5]",
+        "correct": false
+      },
+      {
+        "label": "[1, 2, 3, 4, 6] [1, 2, 3, 4, 7] [1, 2, 3, 4, 5]",
+        "correct": false
+      },
+      {
+        "label": "[1, 2, 3, 6] [1, 2, 3, 4, 7] [1, 2, 3, 5]",
+        "correct": false
+      },
+      {
+        "label": "[1, 2, 3, 4, 6] [1, 2, 3, 4, 7] [1, 2, 3, 5]",
+        "correct": true
+      }
+    ],
+    "explanation": "b += [4] extends the shared list in place, so a and b both become [1, 2, 3, 4]. a = a + [6] rebinds a to a new list [1, 2, 3, 4, 6]. b.append(7) changes the old list: [1, 2, 3, 4, 7]. c is a separate copy: [1, 2, 3, 5]."
+  },
+  {
+    "id": "TC-006",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print (all on one line)?\n```java\npublic class Main {\n    public static void main(String[] a) { new C(); new C(); }\n}\nclass P {\n    static { System.out.print(\"Ps \"); }\n    { System.out.print(\"Pi \"); }\n    P() { System.out.print(\"Pc \"); show(); }\n    void show() { System.out.print(\"Pshow \"); }\n}\nclass C extends P {\n    int v = 5;\n    static { System.out.print(\"Cs \"); }\n    { System.out.print(\"Ci \"); }\n    C() { System.out.print(\"Cc \"); show(); }\n    void show() { System.out.print(\"Cshow\" + v + \" \"); }\n}\n```",
+    "options": [
+      {
+        "label": "Ps Pi Pc Cshow0 Cs Ci Cc Cshow5 Ps Pi Pc Cshow0 Cs Ci Cc Cshow5",
+        "correct": false
+      },
+      {
+        "label": "Ps Cs Pi Pc Cshow5 Ci Cc Cshow5 Pi Pc Cshow5 Ci Cc Cshow5",
+        "correct": false
+      },
+      {
+        "label": "Ps Cs Pi Pc Pshow Ci Cc Cshow5 Pi Pc Pshow Ci Cc Cshow5",
+        "correct": false
+      },
+      {
+        "label": "Ps Cs Pi Pc Cshow0 Ci Cc Cshow5 Pi Pc Cshow0 Ci Cc Cshow5",
+        "correct": true
+      }
+    ],
+    "explanation": "Static blocks run once, parent first (Ps Cs). Per object: parent instance block and constructor, then child field initialisers and instance block, then child constructor. P's constructor calls the overridden show() before v = 5 is assigned, so it prints Cshow0."
+  },
+  {
+    "id": "TC-007",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```java\npublic static void main(String[] args) {\n    char c = 'A';\n    c += 2;\n    int i = c + 1;\n    char d = (char) (c + 1);\n    System.out.println('a' + 'b' + \"-\" + c + i + d + (char) (c + 1) + 1);\n}\n```",
+    "options": [
+      {
+        "label": "195-C68DD1",
+        "correct": true
+      },
+      {
+        "label": "195-C68DE1",
+        "correct": false
+      },
+      {
+        "label": "195-C69DD1",
+        "correct": false
+      },
+      {
+        "label": "ab-C68DD1",
+        "correct": false
+      }
+    ],
+    "explanation": "'a' + 'b' is int addition (97 + 98 = 195) before the first String. c becomes 'C'; i = 'C' + 1 = 68; d and (char)(c + 1) are 'D'. The final 1 is appended as text after the String, giving 195-C68DD1."
+  },
+  {
+    "id": "TC-008",
+    "topic": "Coding & Technical",
+    "subtopic": "Debugging and Fixing Code",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "The function is meant to remove every even number from the list and return it. For exactly one of the inputs below it returns a list that still contains an even number. Which input is it?\n```python\ndef remove_evens(nums):\n    for n in nums:\n        if n % 2 == 0:\n            nums.remove(n)\n    return nums\n```",
+    "options": [
+      {
+        "label": "nums = [6, 8, 9, 1]",
+        "correct": true
+      },
+      {
+        "label": "nums = [1, 2, 5, 6]",
+        "correct": false
+      },
+      {
+        "label": "nums = [2, 3, 4, 7, 8]",
+        "correct": false
+      },
+      {
+        "label": "nums = [5, 2, 9, 4, 3]",
+        "correct": false
+      }
+    ],
+    "explanation": "Removing items while iterating shifts the remaining items left, so the element after a removed one is skipped. Only when two evens are adjacent does an even survive: in [6, 8, 9, 1] removing 6 skips 8, leaving [8, 9, 1]."
+  },
+  {
+    "id": "TC-009",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction JavaScript",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Assume non-strict mode in Node.js and that no global variable named n exists. What does the following program print?\n```javascript\nconst o = {\n  n: \"obj\",\n  a() { return this.n; },\n  c() { return [1].map(() => this.n)[0]; },\n};\nconst f = o.a;\nconst g = o.a.bind({ n: \"bound\" });\nfunction C() { this.n = \"ctor\"; }\nC.prototype.get = o.a;\nconsole.log(o.a(), f(), g(), new C().get(), o.c());\n```",
+    "options": [
+      {
+        "label": "obj obj bound ctor obj",
+        "correct": false
+      },
+      {
+        "label": "obj undefined obj ctor undefined",
+        "correct": false
+      },
+      {
+        "label": "obj undefined bound ctor obj",
+        "correct": true
+      },
+      {
+        "label": "obj undefined bound obj obj",
+        "correct": false
+      }
+    ],
+    "explanation": "this depends on the call site: o.a() uses o; the detached f() has this = globalThis, so n is undefined; bind fixes this to the bound object; new C().get() uses the new instance; the arrow function inside c() inherits this from c, i.e. o."
+  },
+  {
+    "id": "TC-010",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print (all on one line)?\n```python\ndef gen():\n    for i in range(3):\n        print(\"g\", i, end=\" \")\n        yield i * 2\n\ng = gen()\nprint(\"start\", end=\" \")\nx = next(g)\ny = next(g)\nprint(\"sum\", x + y, end=\" \")\nrest = list(g)\nprint(\"rest\", rest)\n```",
+    "options": [
+      {
+        "label": "start g 0 g 1 sum 2 g 2 rest [4]",
+        "correct": true
+      },
+      {
+        "label": "start g 0 g 1 sum 2 g 2 rest [2, 4]",
+        "correct": false
+      },
+      {
+        "label": "start g 0 g 1 sum 2 g 2 rest [0, 2, 4]",
+        "correct": false
+      },
+      {
+        "label": "g 0 g 1 g 2 start sum 2 rest [4]",
+        "correct": false
+      }
+    ],
+    "explanation": "A generator runs only when advanced. next() twice prints 'g 0' and 'g 1' and gives 0 and 2 (sum 2). list(g) resumes after i = 1, prints 'g 2' and collects only the remaining value [4]."
+  },
+  {
+    "id": "TC-011",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```python\na, b = -17, 5\nq1 = a // b\nr1 = a % b\nn1 = -a // b\nn2 = a % -b\nt = int(a / b)\nprint(q1, r1, n1, n2, t, divmod(17, -5))\n```",
+    "options": [
+      {
+        "label": "-4 3 3 -2 -4 (-4, -3)",
+        "correct": false
+      },
+      {
+        "label": "-3 -2 3 -2 -3 (-3, 2)",
+        "correct": false
+      },
+      {
+        "label": "-4 3 3 -2 -3 (-4, -3)",
+        "correct": true
+      },
+      {
+        "label": "-4 3 3 2 -3 (-4, -3)",
+        "correct": false
+      }
+    ],
+    "explanation": "Python floors: -17 // 5 = -4 and the remainder takes the divisor's sign: -17 % 5 = 3, -17 % -5 = -2, divmod(17, -5) = (-4, -3). int(-3.4) truncates toward zero to -3. -a // b = 17 // 5 = 3."
+  },
+  {
+    "id": "TC-012",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```java\nstatic String f(Object o) { return \"Obj\"; }\nstatic String f(String s) { return \"Str\"; }\nstatic String f(long x) { return \"long\"; }\nstatic String f(Integer x) { return \"Integer\"; }\nstatic String f(int... x) { return \"varargs\"; }\nstatic String g(Object o) { return \"Obj\"; }\nstatic String g(String s) { return \"Str\"; }\npublic static void main(String[] args) {\n    byte b = 1;\n    Integer boxed = 3;\n    System.out.println(f(b) + \" \" + f(5) + \" \" + f(boxed) + \" \" + f()\n            + \" \" + f((Object) \"s\") + \" \" + g(null));\n}\n```",
+    "options": [
+      {
+        "label": "Obj Integer Integer varargs Obj Str",
+        "correct": false
+      },
+      {
+        "label": "long long Integer varargs Str Str",
+        "correct": false
+      },
+      {
+        "label": "long long Obj varargs Obj Obj",
+        "correct": false
+      },
+      {
+        "label": "long long Integer varargs Obj Str",
+        "correct": true
+      }
+    ],
+    "explanation": "Overload resolution tries widening first (no boxing): byte and int widen to long. An Integer argument matches f(Integer) as the most specific subtype. f() only fits varargs. The static type decides: (Object) 'x' picks f(Object). g(null) picks the most specific, g(String)."
+  },
+  {
+    "id": "TC-013",
+    "topic": "Coding & Technical",
+    "subtopic": "Debugging and Fixing Code",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "The function should return the largest sum of k consecutive elements (1 <= k <= len(a); elements may be negative). Which fix makes it correct for all such inputs?\n```python\ndef max_window_sum(a, k):\n    best = 0\n    for i in range(len(a) - k):\n        best = max(best, sum(a[i:i + k]))\n    return best\n```",
+    "options": [
+      {
+        "label": "Make both changes: `range(len(a) - k + 1)` and `best = float('-inf')`",
+        "correct": true
+      },
+      {
+        "label": "Change only `best = 0` to `best = float('-inf')`",
+        "correct": false
+      },
+      {
+        "label": "Change only the loop to `range(len(a) - k + 1)`",
+        "correct": false
+      },
+      {
+        "label": "Change `best = 0` to `best = a[0]` and the loop to `range(len(a) - k + 1)`",
+        "correct": false
+      }
+    ],
+    "explanation": "Two independent bugs: range(len(a) - k) skips the last window (needs + 1), and best = 0 is wrong when every window sum is negative. best = a[0] is also wrong (a[0] is not a window sum for k > 1, e.g. [5, -10], k = 2). Both fixes together are required."
+  },
+  {
+    "id": "TC-014",
+    "topic": "Coding & Technical",
+    "subtopic": "Time and Space Complexity",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What is the tight Big-O bound on the number of times `ops += 1` executes, as a function of n?\n```python\ndef run(n):\n    ops = 0\n    i = 1\n    while i < n:\n        for j in range(i):\n            ops += 1\n        i *= 2\n    return ops\n```",
+    "options": [
+      {
+        "label": "O(n)",
+        "correct": true
+      },
+      {
+        "label": "O(log n)",
+        "correct": false
+      },
+      {
+        "label": "O(n log n)",
+        "correct": false
+      },
+      {
+        "label": "O(n^2)",
+        "correct": false
+      }
+    ],
+    "explanation": "The inner loop runs i times with i = 1, 2, 4, ..., < n. This is a geometric series summing to about n - 1 (exactly n - 1 for powers of two), so the total is O(n), not O(n log n)."
+  },
+  {
+    "id": "TC-015",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction JavaScript",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```javascript\nvar x = 10;\nfunction show() {\n  const r = [x, typeof inner, typeof fe];\n  var x = 20;\n  function inner() {}\n  var fe = function () {};\n  return r.map(String).join(\",\");\n}\nconsole.log(show() + \",\" + x);\n```",
+    "options": [
+      {
+        "label": "10,function,undefined,10",
+        "correct": false
+      },
+      {
+        "label": "undefined,undefined,undefined,10",
+        "correct": false
+      },
+      {
+        "label": "undefined,function,undefined,20",
+        "correct": false
+      },
+      {
+        "label": "undefined,function,undefined,10",
+        "correct": true
+      }
+    ],
+    "explanation": "Inside show(), var x is hoisted (value undefined) and shadows the global, so the first item is undefined. The function declaration inner is fully hoisted (typeof function), while the var fe is hoisted as undefined. The global x remains 10."
+  },
+  {
+    "id": "TC-016",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```python\nx = 5\nr1 = 1 < x < 10 == 10\nr2 = not x == 5 or x\nr3 = x and 0 or 7\nr4 = [] or {} or None\nr5 = 2 ** 3 ** 2\nr6 = -3 ** 2\nprint(r1, r2, r3, r4, r5, r6)\n```",
+    "options": [
+      {
+        "label": "True 5 7 None 64 9",
+        "correct": false
+      },
+      {
+        "label": "True 5 7 None 512 -9",
+        "correct": true
+      },
+      {
+        "label": "True False 7 None 512 -9",
+        "correct": false
+      },
+      {
+        "label": "True 5 0 {} 512 -9",
+        "correct": false
+      }
+    ],
+    "explanation": "The chain 1 < x < 10 == 10 is True. (not x == 5) is False so 'or x' gives 5. (5 and 0) is 0, so 'or 7' gives 7. [] or {} or None gives the last operand None. ** is right-associative: 2 ** 9 = 512. ** binds tighter than unary minus: -(3 ** 2) = -9."
+  },
+  {
+    "id": "TC-017",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction JavaScript",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```javascript\nconst log = [];\nlog.push(\"A\");\nsetTimeout(() => log.push(\"B\"), 0);\nPromise.resolve().then(() => log.push(\"C\")).then(() => log.push(\"D\"));\n(async () => {\n  log.push(\"E\");\n  await null;\n  log.push(\"F\");\n})();\nlog.push(\"G\");\nsetTimeout(() => console.log(log.join(\"\")), 50);\n```",
+    "options": [
+      {
+        "label": "AEGCFDB",
+        "correct": true
+      },
+      {
+        "label": "AEGBCFD",
+        "correct": false
+      },
+      {
+        "label": "AEGCDFB",
+        "correct": false
+      },
+      {
+        "label": "AGECFDB",
+        "correct": false
+      }
+    ],
+    "explanation": "Synchronous code runs first: A, E (async body runs until await), G. Then the microtask queue drains in order: C, then F (queued before D), then D. The setTimeout callback (macrotask) B runs last, before the 50 ms print."
+  },
+  {
+    "id": "TC-018",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction JavaScript",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```javascript\nconst a = [] == ![];\nconst b = \"5\" - 2;\nconst c = \"5\" + 2;\nconst d = null >= 0;\nconst e = null == 0;\nconst f = [10, 9, 1].sort().join();\nconst g = 0.1 + 0.2 === 0.3;\nconsole.log(a, b, c, d, e, f, g);\n```",
+    "options": [
+      {
+        "label": "true 3 7 true false 1,9,10 false",
+        "correct": false
+      },
+      {
+        "label": "true 3 52 true false 1,10,9 false",
+        "correct": true
+      },
+      {
+        "label": "true 3 52 true true 1,10,9 false",
+        "correct": false
+      },
+      {
+        "label": "false 3 52 false false 1,9,10 false",
+        "correct": false
+      }
+    ],
+    "explanation": "![] is false and [] converts to 0 and false to 0, so [] == ![] is true. '-' converts to numbers (3), '+' concatenates ('52'). null >= 0 converts null to 0 (true) but null == 0 is false. sort() compares as strings: 1,10,9. 0.1 + 0.2 is 0.30000000000000004."
+  },
+  {
+    "id": "TC-019",
+    "topic": "Coding & Technical",
+    "subtopic": "Bit Manipulation and Operators",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```java\npublic static void main(String[] args) {\n    int a = -13;\n    System.out.println((a >> 2) + \" \" + (a >>> 28) + \" \" + (a << 29)\n            + \" \" + (1 << 33) + \" \" + (5 & 6 | 1 ^ 3) + \" \" + (~a));\n}\n```",
+    "options": [
+      {
+        "label": "-3 15 1610612736 2 6 12",
+        "correct": false
+      },
+      {
+        "label": "-4 15 1610612736 2 6 12",
+        "correct": true
+      },
+      {
+        "label": "-4 15 1610612736 8589934592 6 12",
+        "correct": false
+      },
+      {
+        "label": "-4 -1 1610612736 2 7 13",
+        "correct": false
+      }
+    ],
+    "explanation": "-13 >> 2 is an arithmetic shift (floor of -13/4 = -4); a >>> 28 is a logical shift leaving the top 4 bits 1111 = 15. a << 29 keeps only the low 3 bits (011) at the top: 0x60000000 = 1610612736. The shift count is mod 32, so 1 << 33 = 2. & binds tighter than ^, which binds tighter than |: 4 | 2 = 6. ~a = 12."
+  },
+  {
+    "id": "TC-020",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```java\npublic static void main(String[] args) {\n    Integer a = 127, b = 127, c = 128, d = 128;\n    Long e = 127L;\n    System.out.println((a == b) + \" \" + (c == d) + \" \" + c.equals(d)\n            + \" \" + e.equals(127) + \" \" + (e == 127));\n}\n```",
+    "options": [
+      {
+        "label": "true false false false true",
+        "correct": false
+      },
+      {
+        "label": "true true true false true",
+        "correct": false
+      },
+      {
+        "label": "true false true false true",
+        "correct": true
+      },
+      {
+        "label": "true false true true true",
+        "correct": false
+      }
+    ],
+    "explanation": "Integer values -128..127 are cached, so a == b is true while 128 creates separate objects (c == d false) but equals compares values. e.equals(127) is false because 127 boxes to Integer, not Long. e == 127 unboxes e and compares numerically: true."
+  },
+  {
+    "id": "TC-021",
+    "topic": "Coding & Technical",
+    "subtopic": "Time and Space Complexity",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "With n = len(arr), what are the tight worst-case total running time and extra space of this function?\n```python\ndef run(arr):\n    stack = []\n    for x in arr:\n        while stack and stack[-1] < x:\n            stack.pop()\n        stack.append(x)\n    return len(stack)\n```",
+    "options": [
+      {
+        "label": "Time O(n log n), Space O(n)",
+        "correct": false
+      },
+      {
+        "label": "Time O(n^2), Space O(n)",
+        "correct": false
+      },
+      {
+        "label": "Time O(n), Space O(n)",
+        "correct": true
+      },
+      {
+        "label": "Time O(n), Space O(1)",
+        "correct": false
+      }
+    ],
+    "explanation": "Each element is pushed once and popped at most once, so all while-loop iterations together are at most n (amortised): total time O(n). A strictly decreasing array never pops, so the stack grows to n elements: space O(n)."
+  },
+  {
+    "id": "TC-022",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```java\nstatic void change(String s, StringBuilder sb, int[] arr, int n) {\n    s += \"!\";\n    sb.append(\"!\");\n    arr[0]++;\n    n++;\n    sb = new StringBuilder(\"new\");\n    arr = new int[]{99};\n}\npublic static void main(String[] args) {\n    String s = \"hi\";\n    StringBuilder sb = new StringBuilder(\"hi\");\n    int[] arr = {1};\n    int n = 1;\n    change(s, sb, arr, n);\n    System.out.println(s + \" \" + sb + \" \" + arr[0] + \" \" + n);\n}\n```",
+    "options": [
+      {
+        "label": "hi new 99 2",
+        "correct": false
+      },
+      {
+        "label": "hi! hi! 2 1",
+        "correct": false
+      },
+      {
+        "label": "hi hi! 2 1",
+        "correct": true
+      },
+      {
+        "label": "hi hi! 2 2",
+        "correct": false
+      }
+    ],
+    "explanation": "Java passes references by value. s += '!' only rebinds the local copy (Strings are immutable), n++ changes a copy, and reassigning sb or arr affects only the local variable. But sb.append and arr[0]++ mutate the shared objects: 'hi!' and 2."
+  },
+  {
+    "id": "TC-023",
+    "topic": "Coding & Technical",
+    "subtopic": "Bit Manipulation and Operators",
+    "difficulty": "HARD",
+    "kind": "MULTIPLE",
+    "marks": 2,
+    "prompt": "In this JavaScript function, replace EXPR so that isPow2(x) returns a truthy value exactly when the positive integer x is a power of two (1, 2, 4, 8, ...), and a falsy value otherwise. Which replacements work for every positive x below 2^31? Select all that apply.\n```javascript\n// x is a positive integer below 2^31\nfunction isPow2(x) {\n  return EXPR;\n}\n\nconsole.log(isPow2(8), isPow2(12), isPow2(1));\n```",
+    "options": [
+      {
+        "label": "x & (x - 1) == 0",
+        "correct": false
+      },
+      {
+        "label": "(x & (x - 1)) == 0",
+        "correct": true
+      },
+      {
+        "label": "x & -x == x",
+        "correct": false
+      },
+      {
+        "label": "(x & -x) === x",
+        "correct": true
+      },
+      {
+        "label": "x.toString(2).replace(/0/g, '') === '1'",
+        "correct": true
+      }
+    ],
+    "explanation": "In JavaScript (as in C) == binds tighter than &. So x & (x - 1) == 0 means x & ((x - 1) == 0), and x & -x == x means x & (-x == x): both give wrong results for most inputs. With parentheses, x & (x - 1) clears the lowest set bit and x & -x isolates it; stripping zeros from the binary string leaving '1' also identifies powers of two."
+  },
+  {
+    "id": "TC-024",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```java\npublic static void main(String[] args) {\n    int a = 5, b = 3, c = 0;\n    boolean r1 = (a++ > 5) && (b++ > 2);\n    boolean r2 = (a++ > 5) || (b++ > 2);\n    boolean r3 = (a > 6) | (c++ == 0);\n    boolean r4 = (a > 6) ^ (c == 1);\n    int x = a++ + ++a * b-- - --b;\n    System.out.println(r1 + \" \" + r2 + \" \" + r3 + \" \" + r4\n            + \" \" + a + \" \" + b + \" \" + c + \" \" + x);\n}\n```",
+    "options": [
+      {
+        "label": "false true true true 9 1 0 33",
+        "correct": false
+      },
+      {
+        "label": "false true true false 9 1 1 33",
+        "correct": true
+      },
+      {
+        "label": "false true true false 9 1 1 47",
+        "correct": false
+      },
+      {
+        "label": "false true true false 9 3 1 49",
+        "correct": false
+      }
+    ],
+    "explanation": "&& and || short-circuit, so b never changes in r1/r2 (a becomes 7). The non-short-circuit | does evaluate c++ (c = 1), so r4 = true ^ true = false. x = 7 + (9 * 3) - 1 = 33 using a++ = 7, ++a = 9, b-- = 3, --b = 1; final a = 9, b = 1."
+  },
+  {
+    "id": "TC-025",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print (all on one line)?\n```python\ndef g():\n    for i in range(3):\n        try:\n            if i == 1: continue\n            if i == 2: return i\n        finally:\n            print(\"f%d\" % i, end=\" \")\n    return -1\n\ndef h():\n    try:\n        raise ValueError\n    except ValueError:\n        return 1\n    finally:\n        return 2\n\nprint(g(), h())\n```",
+    "options": [
+      {
+        "label": "f0 f1 f2 2 2",
+        "correct": true
+      },
+      {
+        "label": "f0 f1 f2 -1 2",
+        "correct": false
+      },
+      {
+        "label": "f0 f1 f2 2 1",
+        "correct": false
+      },
+      {
+        "label": "f0 f2 2 2",
+        "correct": false
+      }
+    ],
+    "explanation": "g(): finally runs on every iteration, including the continue at i = 1 and the return at i = 2, so f0 f1 f2 are printed and g returns 2. h(): the return inside finally overrides the return 1 from except, so it gives 2. Both calls finish before print outputs '2 2'."
+  },
+  {
+    "id": "TC-026",
+    "topic": "Coding & Technical",
+    "subtopic": "Debugging and Fixing Code",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "The function should return the smallest index i with a[i] >= t in a sorted list a, or len(a) when no element is >= t. It gives wrong answers on some inputs. Which change makes it correct for every sorted list and every t?\n```python\ndef lower_bound(a, t):\n    lo, hi = 0, len(a) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] < t:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return lo\n```",
+    "options": [
+      {
+        "label": "Change only the update `hi = mid - 1` to `hi = mid`",
+        "correct": false
+      },
+      {
+        "label": "Initialise `hi = len(a)` and change the loop condition to `while lo <= hi`",
+        "correct": false
+      },
+      {
+        "label": "Change only the loop condition `while lo < hi` to `while lo <= hi`",
+        "correct": true
+      },
+      {
+        "label": "Change only the initialisation to `hi = len(a)`",
+        "correct": false
+      }
+    ],
+    "explanation": "The search keeps the inclusive range [lo, hi] (hi = len(a) - 1, hi = mid - 1), so the loop must continue while lo <= hi. With `lo < hi` it stops one step early (a = [5], t = 7 returns 0, not 1). Changing only the update or the start breaks the invariant; hi = len(a) with `<=` reads a[len(a)] and raises IndexError."
+  },
+  {
+    "id": "TC-027",
+    "topic": "Coding & Technical",
+    "subtopic": "Recursion and Dry Run",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print (value of g(8), then number of calls made)?\n```python\ncalls = 0\n\ndef g(n):\n    global calls\n    calls += 1\n    if n <= 2:\n        return n\n    return g(n - 1) + g(n - 3)\n\nprint(g(8), calls)\n```",
+    "options": [
+      {
+        "label": "15 15",
+        "correct": false
+      },
+      {
+        "label": "15 29",
+        "correct": false
+      },
+      {
+        "label": "10 25",
+        "correct": false
+      },
+      {
+        "label": "15 25",
+        "correct": true
+      }
+    ],
+    "explanation": "Values: g(0)=0, g(1)=1, g(2)=2, g(3)=2, g(4)=3, g(5)=5, g(6)=7, g(7)=10, g(8)=15. Calls follow C(n) = 1 + C(n-1) + C(n-3) with C = 1 for n <= 2: C(3)=3, C(4)=5, C(5)=7, C(6)=11, C(7)=17, C(8)=25."
+  },
+  {
+    "id": "TC-028",
+    "topic": "Coding & Technical",
+    "subtopic": "Debugging and Fixing Code",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "The method should return true if two DIFFERENT elements (different positions) of a sum to t. For exactly one input below it returns the wrong answer. Which one?\n```java\nstatic boolean hasPair(int[] a, int t) {\n    for (int i = 0; i < a.length; i++)\n        for (int j = i; j < a.length; j++)\n            if (a[i] + a[j] == t) return true;\n    return false;\n}\n```",
+    "options": [
+      {
+        "label": "a = {2, 2}, t = 4",
+        "correct": false
+      },
+      {
+        "label": "a = {1, 6}, t = 9",
+        "correct": false
+      },
+      {
+        "label": "a = {3, 2, 8}, t = 5",
+        "correct": false
+      },
+      {
+        "label": "a = {4, 1}, t = 8",
+        "correct": true
+      }
+    ],
+    "explanation": "The inner loop starts at j = i, so an element can pair with itself. For {4, 1} and t = 8 it returns true (4 + 4) although 4 + 1 = 5. For the other inputs the buggy and correct (j = i + 1) versions agree."
+  },
+  {
+    "id": "TC-029",
+    "topic": "Coding & Technical",
+    "subtopic": "Time and Space Complexity",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What is the tight Big-O bound on the number of calls to f (the final value of `calls`) as a function of n?\n```python\ncalls = 0\n\ndef f(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return 1\n    return f(n // 2) + f(n // 2) + f(n // 2)\n```",
+    "options": [
+      {
+        "label": "O(n)",
+        "correct": false
+      },
+      {
+        "label": "O(n^1.58), i.e. O(n^log2(3))",
+        "correct": true
+      },
+      {
+        "label": "O(n^2)",
+        "correct": false
+      },
+      {
+        "label": "O(n log n)",
+        "correct": false
+      }
+    ],
+    "explanation": "The recurrence is C(n) = 3 C(n/2) + 1. The recursion tree has depth log2 n and 3^depth leaves, so C(n) = Theta(3^(log2 n)) = Theta(n^(log2 3)) = Theta(n^1.58), between n log n and n^2."
+  },
+  {
+    "id": "TC-030",
+    "topic": "Coding & Technical",
+    "subtopic": "Recursion and Dry Run",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```python\ndef count(nums, i, rem):\n    if rem == 0:\n        return 1\n    if i == len(nums) or rem < 0:\n        return 0\n    return count(nums, i + 1, rem - nums[i]) + count(nums, i + 1, rem)\n\nprint(count([2, 3, 5, 0, 8, 10], 0, 10))\n```",
+    "options": [
+      {
+        "label": "5",
+        "correct": true
+      },
+      {
+        "label": "4",
+        "correct": false
+      },
+      {
+        "label": "3",
+        "correct": false
+      },
+      {
+        "label": "6",
+        "correct": false
+      }
+    ],
+    "explanation": "Counts index-subsets summing to 10 but stops as soon as rem hits 0. {2,3,5} ends at 5, so the later 0 is never explored (1 way). {2,8} and {10} each can include or skip the 0, giving 2 ways each. Total 1 + 2 + 2 = 5."
+  },
+  {
+    "id": "TC-031",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```python\nfs = []\ngs = []\nfor i in range(4):\n    fs.append(lambda x: x * i)\n    gs.append(lambda x, i=i: x + i)\nprint(fs[1](10), gs[1](10), fs[3](2) + gs[2](2))\n```",
+    "options": [
+      {
+        "label": "30 13 11",
+        "correct": false
+      },
+      {
+        "label": "10 11 10",
+        "correct": false
+      },
+      {
+        "label": "30 11 10",
+        "correct": true
+      },
+      {
+        "label": "30 11 11",
+        "correct": false
+      }
+    ],
+    "explanation": "The lambdas in fs look up i when called, after the loop ended with i = 3: fs[1](10) = 30, fs[3](2) = 6. gs captures i as a default at definition time: gs[1](10) = 11, gs[2](2) = 4. Sum 6 + 4 = 10."
+  },
+  {
+    "id": "TC-032",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```python\ndef add(x, bucket=[]):\n    bucket.append(x)\n    return len(bucket)\n\na = add(1)\nb = add(2, [])\nc = add(3)\nd = add(4, [9, 9])\nprint(a, b, c, d)\n```",
+    "options": [
+      {
+        "label": "1 1 2 3",
+        "correct": true
+      },
+      {
+        "label": "1 1 2 2",
+        "correct": false
+      },
+      {
+        "label": "1 1 1 1",
+        "correct": false
+      },
+      {
+        "label": "1 2 3 4",
+        "correct": false
+      }
+    ],
+    "explanation": "The default list is created once and shared. add(1) -> len 1; add(2, []) uses a fresh list -> 1; add(3) reuses the shared list (now [1, 3]) -> 2; add(4, [9, 9]) uses the passed list -> 3."
+  },
+  {
+    "id": "TC-033",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "HARD",
+    "kind": "MULTIPLE",
+    "marks": 2,
+    "prompt": "Consider the Java code below. Which of the following expressions evaluate to true? Select all that apply.\n```java\npublic static void main(String[] args) {\n    String a = \"java\";\n    String b = \"ja\" + \"va\";\n    String c = new String(\"java\");\n    String p = \"ja\";\n    String d = p + \"va\";\n    final String q = \"ja\";\n    String e = q + \"va\";\n}\n```",
+    "options": [
+      {
+        "label": "a == b",
+        "correct": true
+      },
+      {
+        "label": "a == c",
+        "correct": false
+      },
+      {
+        "label": "a == d",
+        "correct": false
+      },
+      {
+        "label": "a == e",
+        "correct": true
+      },
+      {
+        "label": "a == d.intern()",
+        "correct": true
+      }
+    ],
+    "explanation": "'ja' + 'va' and final-variable q + 'va' are compile-time constants, so they share the pooled literal (a == b, a == e). new String(...) and the runtime concatenation p + 'va' create new objects; intern() returns the pooled instance."
+  },
+  {
+    "id": "TC-034",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Python",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```python\nclass A:\n    items = []\n    n = 0\n\n    def add(self, v):\n        self.items.append(v)\n        self.n += 1\n\na, b = A(), A()\na.add(1); a.add(2); b.add(3)\nprint(a.items, b.items, a.n, b.n, A.n)\n```",
+    "options": [
+      {
+        "label": "[1, 2, 3] [1, 2, 3] 3 3 3",
+        "correct": false
+      },
+      {
+        "label": "[1, 2, 3] [1, 2, 3] 2 1 3",
+        "correct": false
+      },
+      {
+        "label": "[1, 2, 3] [1, 2, 3] 2 1 0",
+        "correct": true
+      },
+      {
+        "label": "[1, 2] [3] 2 1 0",
+        "correct": false
+      }
+    ],
+    "explanation": "items is a class attribute holding one shared list, so every append is seen by both objects. self.n += 1 reads the class value and writes a new instance attribute, so a.n = 2, b.n = 1 and the class attribute A.n stays 0."
+  },
+  {
+    "id": "TC-035",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print (all on one line)?\n```java\nstatic int f() {\n    int x = 1;\n    try { x = 2; return x; }\n    finally { x = 3; System.out.print(\"F\" + x + \" \"); }\n}\nstatic int g() {\n    try { throw new RuntimeException(\"a\"); }\n    catch (RuntimeException e) { System.out.print(\"C \"); return 10; }\n    finally { System.out.print(\"G \"); }\n}\npublic static void main(String[] a) {\n    int n = 0;\n    for (int i = 0; i < 3; i++) {\n        try { if (i == 1) continue; n += 10; }\n        finally { n += 1; }\n    }\n    System.out.println(f() + \" \" + g() + \" \" + n);\n}\n```",
+    "options": [
+      {
+        "label": "F2 C G 2 10 23",
+        "correct": false
+      },
+      {
+        "label": "F3 C G 2 10 22",
+        "correct": false
+      },
+      {
+        "label": "F3 C G 3 10 23",
+        "correct": false
+      },
+      {
+        "label": "F3 C G 2 10 23",
+        "correct": true
+      }
+    ],
+    "explanation": "f(): the return value 2 is saved before finally runs, so changing x to 3 does not affect it (prints F3, returns 2). g(): catch prints C, returns 10, then finally prints G. In the loop, finally also runs on continue: n = 11, 12, 23. The calls print before the line is printed."
+  },
+  {
+    "id": "TC-036",
+    "topic": "Coding & Technical",
+    "subtopic": "Bit Manipulation and Operators",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```java\npublic static void main(String[] args) {\n    int[] a = {7, 3, 9, 3, 7, 12, 9};\n    int r = 0;\n    for (int v : a) r ^= v;\n    int x = 5, y = 9;\n    x ^= y; y ^= x; x ^= y;\n    System.out.println(r + \" \" + x + y + \" \" + Integer.bitCount(r ^ 5) + \" \" + (r | (r >> 1)));\n}\n```",
+    "options": [
+      {
+        "label": "12 14 2 14",
+        "correct": false
+      },
+      {
+        "label": "12 95 3 14",
+        "correct": false
+      },
+      {
+        "label": "12 95 2 14",
+        "correct": true
+      },
+      {
+        "label": "10 59 2 14",
+        "correct": false
+      }
+    ],
+    "explanation": "XOR of all elements cancels the pairs, leaving 12. The XOR swap exchanges x and y (x = 9, y = 5); inside a String concatenation x + y appends digits: '95'. 12 ^ 5 = 9 = 1001 has 2 set bits. 12 | (12 >> 1) = 1100 | 0110 = 1110 = 14."
+  },
+  {
+    "id": "TC-037",
+    "topic": "Coding & Technical",
+    "subtopic": "Recursion and Dry Run",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does the following program print?\n```python\nx = 7\nsteps = []\nwhile x != 1:\n    if x % 2:\n        x = 3 * x + 1\n    else:\n        x //= 2\n    steps.append(x)\nprint(len(steps), max(steps), steps[-3:])\n```",
+    "options": [
+      {
+        "label": "16 52 [4, 2, 1]",
+        "correct": true
+      },
+      {
+        "label": "17 52 [4, 2, 1]",
+        "correct": false
+      },
+      {
+        "label": "16 34 [4, 2, 1]",
+        "correct": false
+      },
+      {
+        "label": "16 52 [8, 4, 2]",
+        "correct": false
+      }
+    ],
+    "explanation": "Sequence from 7: 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1. That is 16 appended values, maximum 52, and the last three are 4, 2, 1 (1 is appended before the loop ends)."
+  },
+  {
+    "id": "TC-038",
+    "topic": "Coding & Technical",
+    "subtopic": "Debugging and Fixing Code",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "make_grid(r, c) should build an r x c grid of zeros whose rows are independent, so that after `g = make_grid(3, 3)` the statement `g[1][1] = 5` changes exactly one cell. With the code below, it changes a whole column. Which replacement of the return line fixes it?\n```python\ndef make_grid(r, c):\n    return [[0] * c] * r\n\ng = make_grid(3, 3)\ng[1][1] = 5\nprint(g)   # prints [[0, 5, 0], [0, 5, 0], [0, 5, 0]]\n```",
+    "options": [
+      {
+        "label": "return [[0] * c].copy() * r",
+        "correct": false
+      },
+      {
+        "label": "return [[0] * c for _ in range(r)]",
+        "correct": true
+      },
+      {
+        "label": "return [list([0] * c)] * r",
+        "correct": false
+      },
+      {
+        "label": "return [[0 for _ in range(c)]] * r",
+        "correct": false
+      }
+    ],
+    "explanation": "[x] * r repeats references to the same inner list, whatever way that one list was built. Only a comprehension that evaluates [0] * c once per row creates r distinct lists. Wrapping in list() or calling .copy() on the outer list still repeats one inner list."
+  },
+  {
+    "id": "TC-039",
+    "topic": "Coding & Technical",
+    "subtopic": "Output Prediction Java",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What does the following program print?\n```java\npublic static void main(String[] args) {\n    int x = Integer.MAX_VALUE;\n    x += 1;\n    byte b = (byte) 200;\n    short s = (short) 70000;\n    long big = 1 << 31;\n    long big2 = 1L << 31;\n    int m = (int) 3.99e10;\n    System.out.println(x + \" \" + b + \" \" + s + \" \" + big + \" \" + big2\n            + \" \" + m + \" \" + (true ? 1 : 2.0));\n}\n```",
+    "options": [
+      {
+        "label": "-2147483648 -56 4464 2147483648 2147483648 2147483647 1.0",
+        "correct": false
+      },
+      {
+        "label": "-2147483648 -56 4464 -2147483648 2147483648 2147483647 1.0",
+        "correct": true
+      },
+      {
+        "label": "-2147483648 -56 4464 -2147483648 2147483648 2147483647 1",
+        "correct": false
+      },
+      {
+        "label": "-2147483648 200 4464 -2147483648 2147483648 2147483647 1.0",
+        "correct": false
+      }
+    ],
+    "explanation": "MAX_VALUE + 1 wraps to MIN_VALUE. (byte) 200 = -56 and (short) 70000 = 70000 - 65536 = 4464. 1 << 31 is an int shift (MIN_VALUE) widened to long; 1L << 31 is 2147483648. Narrowing a too-large double saturates at Integer.MAX_VALUE. A ternary of int and double has type double: 1.0."
+  },
+  {
+    "id": "TC-040",
+    "topic": "Coding & Technical",
+    "subtopic": "Time and Space Complexity",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What is the tight Big-O bound on the number of times `ops += 1` executes, as a function of n?\n```python\ndef run(n):\n    ops = 0\n    for i in range(1, n + 1):\n        for j in range(0, n, i):\n            ops += 1\n    return ops\n```",
+    "options": [
+      {
+        "label": "O(n^2)",
+        "correct": false
+      },
+      {
+        "label": "O(n log n)",
+        "correct": true
+      },
+      {
+        "label": "O(n sqrt n)",
+        "correct": false
+      },
+      {
+        "label": "O(n)",
+        "correct": false
+      }
+    ],
+    "explanation": "For a given i the inner loop runs ceil(n / i) times, so the total is about n(1 + 1/2 + 1/3 + ... + 1/n) = n * H(n) = O(n log n)."
+  }
+]

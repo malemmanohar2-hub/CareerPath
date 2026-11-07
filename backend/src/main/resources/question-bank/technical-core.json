@@ -1,0 +1,902 @@
+[
+  {
+    "id": "TK-001",
+    "topic": "Coding & Technical",
+    "subtopic": "Data Structures",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Keys are inserted one by one, in the given order, into an initially empty binary search tree (duplicates do not occur; smaller keys go left):\n44, 18, 63, 9, 27, 51, 80, 22, 36, 30, 40, 70\nThen the key 18 is deleted, and after that the key 44 is deleted. A node with two children is always replaced by its inorder successor (the smallest key of its right subtree). What is the preorder traversal of the final tree?",
+    "options": [
+      {
+        "label": "40 9 27 22 36 30 63 51 80 70",
+        "correct": false
+      },
+      {
+        "label": "44 22 9 27 36 30 40 63 51 80 70",
+        "correct": false
+      },
+      {
+        "label": "51 22 9 27 36 30 40 63 80 70",
+        "correct": true
+      },
+      {
+        "label": "51 9 27 22 36 30 40 63 80 70",
+        "correct": false
+      }
+    ],
+    "explanation": "Delete 18: replaced by successor 22 (leaf removed). Then delete 44: successor is 51 (leaf of right subtree of 44). Final tree has root 51, left child 22, right child 63; preorder is 51 22 9 27 36 30 40 63 80 70."
+  },
+  {
+    "id": "TK-002",
+    "topic": "Coding & Technical",
+    "subtopic": "Data Structures",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A stack-based evaluator processes the postfix expression below from left to right. All operands are integers; '/' is integer division that truncates toward zero, '%' is the remainder, '^' is exponentiation. For a binary operator the first value popped is the right operand.\n```\n9 4 - 2 3 ^ 17 5 / 7 % + * 40 6 / 3 - + 10 +\n```\nWhat is the final value left on the stack?",
+    "options": [
+      {
+        "label": "-48",
+        "correct": false
+      },
+      {
+        "label": "47",
+        "correct": false
+      },
+      {
+        "label": "68",
+        "correct": true
+      },
+      {
+        "label": "-27",
+        "correct": false
+      }
+    ],
+    "explanation": "Evaluate stepwise: 9 4 - = 5; 2^3 = 8; 17/5 = 3; 3 % 7 = 3; 8+3 = 11; 5*11 = 55; 40/6 = 6; 6-3 = 3; 55+3 = 58; 58+10 = 68."
+  },
+  {
+    "id": "TK-003",
+    "topic": "Coding & Technical",
+    "subtopic": "Data Structures",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "An empty array-based binary min-heap (root at index 0, children of i at 2i+1 and 2i+2) receives these keys one at a time using standard insertion (append, then swap upward while smaller than the parent):\n42, 17, 63, 8, 25, 31, 5, 56, 12, 29\nThen deleteMin is performed twice (move the last element to the root, shrink the array, then swap downward with the smaller child while the child is smaller). What is the array afterwards?",
+    "options": [
+      {
+        "label": "8 12 29 17 25 63 31 56 42",
+        "correct": false
+      },
+      {
+        "label": "12 17 29 42 25 63 31 56",
+        "correct": true
+      },
+      {
+        "label": "12 17 31 29 25 42 63 56",
+        "correct": false
+      },
+      {
+        "label": "12 17 25 63 31 56 42 29",
+        "correct": false
+      }
+    ],
+    "explanation": "After the 10 insertions the array is 5 12 8 17 25 63 31 56 42 29. Each deleteMin removes the root and sifts the former last element down; after two deletions: 12 17 29 42 25 63 31 56."
+  },
+  {
+    "id": "TK-004",
+    "topic": "Coding & Technical",
+    "subtopic": "Data Structures",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "An open-addressing hash table has 13 slots numbered 0 to 12, all initially empty. Collisions are resolved by quadratic probing: the i-th probe for key k is slot (k mod 13 + i*i) mod 13, for i = 0, 1, 2, ... The keys below are inserted in this order and none is ever deleted:\n27, 40, 5, 14, 66, 18, 53\nIn which slot is the key 53 finally stored?",
+    "options": [
+      {
+        "label": "7",
+        "correct": false
+      },
+      {
+        "label": "0",
+        "correct": true
+      },
+      {
+        "label": "11",
+        "correct": false
+      },
+      {
+        "label": "1",
+        "correct": false
+      }
+    ],
+    "explanation": "Slots: 27->1, 40->2 (i=1), 5->5, 14->10 (i=3), 66->4 (i=4), 18->6 (i=1). For 53 (home slot 1): i=1..4 give 2,5,10,4 (all full); i=5 gives (1+25) mod 13 = 0, which is empty."
+  },
+  {
+    "id": "TK-005",
+    "topic": "Coding & Technical",
+    "subtopic": "Data Structures",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A binary tree with 12 distinct nodes has the following traversals:\nPreorder:  Q M E X L A Z C J W U D\nInorder:   E X M A L Q C J Z U W D\nWhat is its postorder traversal?",
+    "options": [
+      {
+        "label": "X E A L M J C U D W Z Q",
+        "correct": true
+      },
+      {
+        "label": "Q M Z E L C W X A J U D",
+        "correct": false
+      },
+      {
+        "label": "D U W J C Z A L X E M Q",
+        "correct": false
+      },
+      {
+        "label": "D W U Z J C Q L A M X E",
+        "correct": false
+      }
+    ],
+    "explanation": "Reconstruct recursively: the first preorder letter is the root, its position in the inorder sequence splits left and right subtrees. Reading the rebuilt tree left-right-root gives X E A L M J C U D W Z Q."
+  },
+  {
+    "id": "TK-006",
+    "topic": "Coding & Technical",
+    "subtopic": "Data Structures",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A singly linked list has 12 nodes holding these values from head to tail:\n14 -> 3 -> 22 -> 9 -> 31 -> 6 -> 18 -> 27 -> 11 -> 40 -> 5 -> 33\nThe next pointer of the last node (value 33) points back to the node holding 31, creating a cycle. Floyd's algorithm starts two pointers, slow and fast, at the head node. In each iteration slow moves 1 node, fast moves 2 nodes, and then the pointers are compared. What value is stored in the node where they first meet?",
+    "options": [
+      {
+        "label": "31",
+        "correct": false
+      },
+      {
+        "label": "27",
+        "correct": false
+      },
+      {
+        "label": "11",
+        "correct": true
+      },
+      {
+        "label": "33",
+        "correct": false
+      }
+    ],
+    "explanation": "Tail length before the cycle is 4 nodes and the cycle has 8 nodes. After t iterations slow is at cycle offset (t-4) mod 8 and fast at (2t-4) mod 8; they first coincide at t = 8, which is the node with value 11."
+  },
+  {
+    "id": "TK-007",
+    "topic": "Coding & Technical",
+    "subtopic": "Algorithms",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "The following Python function sorts a list using top-down merge sort and counts element-to-element comparisons in the merge step.\n```\ncnt = 0\ndef msort(a):\n    global cnt\n    if len(a) <= 1:\n        return a\n    m = len(a) // 2\n    L = msort(a[:m])\n    R = msort(a[m:])\n    out = []\n    i = j = 0\n    while i < len(L) and j < len(R):\n        cnt += 1\n        if L[i] <= R[j]:\n            out.append(L[i]); i += 1\n        else:\n            out.append(R[j]); j += 1\n    out += L[i:] + R[j:]\n    return out\nmsort([38, 27, 43, 3, 9, 82, 10, 5, 61, 19, 47])\nprint(cnt)\n```\nWhat value is printed?",
+    "options": [
+      {
+        "label": "27",
+        "correct": true
+      },
+      {
+        "label": "29",
+        "correct": false
+      },
+      {
+        "label": "17",
+        "correct": false
+      },
+      {
+        "label": "39",
+        "correct": false
+      }
+    ],
+    "explanation": "Splits are by len//2: 11 -> 5+6, 5 -> 2+3, 6 -> 3+3 and so on. Counting comparisons in each merge until one side runs out (not the leftover copies) gives a total of 27."
+  },
+  {
+    "id": "TK-008",
+    "topic": "Coding & Technical",
+    "subtopic": "Algorithms",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Consider this Python code (Lomuto partition scheme, last element as pivot, duplicates of the pivot move to the left part).\n```\ndef partition(a, lo, hi):\n    pivot = a[hi]\n    i = lo - 1\n    for j in range(lo, hi):\n        if a[j] <= pivot:\n            i += 1\n            a[i], a[j] = a[j], a[i]\n    a[i + 1], a[hi] = a[hi], a[i + 1]\n    return i + 1\n\na = [34, 7, 23, 32, 5, 62, 32, 3, 19, 32]\np = partition(a, 0, len(a) - 1)\nprint(*a)\n```\nWhat does the program print?",
+    "options": [
+      {
+        "label": "7 23 5 3 19 32 32 32 34 62",
+        "correct": false
+      },
+      {
+        "label": "19 7 23 32 5 32 32 3 34 62",
+        "correct": false
+      },
+      {
+        "label": "3 5 7 19 23 32 32 32 34 62",
+        "correct": false
+      },
+      {
+        "label": "7 23 32 5 32 3 19 32 34 62",
+        "correct": true
+      }
+    ],
+    "explanation": "Pivot is 32. Scanning left to right, every element <= 32 (7, 23, 32, 5, 32, 3, 19) is swapped into the growing left block, which disturbs the order of 34 and 62; finally the pivot swaps into index 7. Result: 7 23 32 5 32 3 19 32 34 62."
+  },
+  {
+    "id": "TK-009",
+    "topic": "Coding & Technical",
+    "subtopic": "Algorithms",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Six items have weights and values as listed. Each item can be taken at most once (0/1 knapsack) and the knapsack capacity is 13.\n```\nItem     1   2   3   4   5   6\nWeight   3   4   5   2   6   7\nValue   30  50  60  22  72  84\n```\nWhat is the maximum total value that can be carried?",
+    "options": [
+      {
+        "label": "160",
+        "correct": false
+      },
+      {
+        "label": "132",
+        "correct": false
+      },
+      {
+        "label": "144",
+        "correct": false
+      },
+      {
+        "label": "156",
+        "correct": true
+      }
+    ],
+    "explanation": "Standard 0/1 DP over capacity 0..13 (confirmed by enumerating all 64 subsets). Items 5+6 (weight 13) or items 2+4+6 (weight 13) both give 156; greedy by ratio gives less and reusing items gives more."
+  },
+  {
+    "id": "TK-010",
+    "topic": "Coding & Technical",
+    "subtopic": "Algorithms",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "An undirected weighted graph on vertices S, A, B, C, D, E, T has these edges (vertex-vertex: weight):\n```\nS-A: 6   S-B: 2   S-C: 9   B-A: 3\nB-D: 7   A-D: 1   A-E: 8   C-E: 3\nD-T: 10  E-T: 4   D-E: 5\n```\nWhat is the length of a shortest path from S to T?",
+    "options": [
+      {
+        "label": "16",
+        "correct": false
+      },
+      {
+        "label": "17",
+        "correct": false
+      },
+      {
+        "label": "15",
+        "correct": true
+      },
+      {
+        "label": "18",
+        "correct": false
+      }
+    ],
+    "explanation": "Dijkstra from S settles B=2, A=5, D=6, E=11 (via D), C=9, then T=min(D+10, E+4)=15 via S-B-A-D-E-T. The fewest-edge path S-C-E-T costs 16, so it is not shortest."
+  },
+  {
+    "id": "TK-011",
+    "topic": "Coding & Technical",
+    "subtopic": "Algorithms",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "An undirected graph is stored as adjacency lists; the neighbours of each vertex are kept in exactly the order shown.\n```\nA: C, B, E\nB: A, D, F\nC: A, F, G\nD: B, E\nE: A, D, H\nF: B, C, H\nG: C, H\nH: E, F, G\n```\nA recursive depth-first search starts at A and, at each vertex, examines its neighbours in the listed order, recursing into every vertex not yet visited. In what order are the vertices first visited?",
+    "options": [
+      {
+        "label": "A E H G C F B D",
+        "correct": false
+      },
+      {
+        "label": "A C B E F G D H",
+        "correct": false
+      },
+      {
+        "label": "A C F B D E H G",
+        "correct": true
+      },
+      {
+        "label": "A B D E H F C G",
+        "correct": false
+      }
+    ],
+    "explanation": "Following the lists strictly: A -> C (A's first neighbour) -> F (C's first unvisited) -> B -> D -> E -> H -> G, so the order is A C F B D E H G. An iterative stack that pushes neighbours in listed order, or BFS, gives different orders."
+  },
+  {
+    "id": "TK-012",
+    "topic": "Coding & Technical",
+    "subtopic": "Algorithms",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does this Python program print?\n```\na = [9, 4, 15, 21, 18, 30, 36, 33, 42, 48]\nn = len(a)\ncmp = 0\nfor i in range(n - 1):\n    swapped = False\n    for j in range(n - 1 - i):\n        cmp += 1\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n            swapped = True\n    if not swapped:\n        break\nprint(cmp)\n```",
+    "options": [
+      {
+        "label": "45",
+        "correct": false
+      },
+      {
+        "label": "17",
+        "correct": true
+      },
+      {
+        "label": "9",
+        "correct": false
+      },
+      {
+        "label": "18",
+        "correct": false
+      }
+    ],
+    "explanation": "Pass 1 makes 9 comparisons and 3 swaps (9/4, 21/18, 36/33), after which the list is already sorted. Pass 2 makes 8 comparisons (the inner range shrinks), finds no swap and breaks: 9 + 8 = 17."
+  },
+  {
+    "id": "TK-013",
+    "topic": "Coding & Technical",
+    "subtopic": "SQL",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Consider these tables (NULL means missing).\n```\ndept\nid  name\n1   Admin\n2   Ops\n3   Tech\n4   Legal\n\nemp\nid  name   dept_id  salary\n1   Asha   1        38000\n2   Bilal  2        52000\n3   Chen   2        41000\n4   Dev    3        39500\n5   Esha   3        45000\n6   Farid  3        39000\n7   Gita   NULL     60000\n8   Hari   2        36000\n9   Ira    1        40000\n```\nWhat does the following query return, in the order produced by ORDER BY? Each result row is written as (name, c).\n```\nSELECT d.name, COUNT(e.id) AS c\nFROM dept d LEFT JOIN emp e\n  ON e.dept_id = d.id AND e.salary > 40000\nGROUP BY d.name\nHAVING COUNT(e.id) < 2\nORDER BY d.name;\n```",
+    "options": [
+      {
+        "label": "(Admin, 0), (Legal, 0), (Tech, 1)",
+        "correct": true
+      },
+      {
+        "label": "(Tech, 1)",
+        "correct": false
+      },
+      {
+        "label": "(Admin, 1), (Legal, 1), (Tech, 1)",
+        "correct": false
+      },
+      {
+        "label": "(Admin, 0), (Legal, 0)",
+        "correct": false
+      }
+    ],
+    "explanation": "The salary filter is in the ON clause, so every department is kept and e.id counts only matching rows: Admin 0, Legal 0, Ops 2, Tech 1 (Dev 39500 is not above 40000). HAVING COUNT(e.id) < 2 removes Ops."
+  },
+  {
+    "id": "TK-014",
+    "topic": "Coding & Technical",
+    "subtopic": "SQL",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Given these tables:\n```\nA\nid\n1\n2\n3\n4\n5\n\nB\nref\n2\n4\nNULL\n4\n```\nFour queries are run separately:\n```\nQ1: SELECT COUNT(*) FROM A WHERE id NOT IN (SELECT ref FROM B);\nQ2: SELECT COUNT(*) FROM A WHERE NOT EXISTS (SELECT 1 FROM B WHERE B.ref = A.id);\nQ3: SELECT COUNT(*) FROM A WHERE id IN (SELECT ref FROM B);\nQ4: SELECT COUNT(*) FROM A JOIN B ON A.id = B.ref;\n```\nThe single number returned by Q1, Q2, Q3, Q4 respectively is:",
+    "options": [
+      {
+        "label": "3, 3, 2, 3",
+        "correct": false
+      },
+      {
+        "label": "0, 3, 2, 3",
+        "correct": true
+      },
+      {
+        "label": "0, 3, 2, 2",
+        "correct": false
+      },
+      {
+        "label": "0, 4, 2, 3",
+        "correct": false
+      }
+    ],
+    "explanation": "Because B.ref contains a NULL, id NOT IN (...) is never TRUE (it is UNKNOWN or FALSE), so Q1 = 0. Q2 = 3 (ids 1, 3, 5). Q3 = 2 (ids 2, 4). Q4 joins duplicates: id 2 once, id 4 twice = 3."
+  },
+  {
+    "id": "TK-015",
+    "topic": "Coding & Technical",
+    "subtopic": "SQL",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Table emp (salary values are in thousands; NULL means unknown):\n```\nemp\nid  name  dept  salary\n1   Ravi  D1    50\n2   Sana  D1    70\n3   Tej   D1    NULL\n4   Uma   D2    40\n5   Vik   D2    40\n6   Wen   D2    55\n7   Xin   D3    90\n8   Yash  D3    NULL\n9   Zoya  D3    60\n```\nWhat does the following query return (names in the order produced by ORDER BY)?\n```\nSELECT name FROM emp e\nWHERE salary > (SELECT AVG(salary) FROM emp WHERE dept = e.dept)\nORDER BY name;\n```",
+    "options": [
+      {
+        "label": "Sana, Xin, Zoya",
+        "correct": false
+      },
+      {
+        "label": "Ravi, Sana, Wen, Xin, Zoya",
+        "correct": false
+      },
+      {
+        "label": "Sana, Wen, Xin, Zoya",
+        "correct": false
+      },
+      {
+        "label": "Sana, Wen, Xin",
+        "correct": true
+      }
+    ],
+    "explanation": "AVG ignores NULL: D1 avg = 60 (Sana 70 qualifies), D2 avg = 45 (Wen 55), D3 avg = 75 (Xin 90; Zoya 60 does not). Employees with NULL salary compare as UNKNOWN and are dropped. Result: Sana, Wen, Xin."
+  },
+  {
+    "id": "TK-016",
+    "topic": "Coding & Technical",
+    "subtopic": "SQL",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Given these tables (qty can be NULL):\n```\nproducts\npid  price\n1    120\n2    75\n3    200\n\norders\noid  cust   pid  qty\n1    Kiran  1    2\n2    Kiran  3    NULL\n3    Lata   2    4\n4    Lata   1    1\n5    Mohan  3    1\n6    Mohan  2    2\n7    Mohan  1    NULL\n8    Nila   3    3\n9    Nila   2    1\n```\nWhat does this query return, in ORDER BY order? Each row is written as (cust, tot).\n```\nSELECT o.cust, SUM(o.qty * p.price) AS tot\nFROM orders o JOIN products p ON p.pid = o.pid\nGROUP BY o.cust\nHAVING SUM(o.qty * p.price) >\n       (SELECT AVG(o2.qty * p2.price)\n        FROM orders o2 JOIN products p2 ON p2.pid = o2.pid)\nORDER BY o.cust;\n```",
+    "options": [
+      {
+        "label": "(Lata, 420), (Mohan, 350), (Nila, 675)",
+        "correct": true
+      },
+      {
+        "label": "(Nila, 675)",
+        "correct": false
+      },
+      {
+        "label": "(Kiran, 240), (Lata, 420), (Mohan, 350), (Nila, 675)",
+        "correct": false
+      },
+      {
+        "label": "(Lata, 420), (Nila, 675)",
+        "correct": false
+      }
+    ],
+    "explanation": "Customer totals (NULL lines contribute nothing): Kiran 240, Lata 420, Mohan 350, Nila 675. The scalar subquery averages order lines (7 non-NULL values, sum 1685), about 240.7, not customers. Kiran's 240 is below it, so Lata, Mohan, Nila remain."
+  },
+  {
+    "id": "TK-017",
+    "topic": "Coding & Technical",
+    "subtopic": "SQL",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Table emp (mgr holds the id of the employee's manager; NULL means no manager; sal can also be NULL):\n```\nemp\nid  name    mgr   sal\n1   Aman    NULL  90\n2   Bela    1     70\n3   Chirag  1     95\n4   Divya   2     70\n5   Eli     2     80\n6   Fiona   3     60\n7   Gopal   3     NULL\n8   Hema    5     85\n9   Ishan   7     50\n```\nHow many rows does the following query return?\n```\nSELECT COUNT(*)\nFROM emp e LEFT JOIN emp m ON e.mgr = m.id\nWHERE e.sal > m.sal OR m.sal IS NULL;\n```",
+    "options": [
+      {
+        "label": "3",
+        "correct": false
+      },
+      {
+        "label": "4",
+        "correct": false
+      },
+      {
+        "label": "5",
+        "correct": true
+      },
+      {
+        "label": "6",
+        "correct": false
+      }
+    ],
+    "explanation": "Rows kept: Aman (no manager, m.sal NULL), Chirag 95>90, Eli 80>70, Hema 85>80, and Ishan (his manager Gopal has NULL sal). Gopal's own sal is NULL but his manager's sal is not, so the test is UNKNOWN and he is dropped. Total 5."
+  },
+  {
+    "id": "TK-018",
+    "topic": "Coding & Technical",
+    "subtopic": "SQL",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Given tables X and Y (NULL is a missing value):\n```\nX\nv\n1\n1\n2\n3\nNULL\nNULL\n\nY\nv\n1\n2\n2\nNULL\n4\n```\nHow many rows do these three separate queries return, in the order listed?\n```\n1) SELECT v FROM X UNION SELECT v FROM Y;\n2) SELECT X.v FROM X JOIN Y ON X.v = Y.v;\n3) SELECT v FROM X INTERSECT SELECT v FROM Y;\n```",
+    "options": [
+      {
+        "label": "5, 4, 3",
+        "correct": true
+      },
+      {
+        "label": "11, 4, 3",
+        "correct": false
+      },
+      {
+        "label": "5, 6, 3",
+        "correct": false
+      },
+      {
+        "label": "5, 4, 2",
+        "correct": false
+      }
+    ],
+    "explanation": "UNION removes duplicates and treats NULLs as equal: {1,2,3,4,NULL} = 5 rows. The join multiplies matches (1: 2x1, 2: 1x2) and NULL = NULL is never true: 4 rows. INTERSECT also treats NULLs as equal: {1,2,NULL} = 3 rows."
+  },
+  {
+    "id": "TK-019",
+    "topic": "Coding & Technical",
+    "subtopic": "Object-Oriented Programming",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What is printed by this Java program? (Each method returns the stated label.)\n```java\npublic class Main {\n    public static void main(String[] args) {\n        P p = new C();\n        C c = new C();\n        Object s = \"k\";\n        System.out.println(p.n + \" \" + p.who(s) + \" \" + p.who(\"k\") + \" \"\n            + p.who(7) + \" \" + c.who(7) + \" \" + p.via(\"k\") + \" \" + p.id());\n    }\n}\nclass P {\n    String n = \"P\";\n    String who(Object o) { return \"P.obj\"; }\n    String who(String s) { return \"P.str\"; }\n    String via(Object o) { return who(o); }\n    static String id() { return \"P.id\"; }\n}\nclass C extends P {\n    String n = \"C\";\n    String who(Object o) { return \"C.obj\"; }\n    String who(Integer i) { return \"C.int\"; }\n    static String id() { return \"C.id\"; }\n}\n```",
+    "options": [
+      {
+        "label": "C C.obj C.str C.obj C.int C.obj C.id",
+        "correct": false
+      },
+      {
+        "label": "P C.obj P.str C.obj C.int C.obj P.id",
+        "correct": true
+      },
+      {
+        "label": "P C.obj P.str C.int C.obj P.str P.id",
+        "correct": false
+      },
+      {
+        "label": "P P.obj P.str P.obj C.int P.obj P.id",
+        "correct": false
+      }
+    ],
+    "explanation": "Fields and static methods are bound by the static type P: n = P, id() = P.id. who(s) with static type Object and who(7) (boxed to Object for type P) are chosen at compile time as who(Object) and dispatched to C.obj. who(\"k\") resolves to who(String), which C does not override: P.str. c.who(7) picks the most specific who(Integer): C.int. via(\"k\") calls who(Object) dynamically: C.obj."
+  },
+  {
+    "id": "TK-020",
+    "topic": "Coding & Technical",
+    "subtopic": "Object-Oriented Programming",
+    "difficulty": "HARD",
+    "kind": "MULTIPLE",
+    "marks": 2,
+    "prompt": "Consider this Java code, which compiles:\n```java\nimport java.io.IOException;\nclass Base {\n    Number f(int x) throws IOException { return x; }\n}\n```\nWhich of the following declarations, placed alone as the only member of a class `Sub extends Base` in the same package, compile without error? Select all that apply.",
+    "options": [
+      {
+        "label": "Number f(int x) throws Exception { return x; }",
+        "correct": false
+      },
+      {
+        "label": "Integer f(int x) { return x; }",
+        "correct": true
+      },
+      {
+        "label": "int f(int x) { return x; }",
+        "correct": false
+      },
+      {
+        "label": "Number f(long x) throws Exception { return x; }",
+        "correct": true
+      },
+      {
+        "label": "static Number f(int x) throws IOException { return x; }",
+        "correct": false
+      }
+    ],
+    "explanation": "Integer is a legal covariant return and dropping the checked exception is allowed (overriding). 'long x' changes the parameter list, so it is an overload and may declare any exceptions. A broader checked exception, a static method hiding an instance method, and an incompatible primitive return type are all compile errors."
+  },
+  {
+    "id": "TK-021",
+    "topic": "Coding & Technical",
+    "subtopic": "Object-Oriented Programming",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What does this Python 3 program print?\n```python\nclass A:\n    def go(self): return [\"A\"]\nclass B(A):\n    def go(self): return [\"B\"] + super().go()\nclass C(A):\n    def go(self): return [\"C\"] + super().go()\nclass D(B, C):\n    def go(self): return [\"D\"] + super().go()\nclass E(C, B):\n    pass\nclass G(D, A):\n    def go(self): return [\"G\"] + super().go()\nprint(\"\".join(D().go()), \"\".join(E().go()), \"\".join(G().go()))\n```",
+    "options": [
+      {
+        "label": "DBCA CBA GDBCA",
+        "correct": true
+      },
+      {
+        "label": "DBA CA GDBA",
+        "correct": false
+      },
+      {
+        "label": "DCBA CBA GDCBA",
+        "correct": false
+      },
+      {
+        "label": "DBCA CBA GDA",
+        "correct": false
+      }
+    ],
+    "explanation": "Python uses C3 linearization. D's MRO is D, B, C, A, so D().go() gives DBCA; E's MRO is E, C, B, A giving CBA; G(D, A) has MRO G, D, B, C, A, so super() inside G continues through D, B, C, A: GDBCA."
+  },
+  {
+    "id": "TK-022",
+    "topic": "Coding & Technical",
+    "subtopic": "DBMS",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A relation R(A, B, C, D, E, F) satisfies exactly the functional dependencies below (and those they imply):\n```\nAB -> C\nC -> D\nD -> B\nDE -> F\nF -> A\n```\nWhich option lists ALL candidate keys of R (minimal attribute sets whose closure is every attribute)?",
+    "options": [
+      {
+        "label": "CE, DE, ABE, BEF",
+        "correct": true
+      },
+      {
+        "label": "CE, DE, ABE",
+        "correct": false
+      },
+      {
+        "label": "CE, DE, BEF",
+        "correct": false
+      },
+      {
+        "label": "CE, DE, ABE, BEF, CDE",
+        "correct": false
+      }
+    ],
+    "explanation": "E never appears on a right-hand side, so every key contains E. (CE)+ = CEDBFA, (DE)+ = DEBFAC, (ABE)+ = ABECDF, (BEF)+ = BEFACD; none of them can be shrunk, and no other minimal set works."
+  },
+  {
+    "id": "TK-023",
+    "topic": "Coding & Technical",
+    "subtopic": "DBMS",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A relation R(A, B, C, D, E) has atomic attribute values and satisfies exactly these functional dependencies (and everything they imply):\n```\nAB -> D\nCD -> E\nE -> B\n```\nWhat is the highest normal form that R is guaranteed to be in?",
+    "options": [
+      {
+        "label": "1NF but not 2NF",
+        "correct": false
+      },
+      {
+        "label": "2NF but not 3NF",
+        "correct": false
+      },
+      {
+        "label": "BCNF",
+        "correct": false
+      },
+      {
+        "label": "3NF but not BCNF",
+        "correct": true
+      }
+    ],
+    "explanation": "Candidate keys: ABC, ACD, ACE (C and A appear on no right-hand side). Every attribute is prime, so there are no partial or transitive dependencies on non-prime attributes: R is in 3NF. But E -> B and CD -> E have non-superkey left sides, so R is not in BCNF."
+  },
+  {
+    "id": "TK-024",
+    "topic": "Coding & Technical",
+    "subtopic": "DBMS",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Three transactions T1, T2 and T3 run as the following schedule (r = read, w = write, the digit is the transaction, the letter is the data item; operations are listed in the order executed):\n```\nr1(Y) w3(Z) r3(Y) r2(Z) w1(X) r3(Y) w1(Y) r2(Y) w2(Y)\n```\nWhich serial schedule is conflict-equivalent to it?",
+    "options": [
+      {
+        "label": "T1 -> T3 -> T2",
+        "correct": false
+      },
+      {
+        "label": "T3 -> T2 -> T1",
+        "correct": false
+      },
+      {
+        "label": "T3 -> T1 -> T2",
+        "correct": true
+      },
+      {
+        "label": "The schedule is not conflict serializable",
+        "correct": false
+      }
+    ],
+    "explanation": "Build the precedence graph from conflicting pairs on different transactions: T3->T1 (r3(Y) before w1(Y)), T3->T2 (w3(Z) before r2(Z)), T1->T2 (w1(Y) before r2(Y)). It is acyclic with the single topological order T3, T1, T2."
+  },
+  {
+    "id": "TK-025",
+    "topic": "Coding & Technical",
+    "subtopic": "Operating Systems",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Five processes arrive as shown (times in ms). The scheduler is preemptive Shortest Remaining Time First: at every instant the ready process with the smallest remaining burst runs, ties go to the lower process number, and context-switch time is zero.\n```\nProcess  Arrival  Burst\nP1       0        8\nP2       1        4\nP3       2        9\nP4       3        5\nP5       5        2\n```\nWhat is the average waiting time?",
+    "options": [
+      {
+        "label": "6.4 ms",
+        "correct": true
+      },
+      {
+        "label": "8.0 ms",
+        "correct": false
+      },
+      {
+        "label": "11.2 ms",
+        "correct": false
+      },
+      {
+        "label": "14.4 ms",
+        "correct": false
+      }
+    ],
+    "explanation": "Timeline: P1 0-1, P2 1-5, P5 5-7, P4 7-12, P1 12-19, P3 19-28. Waiting = finish - arrival - burst: P1 11, P2 0, P3 17, P4 4, P5 0; average 32/5 = 6.4 ms."
+  },
+  {
+    "id": "TK-026",
+    "topic": "Coding & Technical",
+    "subtopic": "Operating Systems",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Round-Robin scheduling with time quantum 3 ms is used on the processes below (times in ms, zero context-switch cost). If a new process arrives at the same instant a running process's quantum expires, the new arrival is placed in the ready queue BEFORE the preempted process.\n```\nProcess  Arrival  Burst\nP1       0        7\nP2       2        5\nP3       3        3\nP4       6        4\nP5       9        2\n```\nWhat is the average waiting time?",
+    "options": [
+      {
+        "label": "8.6 ms",
+        "correct": false
+      },
+      {
+        "label": "6.6 ms",
+        "correct": false
+      },
+      {
+        "label": "4.8 ms",
+        "correct": false
+      },
+      {
+        "label": "9.0 ms",
+        "correct": true
+      }
+    ],
+    "explanation": "Order of execution: P1 0-3, P2 3-6, P3 6-9, P1 9-12, P4 12-15, P2 15-17, P5 17-19, P1 19-20, P4 20-21. Waiting times: P1 13, P2 10, P3 3, P4 11, P5 8; average 45/5 = 9.0 ms."
+  },
+  {
+    "id": "TK-027",
+    "topic": "Coding & Technical",
+    "subtopic": "Operating Systems",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A process with 3 initially empty page frames references these pages in order:\n```\n2 1 4 2 1 4 6 2 1 6 5 2 5 3 1 4 3 5\n```\nHow many page faults occur under FIFO, LRU and Optimal replacement respectively (every first reference counts as a fault)?",
+    "options": [
+      {
+        "label": "FIFO 10, LRU 8, OPT 6",
+        "correct": false
+      },
+      {
+        "label": "FIFO 9, LRU 12, OPT 7",
+        "correct": true
+      },
+      {
+        "label": "FIFO 9, LRU 8, OPT 7",
+        "correct": false
+      },
+      {
+        "label": "FIFO 9, LRU 6, OPT 11",
+        "correct": false
+      }
+    ],
+    "explanation": "Simulating with 3 frames: FIFO 9 faults, LRU 12, Optimal 7 (Optimal confirmed by exhaustive search). With 4 frames the counts would be 10/8/6, i.e. FIFO gets worse (Belady's anomaly)."
+  },
+  {
+    "id": "TK-028",
+    "topic": "Coding & Technical",
+    "subtopic": "Operating Systems",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A system uses the Banker's algorithm with three resource types R1, R2, R3. The current state is below, and Available = (2, 2, 3).\n```\nProcess  Allocation  Max\n         R1 R2 R3    R1 R2 R3\nP0       3  3  0     7  5  4\nP1       2  0  3     4  4  4\nP2       1  0  2     1  2  2\nP3       3  3  0     3  3  4\nP4       0  0  3     4  0  4\n```\nHow many different safe sequences (orderings of all five processes in which each can run to completion in turn) exist from this state?",
+    "options": [
+      {
+        "label": "4",
+        "correct": false
+      },
+      {
+        "label": "8",
+        "correct": false
+      },
+      {
+        "label": "12",
+        "correct": false
+      },
+      {
+        "label": "6",
+        "correct": true
+      }
+    ],
+    "explanation": "Need = Max - Allocation: P0 (4,2,4), P1 (2,4,1), P2 (0,2,0), P3 (0,0,4), P4 (4,0,1). Enumerating all 120 orders and checking Need <= Work at each step (Work grows by the finished process's allocation) leaves exactly 6 safe sequences: P2 and P3 must go first (in that order), then P0, P1, P4 may follow in any order (3! = 6)."
+  },
+  {
+    "id": "TK-029",
+    "topic": "Coding & Technical",
+    "subtopic": "Computer Networks",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A host has the IPv4 address 172.19.205.77 with subnet mask 255.255.224.0. What is the broadcast address of the subnet to which it belongs?",
+    "options": [
+      {
+        "label": "172.19.192.0",
+        "correct": false
+      },
+      {
+        "label": "172.19.223.254",
+        "correct": false
+      },
+      {
+        "label": "172.19.207.255",
+        "correct": false
+      },
+      {
+        "label": "172.19.223.255",
+        "correct": true
+      }
+    ],
+    "explanation": "Mask 255.255.224.0 is /19, so the third octet is divided in blocks of 32: 205 lies in the block 192-223. Network 172.19.192.0, broadcast 172.19.223.255 (the last usable host is 172.19.223.254)."
+  },
+  {
+    "id": "TK-030",
+    "topic": "Coding & Technical",
+    "subtopic": "Computer Networks",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "An organisation receives the block 10.40.16.0/21. Four departments need these host counts: Lab 30, Eng 480, HR 100, Sales 255. Using VLSM, each subnet is the smallest power-of-two block that holds the hosts plus the network and broadcast addresses. Subnets are carved from the start of the block in decreasing order of size, and each begins at an address that is a multiple of its own block size. What is the network address (with prefix) of the Lab subnet?",
+    "options": [
+      {
+        "label": "10.40.19.128/27",
+        "correct": false
+      },
+      {
+        "label": "10.40.20.128/27",
+        "correct": true
+      },
+      {
+        "label": "10.40.16.0/27",
+        "correct": false
+      },
+      {
+        "label": "10.40.21.0/27",
+        "correct": false
+      }
+    ],
+    "explanation": "Sizes: Eng 482 -> 512 (/23), Sales 257 -> 512 (/23, since 255 hosts do not fit a /24), HR 102 -> 128 (/25), Lab 32 (/27). Allocation: Eng 10.40.16.0/23, Sales 10.40.18.0/23, HR 10.40.20.0/25, Lab 10.40.20.128/27."
+  },
+  {
+    "id": "TK-031",
+    "topic": "Coding & Technical",
+    "subtopic": "Computer Networks",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A 8 Mbps link of length 4600 km is used by a Go-Back-N sender with fixed 1500-byte frames. Signals propagate at 2 x 10^8 m/s. Acknowledgement frames are tiny, so their transmission time and all processing delays are ignored. What is the smallest sender window W (in frames) that keeps the link 100% utilised, and the smallest number of bits for the sequence-number field that lets Go-Back-N work correctly with that window?",
+    "options": [
+      {
+        "label": "W = 31 frames, 5 bits",
+        "correct": false
+      },
+      {
+        "label": "W = 32 frames, 5 bits",
+        "correct": false
+      },
+      {
+        "label": "W = 32 frames, 6 bits",
+        "correct": true
+      },
+      {
+        "label": "W = 64 frames, 7 bits",
+        "correct": false
+      }
+    ],
+    "explanation": "Tt = 12000/8e6 = 1.5 ms, Tp = 4.6e6/2e8 = 23 ms. Utilisation = W*Tt/(Tt+2Tp) >= 1 gives W >= 1 + 2*23/1.5 = 31.67, so W = 32. Go-Back-N needs W <= 2^k - 1, so 2^5 - 1 = 31 is too small and k = 6."
+  },
+  {
+    "id": "TK-032",
+    "topic": "Coding & Technical",
+    "subtopic": "Computer Networks",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A TCP Tahoe sender is modelled in transmission rounds of one RTT each; all values are in MSS. In round 1, cwnd = 1 and ssthresh = 20. At the end of a round with no loss: if cwnd < ssthresh the window doubles but is capped at ssthresh, otherwise it grows by 1. A timeout is detected at the end of rounds 9 and 17; each time, ssthresh becomes floor(cwnd/2) using the window of the round just finished, and cwnd is 1 in the next round. What is cwnd in round 22?",
+    "options": [
+      {
+        "label": "13",
+        "correct": false
+      },
+      {
+        "label": "8",
+        "correct": true
+      },
+      {
+        "label": "16",
+        "correct": false
+      },
+      {
+        "label": "19",
+        "correct": false
+      }
+    ],
+    "explanation": "Rounds 1-9: 1,2,4,8,16,20,21,22,23. Timeout: ssthresh = 11; rounds 10-17: 1,2,4,8,11,12,13,14. Timeout: ssthresh = 7; rounds 18-22: 1,2,4,7,8. So cwnd in round 22 is 8."
+  }
+]

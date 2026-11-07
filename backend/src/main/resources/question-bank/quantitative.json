@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "QA-001",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Time and Work",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A, B and C working alone can finish a job in 24, 36 and 48 days respectively. All three start together. After 6 days A leaves, and after 4 more days C also leaves, so that B has to finish the remaining work alone. For how many days in all was the job on, counted from the start?",
+    "options": [
+      {
+        "label": "19.5 days",
+        "correct": true
+      },
+      {
+        "label": "17.5 days",
+        "correct": false
+      },
+      {
+        "label": "19 days",
+        "correct": false
+      },
+      {
+        "label": "20.5 days",
+        "correct": false
+      }
+    ],
+    "explanation": "LCM 144: A, B, C do 6, 4, 3 units/day. First 6 days: 13x6 = 78. Next 4 days: 7x4 = 28 (total 106). Left 38 units at 4/day = 9.5 days. Total 6 + 4 + 9.5 = 19.5 days."
+  },
+  {
+    "id": "QA-002",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Time and Work",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "20 workers, working 6 hours a day, can complete a project in 18 days. They work for 6 days; then 10 more workers join and everybody starts working 8 hours a day. In how many days in all (from the start) is the project completed?",
+    "options": [
+      {
+        "label": "12 days",
+        "correct": true
+      },
+      {
+        "label": "14 days",
+        "correct": false
+      },
+      {
+        "label": "15 days",
+        "correct": false
+      },
+      {
+        "label": "11 days",
+        "correct": false
+      }
+    ],
+    "explanation": "Total work = 20x18x6 = 2160 worker-hours. Done in 6 days: 720. Left 1440 at 30x8 = 240 per day = 6 days. Total 6 + 6 = 12 days."
+  },
+  {
+    "id": "QA-003",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Time and Work",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A can complete a piece of work alone in 12 days and B alone in 16 days. They work on alternate days, and B starts on the first day (B on day 1, A on day 2, B on day 3, and so on). In how many days is the work finished?",
+    "options": [
+      {
+        "label": "14 days",
+        "correct": false
+      },
+      {
+        "label": "13 2/3 days",
+        "correct": false
+      },
+      {
+        "label": "13 3/4 days",
+        "correct": true
+      },
+      {
+        "label": "13 1/2 days",
+        "correct": false
+      }
+    ],
+    "explanation": "LCM 48: A = 4, B = 3 units/day. Each 2-day cycle gives 7 units; 6 cycles (12 days) give 42. Day 13 (B) adds 3 -> 45. Day 14 (A) needs 3 of 4 units = 3/4 day. Total 13 3/4 days."
+  },
+  {
+    "id": "QA-004",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Pipes and Cisterns",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Pipe A can fill an empty tank in 12 hours and pipe B in 15 hours. A leak at the bottom can empty a full tank in 30 hours and it leaks at a constant rate all the time. Pipes A and B are opened alternately for one hour each, A first, and the leak is always open. How many hours are needed to fill the empty tank?",
+    "options": [
+      {
+        "label": "20 hours",
+        "correct": false
+      },
+      {
+        "label": "24 hours",
+        "correct": true
+      },
+      {
+        "label": "22 hours",
+        "correct": false
+      },
+      {
+        "label": "25 hours",
+        "correct": false
+      }
+    ],
+    "explanation": "Rates per hour: A 5/60, B 4/60, leak 2/60. An A-hour nets 3/60, a B-hour nets 2/60, so each 2-hour pair adds 5/60 = 1/12. After exactly 12 pairs (24 hours) the tank is full, with no earlier overflow."
+  },
+  {
+    "id": "QA-005",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Pipes and Cisterns",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Two pipes A and B together can fill a tank in 12 hours. Pipe A alone takes 10 hours less than pipe B alone. How many hours does pipe B alone take to fill the tank?",
+    "options": [
+      {
+        "label": "20 hours",
+        "correct": false
+      },
+      {
+        "label": "24 hours",
+        "correct": false
+      },
+      {
+        "label": "30 hours",
+        "correct": true
+      },
+      {
+        "label": "36 hours",
+        "correct": false
+      }
+    ],
+    "explanation": "Let A take x hours, B take x + 10. 1/x + 1/(x+10) = 1/12 -> 12(2x+10) = x^2 + 10x -> x^2 - 14x - 120 = 0 -> x = 20. So B alone takes 30 hours."
+  },
+  {
+    "id": "QA-006",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Time Speed Distance",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Two towns P and Q are 436 km apart. A car leaves P towards Q at 60 km/h. At the same moment another car leaves Q towards P at 80 km/h, but this second car rests for 15 minutes after every 80 km it covers (it does not rest at the start). After how long from the start do the cars meet?",
+    "options": [
+      {
+        "label": "3 h 24 min",
+        "correct": true
+      },
+      {
+        "label": "3 h 7 min",
+        "correct": false
+      },
+      {
+        "label": "3 h 30 min",
+        "correct": false
+      },
+      {
+        "label": "3 h 36 min",
+        "correct": false
+      }
+    ],
+    "explanation": "The second car repeats a 1.25 h cycle (1 h running, 15 min rest) covering 80 km. At 2.5 h: 150 + 160 = 310 km covered, and the second car is running again. Left 126 km at 140 km/h = 0.9 h. Total 3.4 h = 3 h 24 min."
+  },
+  {
+    "id": "QA-007",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Time Speed Distance",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A driver covers a 360 km trip in three equal-distance parts at speeds 40 km/h, 60 km/h and 120 km/h respectively, and takes a total of 24 minutes of rest in between. What is the average speed for the whole trip including the rest?",
+    "options": [
+      {
+        "label": "60 km/h",
+        "correct": false
+      },
+      {
+        "label": "56.25 km/h",
+        "correct": true
+      },
+      {
+        "label": "73.33 km/h",
+        "correct": false
+      },
+      {
+        "label": "54 km/h",
+        "correct": false
+      }
+    ],
+    "explanation": "Times: 120/40 = 3 h, 120/60 = 2 h, 120/120 = 1 h, total 6 h, plus 0.4 h rest = 6.4 h. Average = 360/6.4 = 56.25 km/h."
+  },
+  {
+    "id": "QA-008",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Time Speed Distance",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Two cyclists start together from the same point of a circular track 600 m long and ride in the same direction at 7 m/s and 10 m/s. Counting every instant after the start up to and including exactly 1 hour, how many times do they meet at a point other than the starting point?",
+    "options": [
+      {
+        "label": "6",
+        "correct": false
+      },
+      {
+        "label": "15",
+        "correct": false
+      },
+      {
+        "label": "12",
+        "correct": true
+      },
+      {
+        "label": "18",
+        "correct": false
+      }
+    ],
+    "explanation": "The faster gains 3 m/s, so they meet every 600/3 = 200 s: 18 meetings in 3600 s. Both are at the start only when t is a multiple of 600 s: 6 of those meetings. Others: 18 - 6 = 12."
+  },
+  {
+    "id": "QA-009",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Trains",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Train A passes a signal pole in 15 seconds and crosses a 300 m long platform in 30 seconds. Train B is 200 m long and runs at 108 km/h on a parallel track in the same direction. How long does B take to completely overtake A?",
+    "options": [
+      {
+        "label": "10 seconds",
+        "correct": false
+      },
+      {
+        "label": "25 seconds",
+        "correct": false
+      },
+      {
+        "label": "50 seconds",
+        "correct": true
+      },
+      {
+        "label": "20 seconds",
+        "correct": false
+      }
+    ],
+    "explanation": "L/15 = (L+300)/30 gives L = 300 m and speed of A = 20 m/s. B = 108 km/h = 30 m/s. Relative speed 10 m/s over 300 + 200 = 500 m -> 50 s. (Opposite directions would give 10 s.)"
+  },
+  {
+    "id": "QA-010",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Trains",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A 240 m long train passes a man who is walking at 6 km/h towards the train (opposite to its direction) in exactly 12 seconds. What is the speed of the train?",
+    "options": [
+      {
+        "label": "72 km/h",
+        "correct": false
+      },
+      {
+        "label": "66 km/h",
+        "correct": true
+      },
+      {
+        "label": "78 km/h",
+        "correct": false
+      },
+      {
+        "label": "60 km/h",
+        "correct": false
+      }
+    ],
+    "explanation": "Relative speed = 240/12 = 20 m/s = 72 km/h. They approach each other, so train speed = 72 - 6 = 66 km/h."
+  },
+  {
+    "id": "QA-011",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Boats and Streams",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A boat takes 10 hours to go 36 km upstream and 48 km downstream, and 14 hours to go 54 km upstream and 60 km downstream. How long will it take to go 90 km upstream and 120 km downstream?",
+    "options": [
+      {
+        "label": "22.5 hours",
+        "correct": false
+      },
+      {
+        "label": "24 hours",
+        "correct": false
+      },
+      {
+        "label": "25 hours",
+        "correct": true
+      },
+      {
+        "label": "27.5 hours",
+        "correct": false
+      }
+    ],
+    "explanation": "With u, d the upstream and downstream speeds: 36/u + 48/d = 10 and 54/u + 60/d = 14. Solving gives u = 6, d = 12 km/h. Time = 90/6 + 120/12 = 15 + 10 = 25 hours."
+  },
+  {
+    "id": "QA-012",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Boats and Streams",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A boat that moves at 12 km/h in still water goes 45 km down a river and returns the same 45 km upstream. The round trip takes 8 hours in total. How long does the upstream part of the trip take?",
+    "options": [
+      {
+        "label": "5 hours",
+        "correct": true
+      },
+      {
+        "label": "3 hours",
+        "correct": false
+      },
+      {
+        "label": "4 hours",
+        "correct": false
+      },
+      {
+        "label": "6 hours",
+        "correct": false
+      }
+    ],
+    "explanation": "45/(12+s) + 45/(12-s) = 8 -> 45 x 24 = 8(144 - s^2) -> s^2 = 9, s = 3 km/h. Upstream speed 9 km/h, so upstream time = 45/9 = 5 hours (downstream takes 3 hours)."
+  },
+  {
+    "id": "QA-013",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Percentages",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "The population of a town grew by 20% in the first year, fell by 10% in the second year and grew by 25% in the third year, ending at 13,500 after three years. What was its population at the end of the second year?",
+    "options": [
+      {
+        "label": "10,800",
+        "correct": true
+      },
+      {
+        "label": "10,000",
+        "correct": false
+      },
+      {
+        "label": "12,000",
+        "correct": false
+      },
+      {
+        "label": "11,250",
+        "correct": false
+      }
+    ],
+    "explanation": "Net factor = 1.20 x 0.90 x 1.25 = 1.35, so the starting population = 13,500/1.35 = 10,000. After year 1: 12,000; after year 2: 12,000 x 0.9 = 10,800 (equivalently 13,500/1.25)."
+  },
+  {
+    "id": "QA-014",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Percentages",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "In a two-candidate election, 8% of the votes polled were invalid. The winner got 55% of the valid votes and won by 2,760 votes. If 20% of the registered electors did not vote, how many electors were registered?",
+    "options": [
+      {
+        "label": "30,000",
+        "correct": false
+      },
+      {
+        "label": "37,500",
+        "correct": true
+      },
+      {
+        "label": "34,500",
+        "correct": false
+      },
+      {
+        "label": "40,000",
+        "correct": false
+      }
+    ],
+    "explanation": "Margin = 55% - 45% = 10% of valid votes. Valid = 92% of polled, so 0.10 x 0.92 x polled = 2760 -> polled = 30,000. Polled = 80% of electors, so electors = 30,000/0.8 = 37,500."
+  },
+  {
+    "id": "QA-015",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Profit and Loss",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A dishonest shopkeeper marks an article 50% above its cost, then allows successive discounts of 20% and 10% on the marked price. He also gives only 900 g while charging for 1 kg. What is his overall profit percentage?",
+    "options": [
+      {
+        "label": "20%",
+        "correct": true
+      },
+      {
+        "label": "8%",
+        "correct": false
+      },
+      {
+        "label": "10.8%",
+        "correct": false
+      },
+      {
+        "label": "18%",
+        "correct": false
+      }
+    ],
+    "explanation": "Take cost of 1 kg = 100. Price charged for '1 kg' = 100 x 1.5 x 0.8 x 0.9 = 108. He actually delivers 900 g costing 90. Profit = 108 - 90 = 18 on cost 90 = 20%."
+  },
+  {
+    "id": "QA-016",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Profit and Loss",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A trader sells two gadgets at Rs 1,800 each. On the first he gains 25% and on the second he loses 20%. What is his net result on the whole transaction?",
+    "options": [
+      {
+        "label": "Loss of Rs 45",
+        "correct": false
+      },
+      {
+        "label": "Loss of Rs 90",
+        "correct": true
+      },
+      {
+        "label": "Loss of Rs 180",
+        "correct": false
+      },
+      {
+        "label": "Gain of Rs 90",
+        "correct": false
+      }
+    ],
+    "explanation": "Cost of first = 1800/1.25 = 1440; cost of second = 1800/0.8 = 2250. Total cost 3690, total selling 3600. Net loss = Rs 90."
+  },
+  {
+    "id": "QA-017",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Simple and Compound Interest",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Rs 9,500 is split into two parts. The simple interest on the first part for 3 years at 12% per annum equals the compound interest (compounded annually) on the second part for 2 years at 10% per annum. What is the first part?",
+    "options": [
+      {
+        "label": "Rs 3,800",
+        "correct": false
+      },
+      {
+        "label": "Rs 5,500",
+        "correct": false
+      },
+      {
+        "label": "Rs 6,000",
+        "correct": false
+      },
+      {
+        "label": "Rs 3,500",
+        "correct": true
+      }
+    ],
+    "explanation": "SI factor = 0.36; CI factor = 1.1^2 - 1 = 0.21. P1 x 0.36 = P2 x 0.21 -> P1:P2 = 7:12. First part = 9500 x 7/19 = Rs 3,500."
+  },
+  {
+    "id": "QA-018",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Simple and Compound Interest",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "The difference between the compound interest, compounded half-yearly, and the simple interest on a sum for 1.5 years at 20% per annum is Rs 465. What is the sum?",
+    "options": [
+      {
+        "label": "Rs 15,000",
+        "correct": true
+      },
+      {
+        "label": "Rs 12,000",
+        "correct": false
+      },
+      {
+        "label": "Rs 18,600",
+        "correct": false
+      },
+      {
+        "label": "Rs 23,250",
+        "correct": false
+      }
+    ],
+    "explanation": "Half-yearly rate 10%, 3 periods: CI factor = 1.1^3 - 1 = 0.331. SI factor = 0.20 x 1.5 = 0.30. Difference = 0.031 x P = 465 -> P = Rs 15,000."
+  },
+  {
+    "id": "QA-019",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Ratio and Proportion",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "The incomes of P and Q are in the ratio 6:5 and their expenditures are in the ratio 4:3. P saves Rs 600 and Q saves Rs 700 per month. What is P's monthly income?",
+    "options": [
+      {
+        "label": "Rs 2,500",
+        "correct": false
+      },
+      {
+        "label": "Rs 3,600",
+        "correct": false
+      },
+      {
+        "label": "Rs 2,400",
+        "correct": false
+      },
+      {
+        "label": "Rs 3,000",
+        "correct": true
+      }
+    ],
+    "explanation": "Incomes 6x, 5x; expenditures 4y, 3y. 6x - 4y = 600 and 5x - 3y = 700. Eliminating y: 18x - 12y = 1800 and 20x - 12y = 2800 -> x = 500, y = 600. P's income = 6 x 500 = Rs 3,000."
+  },
+  {
+    "id": "QA-020",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Ratio and Proportion",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A starts a business with Rs 45,000. B joins 4 months later with Rs 60,000 and C joins 6 months after the start with Rs 80,000. At the end of the year the total profit is Rs 31,250. What is A's share?",
+    "options": [
+      {
+        "label": "Rs 10,000",
+        "correct": false
+      },
+      {
+        "label": "Rs 11,250",
+        "correct": true
+      },
+      {
+        "label": "Rs 12,000",
+        "correct": false
+      },
+      {
+        "label": "Rs 12,500",
+        "correct": false
+      }
+    ],
+    "explanation": "Capital-months (in thousands): A 45x12 = 540, B 60x8 = 480, C 80x6 = 480 -> ratio 9:8:8. A's share = 31,250 x 9/25 = Rs 11,250."
+  },
+  {
+    "id": "QA-021",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Mixtures and Alligation",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A vessel holds 80 litres of pure milk. 16 litres are drawn out and replaced by water, and this operation is carried out two more times in the same manner (three operations in all, thoroughly mixing each time). What is the final ratio of milk to water?",
+    "options": [
+      {
+        "label": "61:64",
+        "correct": false
+      },
+      {
+        "label": "41:39",
+        "correct": false
+      },
+      {
+        "label": "2:3",
+        "correct": false
+      },
+      {
+        "label": "64:61",
+        "correct": true
+      }
+    ],
+    "explanation": "Milk fraction left after each operation = 64/80 = 4/5. After 3 operations milk = 80 x (4/5)^3 = 40.96 L; water = 39.04 L. Ratio = 40.96:39.04 = 1024:976 = 64:61."
+  },
+  {
+    "id": "QA-022",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Mixtures and Alligation",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Sugar at Rs 36 per kg and Rs 48 per kg is mixed so that, by selling the mixture at Rs 45 per kg, the shopkeeper makes a profit of 12.5%. In what ratio (cheaper : dearer) are the two varieties mixed?",
+    "options": [
+      {
+        "label": "1:2",
+        "correct": false
+      },
+      {
+        "label": "2:1",
+        "correct": true
+      },
+      {
+        "label": "3:2",
+        "correct": false
+      },
+      {
+        "label": "3:1",
+        "correct": false
+      }
+    ],
+    "explanation": "Cost price of the mixture = 45/1.125 = Rs 40 per kg. Alligation: cheaper:dearer = (48 - 40):(40 - 36) = 8:4 = 2:1."
+  },
+  {
+    "id": "QA-023",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Ages",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "The present ages of P and Q are in the ratio 5:7. Eight years from now the ratio of their ages will be 3:4. What was the ratio of their ages 12 years ago?",
+    "options": [
+      {
+        "label": "5:7",
+        "correct": false
+      },
+      {
+        "label": "7:11",
+        "correct": true
+      },
+      {
+        "label": "13:17",
+        "correct": false
+      },
+      {
+        "label": "3:4",
+        "correct": false
+      }
+    ],
+    "explanation": "(5k+8)/(7k+8) = 3/4 -> 20k + 32 = 21k + 24 -> k = 8. Present ages 40 and 56. Twelve years ago: 28 and 44, ratio 7:11."
+  },
+  {
+    "id": "QA-024",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Ages",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A father is 4 times as old as his son. Six years from now, the father's age will be 2 years more than three times the son's age. How old was the father 10 years ago?",
+    "options": [
+      {
+        "label": "56 years",
+        "correct": false
+      },
+      {
+        "label": "50 years",
+        "correct": false
+      },
+      {
+        "label": "46 years",
+        "correct": true
+      },
+      {
+        "label": "44 years",
+        "correct": false
+      }
+    ],
+    "explanation": "4S + 6 = 3(S + 6) + 2 -> S = 14, so the father is 56 now. Ten years ago he was 46."
+  },
+  {
+    "id": "QA-025",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Averages",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A batter's average after 15 innings is 42 runs. Her 16th innings raises the average by 2.5 runs. In the 17th innings she scores 5 runs more than in the 16th. What is her average after 17 innings?",
+    "options": [
+      {
+        "label": "46.5",
+        "correct": false
+      },
+      {
+        "label": "45.5",
+        "correct": false
+      },
+      {
+        "label": "48",
+        "correct": false
+      },
+      {
+        "label": "47",
+        "correct": true
+      }
+    ],
+    "explanation": "Total after 15 = 630. After 16 innings average 44.5 -> total 712, so 16th score = 82. 17th score = 87, total 799. Average = 799/17 = 47."
+  },
+  {
+    "id": "QA-026",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Averages",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "The average of 9 numbers is 47. The average of the first five of them is 45 and the average of the last five is 52. What is the fifth number?",
+    "options": [
+      {
+        "label": "52",
+        "correct": false
+      },
+      {
+        "label": "57",
+        "correct": false
+      },
+      {
+        "label": "62",
+        "correct": true
+      },
+      {
+        "label": "59",
+        "correct": false
+      }
+    ],
+    "explanation": "The fifth number is counted in both groups. Sum of both groups = 5x45 + 5x52 = 485; total of 9 numbers = 423. Fifth number = 485 - 423 = 62."
+  },
+  {
+    "id": "QA-027",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Number System",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "How many integers from 1 to 600 (both inclusive) are divisible by 4 or by 6, but are not divisible by 10?",
+    "options": [
+      {
+        "label": "140",
+        "correct": false
+      },
+      {
+        "label": "170",
+        "correct": false
+      },
+      {
+        "label": "200",
+        "correct": false
+      },
+      {
+        "label": "160",
+        "correct": true
+      }
+    ],
+    "explanation": "Divisible by 4 or 6: 150 + 100 - 50 = 200. Among these, divisible by 10 means divisible by 20 or 30: 30 + 20 - 10 = 40. So 200 - 40 = 160."
+  },
+  {
+    "id": "QA-028",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Number System",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What is the highest power of 18 that divides 90! (that is, the largest k such that 18^k divides 90!)?",
+    "options": [
+      {
+        "label": "44",
+        "correct": false
+      },
+      {
+        "label": "23",
+        "correct": false
+      },
+      {
+        "label": "21",
+        "correct": false
+      },
+      {
+        "label": "22",
+        "correct": true
+      }
+    ],
+    "explanation": "18 = 2 x 3^2. Power of 3 in 90! = 30 + 10 + 3 + 1 = 44, giving at most 44/2 = 22 factors of 9. Power of 2 is 86, which is plenty. So k = 22."
+  },
+  {
+    "id": "QA-029",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Remainders and Divisibility",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "What are the last two digits of 7^2025 x 13^2026?",
+    "options": [
+      {
+        "label": "63",
+        "correct": true
+      },
+      {
+        "label": "21",
+        "correct": false
+      },
+      {
+        "label": "43",
+        "correct": false
+      },
+      {
+        "label": "83",
+        "correct": false
+      }
+    ],
+    "explanation": "7^4 = 2401 ends in 01, so 7^2025 = 7^(4x506+1) ends in 07. 13^2 = 169 -> 69, 13^4 -> 61, 13^20 ends in 01 (cycle of 20), so 13^2026 ends in 13^6 -> 09. Product 07 x 09 = 63."
+  },
+  {
+    "id": "QA-030",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Remainders and Divisibility",
+    "difficulty": "MEDIUM",
+    "kind": "MULTIPLE",
+    "marks": 1,
+    "prompt": "Which of the following numbers leave a remainder of 4 when divided by 7 AND a remainder of 6 when divided by 9? Select all that apply.",
+    "options": [
+      {
+        "label": "123",
+        "correct": true
+      },
+      {
+        "label": "130",
+        "correct": false
+      },
+      {
+        "label": "141",
+        "correct": false
+      },
+      {
+        "label": "186",
+        "correct": true
+      }
+    ],
+    "explanation": "Numbers with remainder 4 mod 7 and 6 mod 9 are of the form 60 + 63k: 60, 123, 186, ... So 123 and 186 qualify. 130 gives remainder 4 mod 7 but 4 mod 9; 141 gives 6 mod 9 but 1 mod 7."
+  },
+  {
+    "id": "QA-031",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Permutations and Combinations",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "5 men (including two particular men, P and Q) and 4 women are to be seated around a circular table so that no two women sit next to each other and P and Q sit next to each other. In how many different ways can they be seated? (Rotations of the same arrangement are counted as one.)",
+    "options": [
+      {
+        "label": "288",
+        "correct": true
+      },
+      {
+        "label": "1,440",
+        "correct": false
+      },
+      {
+        "label": "576",
+        "correct": false
+      },
+      {
+        "label": "2,880",
+        "correct": false
+      }
+    ],
+    "explanation": "Seat men first with P and Q as a block: 3! x 2 = 12 circular orders. Of the 5 gaps between men, the P-Q gap must stay empty (they are adjacent), so the 4 women fill the other 4 gaps in 4! = 24 ways. Total 12 x 24 = 288."
+  },
+  {
+    "id": "QA-032",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Permutations and Combinations",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "How many distinct arrangements of all the letters of the word MATHEMATICS can be made such that the vowels occupy only odd-numbered positions (positions 1, 3, 5, ... counted from the left)?",
+    "options": [
+      {
+        "label": "113,400",
+        "correct": false
+      },
+      {
+        "label": "226,800",
+        "correct": true
+      },
+      {
+        "label": "453,600",
+        "correct": false
+      },
+      {
+        "label": "907,200",
+        "correct": false
+      }
+    ],
+    "explanation": "The 4 vowels (A, A, E, I) go into 4 of the 6 odd positions: C(6,4) = 15 ways, arranged in 4!/2! = 12 ways. The 7 consonants (M, M, T, T, H, C, S) fill the rest in 7!/(2!2!) = 1260 ways. Total 15 x 12 x 1260 = 226,800."
+  },
+  {
+    "id": "QA-033",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Permutations and Combinations",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A committee of 5 is to be formed from 7 men and 5 women so that it has at least 2 women. Two particular men, A and B, refuse to serve together (they may serve separately). How many committees are possible?",
+    "options": [
+      {
+        "label": "536",
+        "correct": true
+      },
+      {
+        "label": "596",
+        "correct": false
+      },
+      {
+        "label": "476",
+        "correct": false
+      },
+      {
+        "label": "566",
+        "correct": false
+      }
+    ],
+    "explanation": "Committees with at least 2 women: 350 + 210 + 35 + 1 = 596. Those containing both A and B: choose the other 3 with at least 2 women from 5 men and 5 women: 50 + 10 = 60. Valid = 596 - 60 = 536."
+  },
+  {
+    "id": "QA-034",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Probability",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Bag 1 has 4 red and 6 blue balls, Bag 2 has 7 red and 3 blue balls, and Bag 3 has 5 red and 5 blue balls. A fair die is rolled: on 1 or 2 a ball is drawn from Bag 1, on 3, 4 or 5 from Bag 2, and on 6 from Bag 3. A ball is drawn and it is red. What is the probability that it came from Bag 2?",
+    "options": [
+      {
+        "label": "1/2",
+        "correct": false
+      },
+      {
+        "label": "7/10",
+        "correct": false
+      },
+      {
+        "label": "7/20",
+        "correct": false
+      },
+      {
+        "label": "21/34",
+        "correct": true
+      }
+    ],
+    "explanation": "P(red) = (1/3)(4/10) + (1/2)(7/10) + (1/6)(5/10) = 17/30. P(Bag 2 and red) = (1/2)(7/10) = 7/20. Required = (7/20)/(17/30) = 21/34 (Bayes' theorem)."
+  },
+  {
+    "id": "QA-035",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Probability",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Three fair six-faced dice are thrown and the total of the three numbers is observed to be 14. What is the probability that at least one of the dice shows a 6?",
+    "options": [
+      {
+        "label": "4/5",
+        "correct": true
+      },
+      {
+        "label": "2/3",
+        "correct": false
+      },
+      {
+        "label": "3/4",
+        "correct": false
+      },
+      {
+        "label": "11/15",
+        "correct": false
+      }
+    ],
+    "explanation": "Ordered triples with sum 14: permutations of (6,6,2), (6,5,3), (6,4,4), (5,5,4) give 3 + 6 + 3 + 3 = 15. Those without a 6 are only (5,5,4): 3. So P = 12/15 = 4/5."
+  },
+  {
+    "id": "QA-036",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Probability",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Three archers A, B and C hit a target with probabilities 1/2, 2/3 and 3/4 respectively, each shooting once independently. What is the probability that the target is hit by at least two of them?",
+    "options": [
+      {
+        "label": "7/12",
+        "correct": false
+      },
+      {
+        "label": "3/4",
+        "correct": false
+      },
+      {
+        "label": "17/24",
+        "correct": true
+      },
+      {
+        "label": "11/24",
+        "correct": false
+      }
+    ],
+    "explanation": "All three: 1/2 x 2/3 x 3/4 = 1/4. Exactly two: AB not C = 1/12, AC not B = 1/8, BC not A = 1/4. Sum = 6/24 + 2/24 + 3/24 + 6/24 = 17/24."
+  },
+  {
+    "id": "QA-037",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Geometry and Mensuration",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A solid metal cylinder of radius 6 cm and height 14 cm is melted and recast into solid cones, each of base radius 3 cm and height 7 cm. During recasting 10% of the metal is wasted. What is the maximum number of complete cones that can be made?",
+    "options": [
+      {
+        "label": "24",
+        "correct": false
+      },
+      {
+        "label": "21",
+        "correct": true
+      },
+      {
+        "label": "22",
+        "correct": false
+      },
+      {
+        "label": "19",
+        "correct": false
+      }
+    ],
+    "explanation": "Cylinder volume = pi x 36 x 14 = 504 pi. Usable = 0.9 x 504 pi = 453.6 pi. Each cone = (1/3) pi x 9 x 7 = 21 pi. 453.6/21 = 21.6, so 21 complete cones."
+  },
+  {
+    "id": "QA-038",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Geometry and Mensuration",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "In triangle ABC, AB = 13 cm, BC = 14 cm and CA = 15 cm. The altitude from A meets BC at D, and the incircle touches BC at T. What is the length of DT?",
+    "options": [
+      {
+        "label": "1 cm",
+        "correct": true
+      },
+      {
+        "label": "2 cm",
+        "correct": false
+      },
+      {
+        "label": "3 cm",
+        "correct": false
+      },
+      {
+        "label": "1.5 cm",
+        "correct": false
+      }
+    ],
+    "explanation": "Altitude from A: BD = 5 (since 13^2 - 12^2 = 25, height 12). Semi-perimeter s = 21, so BT = s - CA = 6. Hence DT = 6 - 5 = 1 cm."
+  },
+  {
+    "id": "QA-039",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Algebra",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "How many pairs of positive integers (x, y) satisfy xy - 3x - 4y = 20?",
+    "options": [
+      {
+        "label": "7",
+        "correct": false
+      },
+      {
+        "label": "8",
+        "correct": false
+      },
+      {
+        "label": "12",
+        "correct": false
+      },
+      {
+        "label": "6",
+        "correct": true
+      }
+    ],
+    "explanation": "Rewrite as (x - 4)(y - 3) = 32. Since y - 3 and x - 4 must both be positive here (negative factor pairs force x or y non-positive), count positive divisors of 32: 1, 2, 4, 8, 16, 32 -> 6 pairs."
+  },
+  {
+    "id": "QA-040",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Algebra",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Real numbers a, b, c satisfy a + b + c = 12, ab + bc + ca = 44 and abc = 48. What is the value of a^3 + b^3 + c^3?",
+    "options": [
+      {
+        "label": "144",
+        "correct": false
+      },
+      {
+        "label": "240",
+        "correct": false
+      },
+      {
+        "label": "288",
+        "correct": true
+      },
+      {
+        "label": "336",
+        "correct": false
+      }
+    ],
+    "explanation": "a^2+b^2+c^2 = 144 - 88 = 56. a^3+b^3+c^3 - 3abc = (a+b+c)(a^2+b^2+c^2 - ab - bc - ca) = 12 x (56 - 44) = 144. So the sum of cubes = 144 + 3 x 48 = 288."
+  },
+  {
+    "id": "QA-041",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Sequences and Series",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "The sum of the first n terms of an arithmetic progression is 4n^2 + 3n. What is the sum of the terms from the 11th to the 20th (both included)?",
+    "options": [
+      {
+        "label": "1,143",
+        "correct": false
+      },
+      {
+        "label": "1,660",
+        "correct": false
+      },
+      {
+        "label": "1,310",
+        "correct": false
+      },
+      {
+        "label": "1,230",
+        "correct": true
+      }
+    ],
+    "explanation": "Sum of terms 11 to 20 = S20 - S10. S20 = 4(400) + 60 = 1660 and S10 = 4(100) + 30 = 430. Difference = 1230."
+  },
+  {
+    "id": "QA-042",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Sequences and Series",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Find the sum of the series 1/(1x4) + 1/(4x7) + 1/(7x10) + ... + 1/(28x31).",
+    "options": [
+      {
+        "label": "9/28",
+        "correct": false
+      },
+      {
+        "label": "5/14",
+        "correct": false
+      },
+      {
+        "label": "1/3",
+        "correct": false
+      },
+      {
+        "label": "10/31",
+        "correct": true
+      }
+    ],
+    "explanation": "Each term 1/((3n-2)(3n+1)) = (1/3)[1/(3n-2) - 1/(3n+1)]. The series telescopes with 10 terms: (1/3)(1 - 1/31) = (1/3)(30/31) = 10/31."
+  },
+  {
+    "id": "QA-043",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Data Interpretation",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A retail chain's data for four regions is given below.\n\n```\nRegion  Sales 2023 (Rs lakh)  Change in 2024  Online share of 2024 sales\nNorth   480                   +25%            35%\nSouth   520                   -10%            25%\nEast    350                   +20%            40%\nWest    640                   -5%             30%\n```\n\nWhat percentage of the chain's total 2024 sales came from online sales (correct to one decimal place)?",
+    "options": [
+      {
+        "label": "32.5%",
+        "correct": false
+      },
+      {
+        "label": "32.3%",
+        "correct": true
+      },
+      {
+        "label": "31.0%",
+        "correct": false
+      },
+      {
+        "label": "33.8%",
+        "correct": false
+      }
+    ],
+    "explanation": "2024 sales: North 600, South 468, East 420, West 608 = 2096. Online: 210 + 117 + 168 + 182.4 = 677.4. Share = 677.4/2096 = 32.3%. (The simple average of 35, 25, 40, 30 gives 32.5%, which ignores weights.)"
+  },
+  {
+    "id": "QA-044",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Data Interpretation",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A company's recruitment data for three years is given below.\n\n```\nYear  Applicants  Shortlisted (% of applicants)  Joined (% of shortlisted)\n2021  8000        15%                            60%\n2022  10000       12%                            55%\n2023  11000       12%                            75%\n```\n\nThe number of candidates who joined in 2023 is what percentage more than the average number who joined in 2021 and 2022 (correct to one decimal place)?",
+    "options": [
+      {
+        "label": "50.0%",
+        "correct": false
+      },
+      {
+        "label": "37.5%",
+        "correct": false
+      },
+      {
+        "label": "30.3%",
+        "correct": false
+      },
+      {
+        "label": "43.5%",
+        "correct": true
+      }
+    ],
+    "explanation": "Joined: 2021 = 8000 x 0.15 x 0.60 = 720; 2022 = 10000 x 0.12 x 0.55 = 660; 2023 = 11000 x 0.12 x 0.75 = 990. Average of 2021-22 = 690. Increase = (990 - 690)/690 = 43.5%."
+  },
+  {
+    "id": "QA-045",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Clocks and Calendars",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A wall clock gains 6 minutes every true hour. It was set correctly at 8:00 AM on Monday. What is the correct time when this clock shows 3:00 PM on Wednesday of the same week?",
+    "options": [
+      {
+        "label": "Wednesday, 9:30 AM",
+        "correct": false
+      },
+      {
+        "label": "Wednesday, 10:30 AM",
+        "correct": false
+      },
+      {
+        "label": "Wednesday, 10:00 AM",
+        "correct": true
+      },
+      {
+        "label": "Wednesday, 11:30 AM",
+        "correct": false
+      }
+    ],
+    "explanation": "The clock shows 66 minutes for every 60 true minutes. Shown time elapsed = 55 hours = 3300 min. True time = 3300 x 60/66 = 3000 min = 50 hours after Monday 8:00 AM = Wednesday 10:00 AM."
+  },
+  {
+    "id": "QA-046",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Clocks and Calendars",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "1 January 2025 was a Wednesday. Using the Gregorian calendar rules, which day of the week will 1 January 2101 be?",
+    "options": [
+      {
+        "label": "Sunday",
+        "correct": false
+      },
+      {
+        "label": "Saturday",
+        "correct": true
+      },
+      {
+        "label": "Friday",
+        "correct": false
+      },
+      {
+        "label": "Thursday",
+        "correct": false
+      }
+    ],
+    "explanation": "From 1 Jan 2025 to 1 Jan 2101 is 76 years containing 18 leap years (2028, 2032, ..., 2096; the year 2100 is NOT a leap year). Odd days = 76 + 18 = 94 = 3 (mod 7). Wednesday + 3 = Saturday."
+  },
+  {
+    "id": "QA-047",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Set Theory",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "In a survey of 200 students, 120 like Mathematics, 100 like Physics and 90 like Chemistry. 50 like both Mathematics and Physics, 40 like both Physics and Chemistry, and 45 like both Mathematics and Chemistry. 5 students like none of the three subjects. How many students like exactly one of the three subjects?",
+    "options": [
+      {
+        "label": "75",
+        "correct": false
+      },
+      {
+        "label": "95",
+        "correct": false
+      },
+      {
+        "label": "100",
+        "correct": true
+      },
+      {
+        "label": "105",
+        "correct": false
+      }
+    ],
+    "explanation": "Union = 195 = 310 - 135 + x, so students liking all three x = 20. Only Maths = 120-50-45+20 = 45; only Physics = 100-50-40+20 = 30; only Chemistry = 90-40-45+20 = 25. Exactly one = 100."
+  },
+  {
+    "id": "QA-048",
+    "topic": "Quantitative Aptitude",
+    "subtopic": "Set Theory",
+    "difficulty": "MEDIUM",
+    "kind": "MULTIPLE",
+    "marks": 1,
+    "prompt": "In a universal set of 100 elements, A has 60 elements, B has 45 elements and A and B have 25 elements in common. Which of the following statements are true? Select all that apply.",
+    "options": [
+      {
+        "label": "n(A union B) = 80",
+        "correct": true
+      },
+      {
+        "label": "n(A symmetric difference B) = 60",
+        "correct": false
+      },
+      {
+        "label": "n(A' intersection B') = 20",
+        "correct": true
+      },
+      {
+        "label": "n(A' union B') = 75",
+        "correct": true
+      }
+    ],
+    "explanation": "n(A union B) = 60 + 45 - 25 = 80. n(A' intersection B') = 100 - 80 = 20. n(A' union B') = 100 - n(A intersection B) = 75. Symmetric difference = 80 - 25 = 55, not 60."
+  }
+]

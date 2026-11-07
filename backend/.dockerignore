@@ -1,0 +1,16 @@
+# Keep the build context small and keep secrets out of images.
+target/
+.env
+.env.*
+!.env.example
+.tools/
+storage/
+*.log
+.idea/
+.vscode/
+.git/
+.playwright-mcp/
+mvn.ps1
+**/surefire-reports/
+**/failsafe-reports/
+**/test-results/

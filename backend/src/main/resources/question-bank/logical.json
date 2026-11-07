@@ -1,0 +1,1030 @@
+[
+  {
+    "id": "LR-001",
+    "topic": "Logical Reasoning",
+    "subtopic": "Seating Arrangement",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Seven friends P, Q, R, S, T, U and V sit in a straight row, all facing north. Left and right are as seen by the seated persons.\n- Q and U are neighbours.\n- T sits exactly in the middle of P and Q: there is exactly one person between T and P, and exactly one between T and Q.\n- U sits somewhere to the left of V.\n- P sits at one of the two extreme ends.\n- R sits immediately to the left of S.\nWhat is the seating order from the left end to the right end?",
+    "options": [
+      {
+        "label": "P U Q V T R S",
+        "correct": false
+      },
+      {
+        "label": "P V T U Q R S",
+        "correct": false
+      },
+      {
+        "label": "R S Q U T V P",
+        "correct": true
+      },
+      {
+        "label": "P U T V Q R S",
+        "correct": false
+      }
+    ],
+    "explanation": "P is at an end and T is two seats from P and from Q, so Q is on the far side of T. With Q-U adjacent, U left of V and R-S as a block, the only fit is R S Q U T V P."
+  },
+  {
+    "id": "LR-002",
+    "topic": "Logical Reasoning",
+    "subtopic": "Seating Arrangement",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Eight persons P, Q, R, S, T, U, V and W sit around a circular table, all facing the centre.\n- T sits immediately to the left of U.\n- Q sits exactly opposite R.\n- R and S are neighbours.\n- V sits third to the left of W.\n- W sits immediately to the left of P.\nWho sits exactly opposite the person who sits third to the right of Q?",
+    "options": [
+      {
+        "label": "T",
+        "correct": false
+      },
+      {
+        "label": "W",
+        "correct": false
+      },
+      {
+        "label": "S",
+        "correct": false
+      },
+      {
+        "label": "P",
+        "correct": true
+      }
+    ],
+    "explanation": "Going in the 'left' direction the circle reads U, T, Q, P, W, S, R, V. Third to the right of Q is V, and the seat opposite V is P."
+  },
+  {
+    "id": "LR-003",
+    "topic": "Logical Reasoning",
+    "subtopic": "Seating Arrangement",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Seven persons P, Q, R, S, T, U and V sit around a circular table, all facing the centre.\n- Exactly one person sits between T and U (counting the shorter way round).\n- P and U are not neighbours.\n- Q and R are not neighbours.\n- P sits third to the left of S.\n- R and S are neighbours.\nWho are the two immediate neighbours of V?",
+    "options": [
+      {
+        "label": "S and U",
+        "correct": false
+      },
+      {
+        "label": "P and Q",
+        "correct": false
+      },
+      {
+        "label": "P and R",
+        "correct": true
+      },
+      {
+        "label": "Q and R",
+        "correct": false
+      }
+    ],
+    "explanation": "The clues fix a unique circle which, read towards the left starting from T, is T, Q, U, S, R, V, P. So V sits between R and P."
+  },
+  {
+    "id": "LR-004",
+    "topic": "Logical Reasoning",
+    "subtopic": "Blood Relations",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Pointing to a man, Meena said, \"His wife is the only daughter of the father of my mother's only brother.\" How is the man related to Meena?",
+    "options": [
+      {
+        "label": "Her father",
+        "correct": true
+      },
+      {
+        "label": "Her maternal grandfather",
+        "correct": false
+      },
+      {
+        "label": "Her maternal uncle",
+        "correct": false
+      },
+      {
+        "label": "Her brother-in-law",
+        "correct": false
+      }
+    ],
+    "explanation": "The father of Meena's mother's only brother is Meena's maternal grandfather. His only daughter is Meena's mother. So the man's wife is Meena's mother, and the man is Meena's father."
+  },
+  {
+    "id": "LR-005",
+    "topic": "Logical Reasoning",
+    "subtopic": "Blood Relations",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A family of six consists of a man, his wife, their two sons, the elder son's wife and the elder son's daughter. Persons A, B, C, D, E and F are these six in some order, and the following facts are known.\n- A is the parent of exactly two of the other five persons.\n- B is the daughter-in-law of A.\n- C is the brother-in-law of B.\n- D is the husband of B.\n- E is the niece of C.\n- F is the husband of A.\nHow is A related to E?",
+    "options": [
+      {
+        "label": "Paternal aunt",
+        "correct": false
+      },
+      {
+        "label": "Paternal grandmother",
+        "correct": true
+      },
+      {
+        "label": "Mother-in-law of E's father",
+        "correct": false
+      },
+      {
+        "label": "Maternal grandmother",
+        "correct": false
+      }
+    ],
+    "explanation": "B is a daughter-in-law, so B is the elder son's wife; D is the elder son, C his younger brother, E the elder son's daughter. F is the husband of A, so A is the grandmother, i.e. E's father's mother."
+  },
+  {
+    "id": "LR-006",
+    "topic": "Logical Reasoning",
+    "subtopic": "Coding and Decoding",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "In a certain code language, every letter in an odd position of a word (1st, 3rd, 5th, ...) is replaced by the letter 2 places after it in the English alphabet, and every letter in an even position (2nd, 4th, 6th, ...) is replaced by the letter 1 place before it. How is PLANNER written in this code?",
+    "options": [
+      {
+        "label": "RKCMPDT",
+        "correct": true
+      },
+      {
+        "label": "ONZPMGQ",
+        "correct": false
+      },
+      {
+        "label": "RMCOPFT",
+        "correct": false
+      },
+      {
+        "label": "QJBLOCS",
+        "correct": false
+      }
+    ],
+    "explanation": "P+2=R, L-1=K, A+2=C, N-1=M, N+2=P, E-1=D, R+2=T, giving RKCMPDT."
+  },
+  {
+    "id": "LR-007",
+    "topic": "Logical Reasoning",
+    "subtopic": "Coding and Decoding",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "In a certain code language the words of a sentence are replaced by code words, but not necessarily in the same order:\n'red big blue' is written as 'ta ka mo'\n'red big truck' is written as 'mo ro ka'\n'fast blue runs' is written as 'zu ne ta'\n'runs car fast' is written as 'pi ne zu'\nWhich pair gives the code words for 'truck' and 'car' respectively?",
+    "options": [
+      {
+        "label": "ro, pi",
+        "correct": true
+      },
+      {
+        "label": "pi, ro",
+        "correct": false
+      },
+      {
+        "label": "ro, ne",
+        "correct": false
+      },
+      {
+        "label": "mo, pi",
+        "correct": false
+      }
+    ],
+    "explanation": "The first two sentences differ only in blue/truck, so truck=ro and blue=ta. Sentences 3 and 4 share 'fast runs' (ne, zu), so blue=ta and car=pi."
+  },
+  {
+    "id": "LR-008",
+    "topic": "Logical Reasoning",
+    "subtopic": "Coding and Decoding",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "In a certain code language a word is first written in reverse order, and then every vowel is replaced by the next letter of the alphabet while every consonant is replaced by the previous letter of the alphabet. How is CLOSURE written in this code?",
+    "options": [
+      {
+        "label": "FSVTPMD",
+        "correct": false
+      },
+      {
+        "label": "BKPRVQF",
+        "correct": false
+      },
+      {
+        "label": "DSTTNMD",
+        "correct": false
+      },
+      {
+        "label": "FQVRPKB",
+        "correct": true
+      }
+    ],
+    "explanation": "Reversed: ERUSOLC. Vowels E,U,O become F,V,P; consonants R,S,L,C become Q,R,K,B. Result: FQVRPKB."
+  },
+  {
+    "id": "LR-009",
+    "topic": "Logical Reasoning",
+    "subtopic": "Number Series",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "One term of the following series is wrong. Find it.\n2, 6, 15, 31, 56, 91, 141",
+    "options": [
+      {
+        "label": "141",
+        "correct": false
+      },
+      {
+        "label": "31",
+        "correct": false
+      },
+      {
+        "label": "91",
+        "correct": true
+      },
+      {
+        "label": "56",
+        "correct": false
+      }
+    ],
+    "explanation": "Successive differences should be 4, 9, 16, 25, 36, 49 (squares of 2 to 7). The term after 56 should be 56+36 = 92, so 91 is wrong; 92+49 = 141 confirms the rest."
+  },
+  {
+    "id": "LR-010",
+    "topic": "Logical Reasoning",
+    "subtopic": "Number Series",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "In the series 5, 3, 11, 8, 23, 15, 47, 24, 95, ... two interleaved patterns run together. What is the 12th term?",
+    "options": [
+      {
+        "label": "191",
+        "correct": false
+      },
+      {
+        "label": "63",
+        "correct": false
+      },
+      {
+        "label": "48",
+        "correct": true
+      },
+      {
+        "label": "49",
+        "correct": false
+      }
+    ],
+    "explanation": "Odd-numbered terms follow x -> 2x+1 (5, 11, 23, 47, 95, 191). Even-numbered terms (3, 8, 15, 24, 35, 48) increase by 5, 7, 9, 11, 13. The 12th term is the 6th even-term: 48."
+  },
+  {
+    "id": "LR-011",
+    "topic": "Logical Reasoning",
+    "subtopic": "Number Series",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Find the next term of the series: 1, 3, 7, 14, 26, 46, ?",
+    "options": [
+      {
+        "label": "79",
+        "correct": true
+      },
+      {
+        "label": "80",
+        "correct": false
+      },
+      {
+        "label": "72",
+        "correct": false
+      },
+      {
+        "label": "78",
+        "correct": false
+      }
+    ],
+    "explanation": "Each term is the sum of the previous two plus its position: 7=3+1+3, 14=7+3+4, 26=14+7+5, 46=26+14+6, so next is 46+26+7 = 79. (Differences 2,4,7,12,20,33 also fit.)"
+  },
+  {
+    "id": "LR-012",
+    "topic": "Logical Reasoning",
+    "subtopic": "Letter Series",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Find the next group in the series: AZ, CX, FU, JQ, ?",
+    "options": [
+      {
+        "label": "NL",
+        "correct": false
+      },
+      {
+        "label": "PK",
+        "correct": false
+      },
+      {
+        "label": "OL",
+        "correct": true
+      },
+      {
+        "label": "OM",
+        "correct": false
+      }
+    ],
+    "explanation": "First letters move forward by 2, 3, 4, 5: A, C, F, J, O. Second letters move back by 2, 3, 4, 5: Z, X, U, Q, L. So the next group is OL."
+  },
+  {
+    "id": "LR-013",
+    "topic": "Logical Reasoning",
+    "subtopic": "Letter Series",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "In the word COMPUTER, how many pairs of letters are there such that the number of letters between them in the word is the same as the number of letters between them in the English alphabet? (A pair is two different letters of the word, counted once, whatever their order.)",
+    "options": [
+      {
+        "label": "2",
+        "correct": false
+      },
+      {
+        "label": "5",
+        "correct": false
+      },
+      {
+        "label": "4",
+        "correct": true
+      },
+      {
+        "label": "3",
+        "correct": false
+      }
+    ],
+    "explanation": "Pairs whose positions differ by exactly as much as their alphabet ranks: M-R (3,8 and 13,18), U-T (5,6 and 21,20), U-R (5,8 and 21,18), T-R (6,8 and 20,18). That is 4 pairs."
+  },
+  {
+    "id": "LR-014",
+    "topic": "Logical Reasoning",
+    "subtopic": "Syllogisms",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Statements: Some pens are books. All books are files. No file is a ruler.\nConclusions:\nI. Some pens are not rulers.\nII. All pens are files.\nIII. Some files are not books.\nIV. No ruler is a book.\nWhich of the conclusions follow(s) definitely?",
+    "options": [
+      {
+        "label": "Only I, III and IV follow",
+        "correct": false
+      },
+      {
+        "label": "Only I follows",
+        "correct": false
+      },
+      {
+        "label": "Only II and IV follow",
+        "correct": false
+      },
+      {
+        "label": "Only I and IV follow",
+        "correct": true
+      }
+    ],
+    "explanation": "The pens that are books are files, and no file is a ruler, so I and IV hold. Other pens need not be files (II fails) and files need not be outside books (III fails)."
+  },
+  {
+    "id": "LR-015",
+    "topic": "Logical Reasoning",
+    "subtopic": "Syllogisms",
+    "difficulty": "HARD",
+    "kind": "MULTIPLE",
+    "marks": 2,
+    "prompt": "Statements: All analysts are managers. No manager is an intern. Some interns are coders.\nWhich of the following conclusions follow definitely? Select all that apply.",
+    "options": [
+      {
+        "label": "Some coders are not managers.",
+        "correct": true
+      },
+      {
+        "label": "No analyst is an intern.",
+        "correct": true
+      },
+      {
+        "label": "Some managers are not analysts.",
+        "correct": false
+      },
+      {
+        "label": "Some interns are not analysts.",
+        "correct": true
+      },
+      {
+        "label": "Some coders are analysts.",
+        "correct": false
+      }
+    ],
+    "explanation": "Analysts are managers and managers are never interns, so no analyst is an intern; the interns who are coders are therefore not managers and not analysts. Nothing forces any coder to be an analyst, nor any manager to be a non-analyst."
+  },
+  {
+    "id": "LR-016",
+    "topic": "Logical Reasoning",
+    "subtopic": "Syllogisms",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Statements: All tablets are phones. Some phones are laptops. No laptop is a watch.\nConclusions (each is a statement of possibility):\nI. Some tablets can be laptops.\nII. Some watches can be tablets.\nIII. Some laptops can be watches.\nIV. All phones can be watches.\nWhich of the conclusions follow?",
+    "options": [
+      {
+        "label": "Only II and IV follow",
+        "correct": false
+      },
+      {
+        "label": "Only I and II follow",
+        "correct": true
+      },
+      {
+        "label": "Only I and IV follow",
+        "correct": false
+      },
+      {
+        "label": "Only I, II and III follow",
+        "correct": false
+      }
+    ],
+    "explanation": "Nothing stops a laptop-phone from being a tablet, and a watch can be a phone or tablet that is not a laptop, so I and II are possible. III contradicts the third statement. IV is impossible because some phones are laptops, and laptops are never watches."
+  },
+  {
+    "id": "LR-017",
+    "topic": "Logical Reasoning",
+    "subtopic": "Direction Sense",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Ravi starts from his house and walks 8 m towards the north. He turns right and walks 6 m, turns right again and walks 20 m, and finally turns right and walks 15 m. How far is he now from his house?",
+    "options": [
+      {
+        "label": "17 m",
+        "correct": false
+      },
+      {
+        "label": "15 m",
+        "correct": true
+      },
+      {
+        "label": "12 m",
+        "correct": false
+      },
+      {
+        "label": "21 m",
+        "correct": false
+      }
+    ],
+    "explanation": "Taking the house as the origin: 8 m north, 6 m east, 20 m south, 15 m west puts him 9 m west and 12 m south of the house. Distance = sqrt(81+144) = 15 m."
+  },
+  {
+    "id": "LR-018",
+    "topic": "Logical Reasoning",
+    "subtopic": "Direction Sense",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Priya and Rohit start from the same point. Priya walks 9 km east, turns left and walks 12 km, then turns left again and walks 15 km. Rohit walks 4 km north, turns left and walks 6 km, then turns left again and walks 8 km. How far is Rohit from Priya now, and in which direction is he from her?",
+    "options": [
+      {
+        "label": "16 km, South",
+        "correct": true
+      },
+      {
+        "label": "16 km, North",
+        "correct": false
+      },
+      {
+        "label": "8 km, South",
+        "correct": false
+      },
+      {
+        "label": "20 km, South-West",
+        "correct": false
+      }
+    ],
+    "explanation": "Priya ends at (-6, 12): 9 east, 12 north, 15 west. Rohit ends at (-6, -4): 4 north, 6 west, 8 south. Same east-west position, so Rohit is 12 + 4 = 16 km due south of Priya."
+  },
+  {
+    "id": "LR-019",
+    "topic": "Logical Reasoning",
+    "subtopic": "Ranking and Order",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "In a row of students, Arun is 9th from the left end and Bala is 13th from the right end. After Arun and Bala interchange their positions, Arun becomes 20th from the left end. After the interchange, what is Bala's position from the right end?",
+    "options": [
+      {
+        "label": "23rd",
+        "correct": false
+      },
+      {
+        "label": "25th",
+        "correct": false
+      },
+      {
+        "label": "22nd",
+        "correct": false
+      },
+      {
+        "label": "24th",
+        "correct": true
+      }
+    ],
+    "explanation": "Arun now sits where Bala was, which is 13th from the right and 20th from the left, so the row has 20+13-1 = 32 students. Bala now sits where Arun was (9th from the left), i.e. 32-9+1 = 24th from the right."
+  },
+  {
+    "id": "LR-020",
+    "topic": "Logical Reasoning",
+    "subtopic": "Ranking and Order",
+    "difficulty": "HARD",
+    "kind": "MULTIPLE",
+    "marks": 2,
+    "prompt": "Six persons A, B, C, D, E and F have different heights.\n- D is taller than E and also taller than C.\n- E is taller than F.\n- C is taller than A and also taller than E.\n- B is taller than E.\nWho could possibly be the second tallest of the six? Select all that apply.",
+    "options": [
+      {
+        "label": "Person B",
+        "correct": true
+      },
+      {
+        "label": "Person D",
+        "correct": true
+      },
+      {
+        "label": "Person E",
+        "correct": false
+      },
+      {
+        "label": "Person C",
+        "correct": true
+      },
+      {
+        "label": "Person A",
+        "correct": false
+      }
+    ],
+    "explanation": "D is above C, C is above A and E, and E is above F, so A, E and F always have at least two taller persons. B (with D first), C (with D first, B below C) and D (with B first) can each be second."
+  },
+  {
+    "id": "LR-021",
+    "topic": "Logical Reasoning",
+    "subtopic": "Puzzles",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Five friends Anand, Bhavna, Chetan, Deepa and Eshwar live on different floors of a five-storey building (floor 1 is the lowest, floor 5 the highest), one person per floor. Each owns a different pet (cat, dog, parrot, rabbit, tortoise) and drinks a different beverage (tea, coffee, milk, juice, water). 'Above' means on a higher floor, not necessarily the next one.\n1. The dog owner lives on the floor immediately above the coffee drinker.\n2. Deepa does not live on a floor immediately above or below the dog owner's floor.\n3. The rabbit owner and the milk drinker live on neighbouring floors.\n4. Chetan lives on the floor immediately above the milk drinker.\n5. The tortoise owner lives above the water drinker.\n6. The cat owner is the juice drinker.\n7. The rabbit owner lives above the tea drinker.\n8. The rabbit owner lives on the floor immediately above Bhavna.\n9. Eshwar and the juice drinker live on neighbouring floors.\nWho owns the parrot, and who drinks milk?",
+    "options": [
+      {
+        "label": "Deepa owns the parrot; Anand drinks milk",
+        "correct": false
+      },
+      {
+        "label": "Deepa owns the parrot; Eshwar drinks milk",
+        "correct": true
+      },
+      {
+        "label": "Bhavna owns the parrot; Eshwar drinks milk",
+        "correct": false
+      },
+      {
+        "label": "Anand owns the parrot; Chetan drinks milk",
+        "correct": false
+      }
+    ],
+    "explanation": "Unique solution: floor 1 Deepa (parrot, water), 2 Bhavna (tortoise, tea), 3 Anand (rabbit, coffee), 4 Eshwar (dog, milk), 5 Chetan (cat, juice)."
+  },
+  {
+    "id": "LR-022",
+    "topic": "Logical Reasoning",
+    "subtopic": "Puzzles",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Six speakers Kiran, Latha, Mohan, Nisha, Omkar and Pooja each give one talk, on six different days from Monday to Saturday (one talk per day). The topics are AI, Cloud, Security, Data, DevOps and IoT, one per speaker.\n1. Kiran speaks on Friday.\n2. Nisha speaks on the day immediately after the DevOps talk.\n3. Kiran's talk is on IoT.\n4. The Cloud talk is on a later day than Omkar's talk.\n5. Pooja speaks on a later day than the Cloud talk.\n6. Pooja's talk and the Security talk are on consecutive days.\n7. Latha's talk and the DevOps talk are on consecutive days.\n8. The Data talk is on a later day than Pooja's talk.\nWho speaks on each day, from Monday to Saturday in order?",
+    "options": [
+      {
+        "label": "Omkar, Latha, Pooja, Nisha, Kiran, Mohan",
+        "correct": true
+      },
+      {
+        "label": "Omkar, Mohan, Latha, Pooja, Kiran, Nisha",
+        "correct": false
+      },
+      {
+        "label": "Omkar, Mohan, Pooja, Latha, Kiran, Nisha",
+        "correct": false
+      },
+      {
+        "label": "Latha, Pooja, Nisha, Omkar, Kiran, Mohan",
+        "correct": false
+      }
+    ],
+    "explanation": "Unique schedule: Mon Omkar (AI), Tue Latha (Cloud), Wed Pooja (DevOps), Thu Nisha (Security), Fri Kiran (IoT), Sat Mohan (Data)."
+  },
+  {
+    "id": "LR-023",
+    "topic": "Logical Reasoning",
+    "subtopic": "Puzzles",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A confidential file was leaked by exactly one of five interns: Aarav, Bhoomi, Charu, Dev and Esha. Each intern made one statement, and exactly two of the five statements are false.\nAarav: \"Esha is lying.\"\nBhoomi: \"Aarav did not leak the file.\"\nCharu: \"Bhoomi did not leak the file.\"\nDev: \"Charu is telling the truth.\"\nEsha: \"The leaker is neither Bhoomi nor Esha.\"\nWho leaked the file?",
+    "options": [
+      {
+        "label": "Bhoomi",
+        "correct": false
+      },
+      {
+        "label": "Charu",
+        "correct": false
+      },
+      {
+        "label": "Esha",
+        "correct": false
+      },
+      {
+        "label": "Aarav",
+        "correct": true
+      }
+    ],
+    "explanation": "Test each suspect. If Bhoomi leaked, Charu, Dev and Esha all lie (3 liars). If Charu, Dev or Esha leaked, only one statement is false. If Aarav leaked, exactly Aarav and Bhoomi lie, which matches the two liars."
+  },
+  {
+    "id": "LR-024",
+    "topic": "Logical Reasoning",
+    "subtopic": "Data Sufficiency",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Five friends P, Q, R, S and T have different heights. Who is the second tallest?\nI. S is not the shortest, P is neither the tallest nor the shortest, and P is taller than S.\nII. Q is taller than S, Q is neither the tallest nor the shortest, and T is taller than P.\nWhich of the following is correct?",
+    "options": [
+      {
+        "label": "Statement I alone is sufficient, but statement II alone is not",
+        "correct": false
+      },
+      {
+        "label": "Statement II alone is sufficient, but statement I alone is not",
+        "correct": false
+      },
+      {
+        "label": "Both statements together are sufficient, but neither alone is sufficient",
+        "correct": false
+      },
+      {
+        "label": "Even both statements together are not sufficient",
+        "correct": true
+      },
+      {
+        "label": "Each statement alone is sufficient",
+        "correct": false
+      }
+    ],
+    "explanation": "Using both statements, R must be the shortest and T the tallest, leaving exactly two orders, T Q P S R and T P Q S R. The second tallest is Q in one and P in the other, so the answer is not unique."
+  },
+  {
+    "id": "LR-025",
+    "topic": "Logical Reasoning",
+    "subtopic": "Data Sufficiency",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "What is the value of the two-digit positive integer N?\nI. The sum of the digits of N is 9, and N is odd.\nII. When N is divided by 4, 5 or 6, the remainder is 3 in each case.\nWhich of the following is correct?",
+    "options": [
+      {
+        "label": "Statement I alone is sufficient, but statement II alone is not",
+        "correct": false
+      },
+      {
+        "label": "Statement II alone is sufficient, but statement I alone is not",
+        "correct": true
+      },
+      {
+        "label": "Both statements together are sufficient, but neither alone is sufficient",
+        "correct": false
+      },
+      {
+        "label": "Even both statements together are not sufficient",
+        "correct": false
+      },
+      {
+        "label": "Each statement alone is sufficient",
+        "correct": false
+      }
+    ],
+    "explanation": "I allows 27, 45, 63 and 81. II means N-3 is a multiple of LCM(4,5,6)=60, so N = 63 is the only two-digit value. II alone is sufficient; I alone is not."
+  },
+  {
+    "id": "LR-026",
+    "topic": "Logical Reasoning",
+    "subtopic": "Venn Diagrams and Set Logic",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "In a hostel of 150 students, 85 study Maths, 70 study Physics and 60 study Chemistry. Of these, 30 study both Maths and Physics, 25 study both Physics and Chemistry and 22 study both Maths and Chemistry (each of these pair counts includes those who study all three). Exactly 10 students study all three subjects. How many students study exactly one of the three subjects?",
+    "options": [
+      {
+        "label": "61",
+        "correct": false
+      },
+      {
+        "label": "91",
+        "correct": true
+      },
+      {
+        "label": "101",
+        "correct": false
+      },
+      {
+        "label": "138",
+        "correct": false
+      }
+    ],
+    "explanation": "Maths only = 85-30-22+10 = 43, Physics only = 70-30-25+10 = 25, Chemistry only = 60-25-22+10 = 23. Total 91."
+  },
+  {
+    "id": "LR-027",
+    "topic": "Logical Reasoning",
+    "subtopic": "Venn Diagrams and Set Logic",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "In a survey of 100 people, 70 like tea, 75 like coffee and 80 like juice. Exactly 10 of the 100 people like none of the three drinks. What is the minimum possible number of people who like all three drinks?",
+    "options": [
+      {
+        "label": "35",
+        "correct": false
+      },
+      {
+        "label": "25",
+        "correct": false
+      },
+      {
+        "label": "55",
+        "correct": false
+      },
+      {
+        "label": "45",
+        "correct": true
+      }
+    ],
+    "explanation": "90 people like at least one drink and the likes total 70+75+80 = 225. If x people like all three and everyone else likes at most two, 225 <= 2(90-x)+3x = 180+x, so x >= 45, and 45 is achievable."
+  },
+  {
+    "id": "LR-028",
+    "topic": "Logical Reasoning",
+    "subtopic": "Statement and Conclusions",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "Statement: A branch is paid a performance bonus only if it has met its quarterly loan target. The Pune branch was paid a performance bonus this quarter.\nConclusions:\nI. The Pune branch met its quarterly loan target.\nII. Every branch that met its loan target was paid a performance bonus.\nIII. A branch that has not met its loan target is not paid a performance bonus.\nWhich of the conclusions follow(s) definitely?",
+    "options": [
+      {
+        "label": "Only II and III follow",
+        "correct": false
+      },
+      {
+        "label": "Only I and III follow",
+        "correct": true
+      },
+      {
+        "label": "All three follow",
+        "correct": false
+      },
+      {
+        "label": "Only I follows",
+        "correct": false
+      }
+    ],
+    "explanation": "'Bonus only if target met' means every bonus-paid branch met its target, so Pune did (I) and, by contrapositive, a branch that missed its target gets no bonus (III). Meeting the target need not bring a bonus (II fails)."
+  },
+  {
+    "id": "LR-029",
+    "topic": "Logical Reasoning",
+    "subtopic": "Statement and Conclusions",
+    "difficulty": "HARD",
+    "kind": "MULTIPLE",
+    "marks": 2,
+    "prompt": "Statements:\n(1) The audit is completed on time if and only if the vendor delivers by Monday.\n(2) If the audit is completed on time, the board meets on Tuesday.\n(3) A press release is issued only if the audit is completed on time.\n(4) The auditors visit the site only if the vendor delivers by Monday.\n(5) The board did not meet on Tuesday.\nWhich of the following conclusions follow definitely? Select all that apply.",
+    "options": [
+      {
+        "label": "The auditors visited the site, but the audit was not completed on time.",
+        "correct": false
+      },
+      {
+        "label": "No press release was issued.",
+        "correct": true
+      },
+      {
+        "label": "The vendor did not deliver by Monday.",
+        "correct": true
+      },
+      {
+        "label": "The auditors did not visit the site.",
+        "correct": true
+      },
+      {
+        "label": "The audit was completed, but not on time.",
+        "correct": false
+      }
+    ],
+    "explanation": "No board meeting means the audit was not on time (2), so the vendor did not deliver by Monday (1), no press release was issued (3) and the auditors did not visit (4). Nothing says the audit was ever completed, and the auditors-visited claim is contradicted."
+  },
+  {
+    "id": "LR-030",
+    "topic": "Logical Reasoning",
+    "subtopic": "Clocks and Calendars",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Between 3 o'clock and 4 o'clock, at what time will the hour hand and the minute hand of a correct clock make an angle of exactly 40 degrees with each other for the second time?",
+    "options": [
+      {
+        "label": "23 7/11 minutes past 3",
+        "correct": true
+      },
+      {
+        "label": "21 9/11 minutes past 3",
+        "correct": false
+      },
+      {
+        "label": "25 5/11 minutes past 3",
+        "correct": false
+      },
+      {
+        "label": "9 1/11 minutes past 3",
+        "correct": false
+      }
+    ],
+    "explanation": "Angle = |90 - 5.5m| = 40 gives m = 100/11 = 9 1/11 (first time) and m = 260/11 = 23 7/11 (second time, after the hands have crossed)."
+  },
+  {
+    "id": "LR-031",
+    "topic": "Logical Reasoning",
+    "subtopic": "Clocks and Calendars",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A clock is set correctly at 7:00 AM on Monday. It gains 5 minutes every 3 hours. On Thursday of the same week the clock shows 9:00 AM. What is the correct time at that moment?",
+    "options": [
+      {
+        "label": "Thursday 7:00 AM",
+        "correct": true
+      },
+      {
+        "label": "Thursday 7:30 AM",
+        "correct": false
+      },
+      {
+        "label": "Thursday 7:03:20 AM",
+        "correct": false
+      },
+      {
+        "label": "Thursday 6:56:40 AM",
+        "correct": false
+      }
+    ],
+    "explanation": "The clock runs 185 minutes for every 180 true minutes, so 74 hours on the clock is 74 x 180/185 = 72 true hours. Monday 7:00 AM plus 72 hours is Thursday 7:00 AM."
+  },
+  {
+    "id": "LR-032",
+    "topic": "Logical Reasoning",
+    "subtopic": "Clocks and Calendars",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "The calendar of the year 2026 will be exactly the same (same day for every date) as the calendar of which later year? Give the first such year.",
+    "options": [
+      {
+        "label": "2036",
+        "correct": false
+      },
+      {
+        "label": "2032",
+        "correct": false
+      },
+      {
+        "label": "2033",
+        "correct": false
+      },
+      {
+        "label": "2037",
+        "correct": true
+      }
+    ],
+    "explanation": "From 2026 to 2037, 11 years pass, including the leap years 2028, 2032 and 2036, so the day shifts by 11 + 3 = 14 = 0 (mod 7). 2037 is also an ordinary year, so it repeats 2026. Earlier years fail on the shift or on leap status."
+  },
+  {
+    "id": "LR-033",
+    "topic": "Logical Reasoning",
+    "subtopic": "Cubes and Dice",
+    "difficulty": "MEDIUM",
+    "kind": "SINGLE",
+    "marks": 1,
+    "prompt": "A 6 x 6 x 6 cube has its top and bottom faces painted red and its four side faces painted green. It is then cut into 216 unit cubes of side 1. How many unit cubes have exactly one red face and exactly one green face?",
+    "options": [
+      {
+        "label": "48",
+        "correct": false
+      },
+      {
+        "label": "64",
+        "correct": false
+      },
+      {
+        "label": "32",
+        "correct": true
+      },
+      {
+        "label": "16",
+        "correct": false
+      }
+    ],
+    "explanation": "Such a cube lies on an edge (not a corner) shared by a red face and a green face. There are 8 such edges, each with 6-2 = 4 non-corner cubes, giving 8 x 4 = 32."
+  },
+  {
+    "id": "LR-034",
+    "topic": "Logical Reasoning",
+    "subtopic": "Cubes and Dice",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "A die is numbered 1 to 6, but it is not a standard die (opposite faces do not necessarily add up to 7). Two views of the same die are given. In the first, the three faces meeting at the corner you see show 3 on top, 4 on the front face and 5 on the right face. In the second view, after the die has been rolled, they show 6 on top, 1 on the front face and 4 on the right face. What is the product of the numbers on the faces opposite to 1 and to 2?",
+    "options": [
+      {
+        "label": "30",
+        "correct": false
+      },
+      {
+        "label": "12",
+        "correct": true
+      },
+      {
+        "label": "24",
+        "correct": false
+      },
+      {
+        "label": "15",
+        "correct": false
+      }
+    ],
+    "explanation": "Face 4 touches 3, 5, 6 and 1, so 2 is opposite 4. The orientation of the two views then makes 3 opposite 1, leaving 5 opposite 6. The faces opposite 1 and 2 are 3 and 4, so the product is 12."
+  },
+  {
+    "id": "LR-035",
+    "topic": "Logical Reasoning",
+    "subtopic": "Visual-free pattern logic",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "In the number table below, every row follows the same rule linking the first two numbers to the third. Find the missing number.\n```\n 2   3   7\n 4   1  13\n 3   5  19\n 5   2  19\n 6   4   ?\n```",
+    "options": [
+      {
+        "label": "28",
+        "correct": true
+      },
+      {
+        "label": "49",
+        "correct": false
+      },
+      {
+        "label": "7",
+        "correct": false
+      },
+      {
+        "label": "52",
+        "correct": false
+      }
+    ],
+    "explanation": "Third = a^2 + b^2 - a*b: 4+9-6 = 7, 16+1-4 = 13, 9+25-15 = 19, 25+4-10 = 19. For the last row 36+16-24 = 28."
+  },
+  {
+    "id": "LR-036",
+    "topic": "Logical Reasoning",
+    "subtopic": "Visual-free pattern logic",
+    "difficulty": "HARD",
+    "kind": "SINGLE",
+    "marks": 2,
+    "prompt": "Fill the 4 x 4 grid with the digits 1 to 4 so that every row, every column and each of the four 2 x 2 corner blocks (top-left, top-right, bottom-left, bottom-right) contains each digit exactly once. The only given digits are shown; _ marks an empty cell.\n```\n _  4  _  _\n _  _  2  _\n _  1  _  _\n _  _  3  _\n```\nWhat is the four-digit number formed by the third row read from left to right?",
+    "options": [
+      {
+        "label": "2143",
+        "correct": false
+      },
+      {
+        "label": "4132",
+        "correct": false
+      },
+      {
+        "label": "3142",
+        "correct": true
+      },
+      {
+        "label": "3124",
+        "correct": false
+      }
+    ],
+    "explanation": "The grid has a unique completion: 2 4 1 3 / 1 3 2 4 / 3 1 4 2 / 4 2 3 1. Row 3 reads 3142."
+  }
+]

@@ -1,0 +1,21 @@
+# Applies to builds whose context is the repo root, i.e. the web image (frontend/Dockerfile).
+# That image only needs frontend/ and deploy/, so everything else is excluded.
+backend/
+docs/
+scripts/
+storage/
+backups/
+.tools/
+.git/
+.github/
+.playwright-mcp/
+**/node_modules/
+frontend/dist/
+**/.env
+**/.env.*
+**/*.log
+**/coverage/
+**/test-results/
+**/playwright-report/
+*.md
+docker-compose*.yml
