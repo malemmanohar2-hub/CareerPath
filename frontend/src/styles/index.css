@@ -396,3 +396,10 @@
 .dark .hover\:bg-emerald-50:hover { background-color: rgba(16, 185, 129, 0.14); }
 .dark .hover\:bg-amber-50:hover { background-color: rgba(245, 158, 11, 0.14); }
 .dark .from-sky-50 { --tw-gradient-from: rgba(56, 164, 245, 0.14) var(--tw-gradient-from-position); }
+
+/* Leaderboard podium: the bronze place uses orange, which the rest of the app does not. */
+.dark .bg-orange-50 { background-color: rgba(249, 115, 22, 0.12); }
+.dark .bg-orange-200 { background-color: rgba(249, 115, 22, 0.28); }
+.dark .border-orange-300 { border-color: rgba(249, 115, 22, 0.4); }
+.dark .text-orange-700 { color: #fb923c; }
+.dark .text-orange-900 { color: #fdba74; }

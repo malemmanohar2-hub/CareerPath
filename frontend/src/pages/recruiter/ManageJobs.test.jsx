@@ -61,6 +61,20 @@ describe('ManageJobs page', () => {
     expect(screen.queryByRole('link', { name: 'Edit Gone Role' })).not.toBeInTheDocument()
   })
 
+  it('links published jobs (only) to their best-fit candidates', async () => {
+    renderPage()
+    await screen.findByText('Live Role')
+    expect(screen.getByRole('link', { name: 'Best-fit candidates for Live Role' })).toHaveAttribute('href', '/recruiter/jobs/2/best-fit')
+    for (const t of ['Draft Role', 'Old Role', 'Gone Role']) expect(screen.queryByRole('link', { name: `Best-fit candidates for ${t}` })).not.toBeInTheDocument()
+  })
+
+  it('does not offer best-fit for a published job whose deadline has passed (the server refuses it)', async () => {
+    h.jobs = [job(5, 'Late Role', 'PUBLISHED', { applicationDeadline: '2020-01-01T00:00:00Z' })]
+    renderPage()
+    await screen.findByText('Late Role')
+    expect(screen.queryByRole('link', { name: 'Best-fit candidates for Late Role' })).not.toBeInTheDocument()
+  })
+
   it('never offers delete for a draft that already has applications', async () => {
     h.jobs = [job(1, 'Odd Draft', 'DRAFT', { applicationCount: 2 })]
     renderPage()
@@ -101,6 +115,7 @@ describe('ManageJobs page', () => {
     await screen.findByText('Live Role')
     expect(screen.queryByRole('link', { name: 'Post a job' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /^(Publish|Close|Archive|Delete|Reopen|Duplicate) / })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /^Best-fit candidates/ })).not.toBeInTheDocument()
   })
 
   describe('online exam links', () => {

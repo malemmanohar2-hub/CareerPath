@@ -50,7 +50,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class CandidateService {
 
     /** Search looks at this many matching students at most; narrow the filters if a campus is bigger. */
-    private static final int SCAN_LIMIT = 2000;
+    static final int SCAN_LIMIT = 2000;
 
     @Value("${campushire.timezone:Asia/Kolkata}")
     private String displayZone;
@@ -145,7 +145,7 @@ public class CandidateService {
             throw ApiException.conflict("This student has already applied for that job.", "jobId");
         }
         User student = sp.getUser();
-        String key = "invite:" + jobId + ":" + sp.getId();
+        String key = inviteKey(jobId, sp.getId());
         if (emailLogs.existsByToAddressAndDedupeKey(student.getEmail(), key)) {
             throw ApiException.conflict("You have already invited this student to that job.", "jobId");
         }
@@ -175,9 +175,20 @@ public class CandidateService {
 
     // ------------------------------------------------------------------ internals
 
-    /** The one rule for who can be found. */
-    private static String visible() {
+    /** The one rule for who can be found (also used by {@link BestFitService}). Refers to the aliases sp (StudentProfile) and u (User). */
+    static String visible() {
         return "sp.enrollmentStatus = 'VERIFIED' and sp.searchable = true and sp.placementStatus <> 'PLACED' and u.status = com.campushire.entity.enums.UserStatus.ACTIVE";
+    }
+
+    /** The dedupe key that makes an invitation unique per student and job; best-fit reads the same key to show "invited". */
+    static String inviteKey(Long jobId, Long profileId) {
+        return "invite:" + jobId + ":" + profileId;
+    }
+
+    /** Everyone candidate search could show, best CGPA first, user already loaded, at most {@link #SCAN_LIMIT}. Used by best-fit. */
+    List<StudentProfile> visibleProfiles() {
+        return em.createQuery("select sp from StudentProfile sp join fetch sp.user u where " + visible() + " order by sp.cgpa desc, u.fullName", StudentProfile.class)
+                .setMaxResults(SCAN_LIMIT).getResultList();
     }
 
     private StudentProfile findVisible(Long profileId) {

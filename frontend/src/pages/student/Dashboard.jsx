@@ -5,6 +5,7 @@ import WelcomeBanner from '../../components/WelcomeBanner'
 import AssistantHeroCard from '../../components/assistant/AssistantHeroCard'
 import { PracticeCta, ReadinessCard } from '../../components/ReadinessCard'
 import MockInterviewCta from '../../components/mockinterview/MockInterviewCta'
+import LeaderboardCta from '../../components/leaderboard/LeaderboardCta'
 import StatCard from '../../components/StatCard'
 import ProgressRing from '../../components/ProgressRing'
 import Badge from '../../components/Badge'
@@ -212,6 +213,8 @@ export default function StudentDashboard() {
             )}
 
             <MockInterviewCta />
+
+            <LeaderboardCta />
 
             <AchievementsPanel sessions={sessions} compact />
 

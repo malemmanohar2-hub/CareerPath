@@ -31,9 +31,6 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class JobMatchService {
 
-    static final int W_REQUIRED = 70;
-    static final int W_PREFERRED = 20;
-    static final int W_ELIGIBILITY = 10;
     private static final int MAX_TIPS = 4;
     private static final int MAX_SKILL_TIPS = 3;
 
@@ -90,26 +87,13 @@ public class JobMatchService {
 
     // ------------------------------------------------------------------ the formula (pure, unit-testable)
 
-    /**
-     * 70% required coverage + 20% preferred coverage + 10% eligibility (all or nothing), as a 0-100 integer. A component the
-     * job does not list is left out and the rest is rescaled, so a job with no listed skills scores on eligibility alone.
-     */
+    /** The formula lives in {@link MatchScore}, shared with the recruiter's best-fit ranking. */
     static int score(int requiredHave, int requiredTotal, int preferredHave, int preferredTotal, boolean eligible) {
-        double points = W_ELIGIBILITY * (eligible ? 1 : 0);
-        int weights = W_ELIGIBILITY;
-        if (requiredTotal > 0) {
-            points += W_REQUIRED * (double) requiredHave / requiredTotal;
-            weights += W_REQUIRED;
-        }
-        if (preferredTotal > 0) {
-            points += W_PREFERRED * (double) preferredHave / preferredTotal;
-            weights += W_PREFERRED;
-        }
-        return (int) Math.round(points * 100 / weights);
+        return MatchScore.score(requiredHave, requiredTotal, preferredHave, preferredTotal, eligible);
     }
 
     static String verdict(int score) {
-        return score >= 80 ? "STRONG" : score >= 60 ? "GOOD" : score >= 35 ? "PARTIAL" : "LOW";
+        return MatchScore.verdict(score);
     }
 
     static String headline(int requiredHave, int requiredTotal, int preferredHave, int preferredTotal) {

@@ -63,6 +63,8 @@ const StudentExams = lazy(() => import('../pages/student/Exams'))
 const StudentExamDetail = lazy(() => import('../pages/student/ExamDetail'))
 const StudentPractice = lazy(() => import('../pages/student/Practice'))
 const StudentMockInterview = lazy(() => import('../pages/student/MockInterview'))
+const StudentLeaderboard = lazy(() => import('../pages/student/Leaderboard'))
+const BestFit = lazy(() => import('../pages/recruiter/BestFit'))
 const StudentExamRunner = lazy(() => import('../pages/student/ExamRunner'))
 const RecruiterExams = lazy(() => import('../pages/recruiter/Exams'))
 const ExamBuilder = lazy(() => import('../pages/recruiter/ExamBuilder'))
@@ -124,6 +126,7 @@ export default function AppRoutes() {
             <Route path="/student/exams/:id" element={<StudentExamDetail />} />
             <Route path="/student/practice" element={<StudentPractice />} />
             <Route path="/student/mock-interview" element={<StudentMockInterview />} />
+            <Route path="/student/leaderboard" element={<StudentLeaderboard />} />
             <Route path="/student/offers" element={<StudentOffers />} />
             <Route path="/student/resources" element={<StudentResources />} />
             <Route path="/student/interviews" element={<Interviews />} />
@@ -138,6 +141,7 @@ export default function AppRoutes() {
             <Route path="/recruiter/jobs" element={<ManageJobs />} />
             <Route path="/recruiter/jobs/new" element={<PostJob />} />
             <Route path="/recruiter/jobs/:id/edit" element={<PostJob />} />
+            <Route path="/recruiter/jobs/:id/best-fit" element={<BestFit />} />
             <Route path="/recruiter/applications" element={<RecruiterApplications key="all" />} />
             <Route path="/recruiter/applications/compare" element={<CompareCandidates />} />
             <Route path="/recruiter/applications/:id" element={<CandidateReview />} />

@@ -2,9 +2,9 @@ import useCountUp from '../hooks/useCountUp'
 
 /**
  * Big circular score (SVG) that fills and counts up when it appears. value 0-100 (or 0-`max` with a different scale, e.g. max={10} for a
- * score out of ten). Same colour thresholds as ProgressRing.
+ * score out of ten). Same colour thresholds as ProgressRing. `textClass` overrides the size of the number (small rings).
  */
-export default function ScoreRing({ value, max = 100, size = 160, stroke = 13, label = 'Score', caption, unit = '%' }) {
+export default function ScoreRing({ value, max = 100, size = 160, stroke = 13, label = 'Score', caption, unit = '%', textClass }) {
   const pct = Math.max(0, Math.min(100, Math.round(((Number(value) || 0) / max) * 100)))
   const shown = useCountUp(pct, { duration: 1100 })
   const r = (size - stroke) / 2
@@ -19,7 +19,7 @@ export default function ScoreRing({ value, max = 100, size = 160, stroke = 13, l
           strokeDasharray={c} strokeDashoffset={c - (c * shown) / 100} style={{ filter: `drop-shadow(0 0 6px ${color}55)` }} />
       </svg>
       <div className="absolute text-center">
-        <p className={`${size < 150 ? 'text-3xl' : 'text-4xl'} font-extrabold leading-none tabular-nums text-navy-900`}>{Math.round((shown * max) / 100)}{unit && <span className="text-xl font-bold">{unit}</span>}</p>
+        <p className={`${textClass || (size < 150 ? 'text-3xl' : 'text-4xl')} font-extrabold leading-none tabular-nums text-navy-900`}>{Math.round((shown * max) / 100)}{unit && <span className="text-xl font-bold">{unit}</span>}</p>
         {caption && <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500">{caption}</p>}
       </div>
     </div>

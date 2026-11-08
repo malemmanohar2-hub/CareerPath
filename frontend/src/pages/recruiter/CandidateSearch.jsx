@@ -95,7 +95,8 @@ function ExternalLink({ href, icon: Icon }) {
 
 const range = (start, end) => `${start ? formatMonth(start) : ''} – ${end ? formatMonth(end) : 'present'}`
 
-function ProfileModal({ candidate, onClose, onInvite }) {
+/** The candidate profile dialog. Also used by the best-fit page, so a company sees the same profile everywhere. */
+export function ProfileModal({ candidate, onClose, onInvite }) {
   const { data: p, loading, error, reload } = useAsync(() => candidateService.detail(candidate.profileId))
   return (
     <Modal open onClose={onClose} title={`Profile · ${candidate.name}`}

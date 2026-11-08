@@ -86,4 +86,32 @@ describe('route table', () => {
   it('keeps "My Resume" from lighting up on the builder page (exact match)', () => {
     expect(NAV.STUDENT.find((i) => i.label === 'My Resume').end).toBe(true)
   })
+
+  it('serves the leaderboard to students only, inside the dashboard layout, in the menu right after Mock interview', async () => {
+    const source = await import('./AppRoutes.jsx?raw').then((m) => m.default)
+    const at = source.indexOf('path="/student/leaderboard"')
+    expect(at).toBeGreaterThan(-1)
+    expect(source.slice(at, at + 90)).toContain('<StudentLeaderboard />')
+    const before = source.slice(0, at)
+    const guard = before.lastIndexOf('<Route element={<ProtectedRoute')
+    expect(before.slice(guard, guard + 70)).toContain("roles={['STUDENT']}")
+    expect(before.slice(guard)).toContain('<DashboardLayout />')
+    expect(NAV.STUDENT.find((i) => i.label === 'Leaderboard')).toMatchObject({ to: '/student/leaderboard', ready: true })
+    const group = NAV_GROUPS.STUDENT.find((g) => g.items.some((i) => i.label === 'Leaderboard'))
+    expect(group.title).toBe('Opportunities')
+    const labels = group.items.map((i) => i.label)
+    expect(labels.indexOf('Leaderboard')).toBe(labels.indexOf('Mock interview') + 1)
+    for (const role of ['RECRUITER', 'ADMIN']) expect(NAV[role].some((i) => i.label === 'Leaderboard')).toBe(false)
+  })
+
+  it('serves best-fit candidates to recruiters only, inside the dashboard layout', async () => {
+    const source = await import('./AppRoutes.jsx?raw').then((m) => m.default)
+    const at = source.indexOf('path="/recruiter/jobs/:id/best-fit"')
+    expect(at).toBeGreaterThan(-1)
+    expect(source.slice(at, at + 90)).toContain('<BestFit />')
+    const before = source.slice(0, at)
+    const guard = before.lastIndexOf('<Route element={<ProtectedRoute')
+    expect(before.slice(guard, guard + 70)).toContain("roles={['RECRUITER']}")
+    expect(before.slice(guard)).toContain('<DashboardLayout />')
+  })
 })

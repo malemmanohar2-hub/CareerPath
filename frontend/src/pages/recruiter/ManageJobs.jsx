@@ -93,6 +93,7 @@ export default function ManageJobs() {
       key: 'actions', header: 'Actions', render: (j) => (
         <div className="flex flex-wrap gap-1.5">
           {j.status !== 'ARCHIVED' && canPost && <Link to={`/recruiter/jobs/${j.id}/edit`} className="btn btn-secondary !px-3 !py-1.5" aria-label={`Edit ${j.title}`}>Edit</Link>}
+          {canPost && j.status === 'PUBLISHED' && (!j.applicationDeadline || new Date(j.applicationDeadline) > new Date()) && <Link to={`/recruiter/jobs/${j.id}/best-fit`} className="btn btn-secondary !px-3 !py-1.5" aria-label={`Best-fit candidates for ${j.title}`}>Best-fit candidates</Link>}
           {canPost && <Button variant="ghost" className="!px-3 !py-1.5" disabled={busy} onClick={() => copy(j)} aria-label={`Duplicate ${j.title}`}>Duplicate</Button>}
           {examByJob.has(j.id)
             ? <Link to={`/recruiter/exams/${examByJob.get(j.id).id}${examByJob.get(j.id).status === 'DRAFT' ? '/edit' : ''}`} className="btn btn-ghost !px-3 !py-1.5" aria-label={`Online exam for ${j.title}`}>Online exam</Link>

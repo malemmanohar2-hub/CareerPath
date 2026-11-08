@@ -73,6 +73,8 @@ Common conventions: base `/api`, JSON, pagination `?page=0&size=20&sort=...`, er
 | Interviews | `POST /interviews`, `GET /interviews/me`, `PUT /interviews/{id}` |
 | Notifications | `GET /notifications`, `PATCH /notifications/{id}/read` |
 | Mock interview coach | `POST/GET /students/mock-interviews`, `GET/DELETE /students/mock-interviews/{id}`, `POST /students/mock-interviews/{id}/answers`, `POST /students/mock-interviews/{id}/finish` (contract: `docs/API_MOCK_INTERVIEW.md`) |
+| Best-fit candidates | `GET /recruiters/jobs/{id}/best-fit?limit&minScore` (approved recruiters; invites reuse `POST /recruiters/candidates/{profileId}/invite`; contract: `docs/API_BEST_FIT_LEADERBOARD.md`) |
+| Leaderboard (opt-in) | `GET /students/leaderboard?scope=college\|department&period=week\|all`, `PUT /students/leaderboard/opt-in` (contract: `docs/API_BEST_FIT_LEADERBOARD.md`) |
 | Admin | `GET /admin/dashboard`, `/admin/students`, `/admin/recruiters`, `PATCH /admin/recruiters/{id}/approval`, `GET /admin/reports` |
 
 ## 6. Frontend structure

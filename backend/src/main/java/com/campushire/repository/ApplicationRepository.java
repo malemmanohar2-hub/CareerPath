@@ -58,4 +58,9 @@ public interface ApplicationRepository extends JpaRepository<Application, Long> 
 
     @Query("select a.jobId, count(a) from Application a where a.jobId in :jobIds group by a.jobId")
     List<Object[]> countsByJob(@Param("jobIds") Collection<Long> jobIds);
+
+    /** Of the given students, the ids of those who applied for the job (one query, for the best-fit flags). */
+    @Query("select a.studentId from Application a where a.jobId = :jobId and a.studentId in :studentIds")
+    List<Long> findAppliedStudentIds(@Param("jobId") Long jobId,
+                                     @Param("studentIds") Collection<Long> studentIds);
 }

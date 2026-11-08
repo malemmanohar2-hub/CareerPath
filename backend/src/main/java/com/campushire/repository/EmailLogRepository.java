@@ -14,6 +14,10 @@ public interface EmailLogRepository extends JpaRepository<EmailLog, Long> {
 
     boolean existsByToAddressAndDedupeKey(String toAddress, String dedupeKey);
 
+    /** The dedupe keys, among {@code keys}, already recorded for these addresses (best-fit "already invited": at most 50 of each). */
+    @Query("select e.dedupeKey from EmailLog e where e.toAddress in :addresses and e.dedupeKey in :keys")
+    List<String> findExistingKeys(@Param("addresses") java.util.Collection<String> addresses, @Param("keys") java.util.Collection<String> keys);
+
     /** Emails to send now: failed ones whose wait is over, and queued ones that were never sent. Only if the text is still stored. */
     @Query("select e from EmailLog e where e.body is not null and ("
             + "(e.status = com.campushire.entity.enums.EmailStatus.FAILED and e.nextRetryAt <= :now) or "

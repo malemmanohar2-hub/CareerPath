@@ -84,6 +84,14 @@ public class StudentProfile {
     @Column(nullable = false)
     private boolean searchable = true;
 
+    /** Whether this student shows on the leaderboard. Off until the student switches it on; they can leave at any time. */
+    @Column(name = "leaderboard_opt_in", nullable = false)
+    private boolean leaderboardOptIn = false;
+
+    /** When the student last joined the leaderboard; null while they are not on it. */
+    @Column(name = "leaderboard_opted_at")
+    private Instant leaderboardOptedAt;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;

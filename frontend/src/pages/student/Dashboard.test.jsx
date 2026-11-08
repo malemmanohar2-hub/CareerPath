@@ -66,6 +66,13 @@ describe('Student dashboard', () => {
     expect(screen.getByText('Resume versions')).toBeInTheDocument()
   })
 
+  it('links to the leaderboard without loading anything about anyone', async () => {
+    renderPage()
+    const card = await screen.findByRole('region', { name: 'Leaderboard' })
+    expect(within(card).getByRole('link', { name: /Open the leaderboard/ })).toHaveAttribute('href', '/student/leaderboard')
+    expect(within(card).getByText(/off by default/i)).toBeInTheDocument()
+  })
+
   it('shows the job-search numbers, with links to the right pages', async () => {
     h.unread = 5
     renderPage()
