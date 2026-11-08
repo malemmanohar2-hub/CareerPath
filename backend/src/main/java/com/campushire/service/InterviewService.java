@@ -29,8 +29,6 @@ import com.campushire.repository.StudentProfileRepository;
 import com.campushire.repository.UserRepository;
 import java.time.Duration;
 import java.time.Instant;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
