@@ -71,6 +71,9 @@ public class QuestionBankService {
             Resource[] files = new PathMatchingResourcePatternResolver().getResources("classpath:question-bank/*.json");
             Arrays.sort(files, Comparator.comparing(r -> String.valueOf(r.getFilename())));
             for (Resource file : files) {
+                if ("mock-interview.json".equals(file.getFilename())) {
+                    continue; // the student mock-interview bank lives in the same folder but has its own format and loader
+                }
                 try (InputStream in = file.getInputStream()) {
                     for (BankQuestion q : mapper.readValue(in, new TypeReference<List<BankQuestion>>() {})) {
                         String problem = check(q);

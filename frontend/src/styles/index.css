@@ -5,7 +5,20 @@
 @tailwind utilities;
 
 @layer base {
-  html { @apply antialiased scroll-smooth; }
+  /* smooth anchor scrolling (switched off for reduced motion below); scroll-padding keeps targets clear of the sticky 4rem header */
+  html {
+    @apply antialiased scroll-smooth;
+    scroll-padding-top: 5rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+  }
+  html.dark { scrollbar-color: rgba(148, 163, 184, 0.32) transparent; }
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); }
+  }
   body {
     @apply text-slate-800 font-sans;
     background:
@@ -16,8 +29,12 @@
   }
   h1, h2, h3 { @apply text-navy-900 tracking-tight; }
   :focus-visible { @apply outline-none ring-2 ring-sky-500 ring-offset-2; }
+  /* the ring's offset gap takes the colour of the surface behind it, so it never shows as a white halo */
+  .dark :focus-visible { --tw-ring-color: #5db8f7; --tw-ring-offset-color: #0b1220; }
+  .bg-brand-gradient :focus-visible { --tw-ring-color: #7cc4fb; --tw-ring-offset-color: #1d3055; }
   ::selection { @apply bg-sky-200 text-navy-900; }
   @media (prefers-reduced-motion: reduce) {
+    .page-enter { animation: none; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }
@@ -57,10 +74,14 @@
   .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
   .sidebar-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
 
-  .page-enter { @apply animate-fade-up; }
+  /* Route transition (~200 ms). "backwards" fill: once it ends no transform is left on <main>, so position:fixed
+     descendants (modals, the exam runner's chrome, the call UI) are never trapped in a transformed ancestor. */
+  .page-enter { animation: page-enter 0.2s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
   .glass { @apply border border-white/15 bg-white/10 backdrop-blur-md; }
   .text-gradient { @apply bg-clip-text text-transparent; background-image: linear-gradient(90deg, #38a4f5, #7cc4fb 50%, #c4d3ea); }
 }
+
+@keyframes page-enter { from { opacity: 0; transform: translateY(6px); } }
 
 /* Toast countdown bar and the confetti burst (plain keyframes: they are driven by inline styles, not utilities). */
 @keyframes toast-timer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
@@ -347,3 +368,31 @@
 /* Resume Builder and assistant: states that use variants the dark-mode block above does not know */
 .dark .peer:checked ~ .peer-checked\:bg-sky-50 { background-color: rgba(56, 164, 245, 0.14); }
 .dark .peer:checked ~ .peer-checked\:border-sky-500 { border-color: #38a4f5; }
+
+/* Visual polish pass: dark-mode counterparts for utilities the first block did not cover (decorative blurred blobs,
+   ring / border / hover tints, the palette highlight and the back-to-top button). */
+.dark .bg-sky-100\/70 { background-color: rgba(56, 164, 245, 0.14); }
+.dark .bg-emerald-100\/70 { background-color: rgba(16, 185, 129, 0.14); }
+.dark .bg-slate-50\/70 { background-color: rgba(13, 22, 39, 0.7); }
+.dark .bg-slate-200 { background-color: #1f2d47; }
+.dark .bg-sky-200 { background-color: rgba(56, 164, 245, 0.32); }
+.dark .bg-amber-200 { background-color: rgba(245, 158, 11, 0.28); }
+.dark .bg-red-200 { background-color: rgba(248, 113, 113, 0.28); }
+.dark .border-slate-400 { border-color: rgba(255, 255, 255, 0.24); }
+.dark .border-emerald-300 { border-color: rgba(16, 185, 129, 0.4); }
+.dark .border-red-300 { border-color: rgba(248, 113, 113, 0.4); }
+.dark .ring-slate-200 { --tw-ring-color: rgba(255, 255, 255, 0.10); }
+.dark .ring-sky-200 { --tw-ring-color: rgba(56, 164, 245, 0.32); }
+.dark .ring-red-200 { --tw-ring-color: rgba(248, 113, 113, 0.32); }
+.dark .text-amber-700 { color: #fbbf24; }
+.dark .text-violet-600 { color: #a78bfa; }
+.dark .text-rose-600 { color: #fb7185; }
+.dark .text-slate-100 { color: #e2e8f0; }
+.dark .hover\:bg-white:hover { background-color: #14213a; }
+.dark .hover\:text-sky-600:hover, .dark .group:hover .group-hover\:text-sky-600 { color: #5db8f7; }
+.dark .hover\:border-sky-300:hover { border-color: rgba(56, 164, 245, 0.5); }
+.dark .hover\:text-navy-800:hover { color: #fff; }
+.dark .hover\:bg-slate-200:hover { background-color: #26365a; }
+.dark .hover\:bg-emerald-50:hover { background-color: rgba(16, 185, 129, 0.14); }
+.dark .hover\:bg-amber-50:hover { background-color: rgba(245, 158, 11, 0.14); }
+.dark .from-sky-50 { --tw-gradient-from: rgba(56, 164, 245, 0.14) var(--tw-gradient-from-position); }

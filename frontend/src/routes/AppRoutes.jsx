@@ -62,6 +62,7 @@ const CompareCandidates = lazy(() => import('../pages/recruiter/CompareCandidate
 const StudentExams = lazy(() => import('../pages/student/Exams'))
 const StudentExamDetail = lazy(() => import('../pages/student/ExamDetail'))
 const StudentPractice = lazy(() => import('../pages/student/Practice'))
+const StudentMockInterview = lazy(() => import('../pages/student/MockInterview'))
 const StudentExamRunner = lazy(() => import('../pages/student/ExamRunner'))
 const RecruiterExams = lazy(() => import('../pages/recruiter/Exams'))
 const ExamBuilder = lazy(() => import('../pages/recruiter/ExamBuilder'))
@@ -122,6 +123,7 @@ export default function AppRoutes() {
             <Route path="/student/exams" element={<StudentExams />} />
             <Route path="/student/exams/:id" element={<StudentExamDetail />} />
             <Route path="/student/practice" element={<StudentPractice />} />
+            <Route path="/student/mock-interview" element={<StudentMockInterview />} />
             <Route path="/student/offers" element={<StudentOffers />} />
             <Route path="/student/resources" element={<StudentResources />} />
             <Route path="/student/interviews" element={<Interviews />} />

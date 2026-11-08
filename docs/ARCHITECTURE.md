@@ -72,6 +72,7 @@ Common conventions: base `/api`, JSON, pagination `?page=0&size=20&sort=...`, er
 | Applications | `POST /applications`, `GET /applications/me`, `GET /applications/{id}`, `PATCH /applications/{id}/status` |
 | Interviews | `POST /interviews`, `GET /interviews/me`, `PUT /interviews/{id}` |
 | Notifications | `GET /notifications`, `PATCH /notifications/{id}/read` |
+| Mock interview coach | `POST/GET /students/mock-interviews`, `GET/DELETE /students/mock-interviews/{id}`, `POST /students/mock-interviews/{id}/answers`, `POST /students/mock-interviews/{id}/finish` (contract: `docs/API_MOCK_INTERVIEW.md`) |
 | Admin | `GET /admin/dashboard`, `/admin/students`, `/admin/recruiters`, `PATCH /admin/recruiters/{id}/approval`, `GET /admin/reports` |
 
 ## 6. Frontend structure

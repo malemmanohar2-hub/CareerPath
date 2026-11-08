@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -54,6 +54,25 @@ describe('DashboardLayout and the assistant', () => {
     await u.keyboard('{Control>}k{/Control}')
     const palette = await screen.findByRole('dialog', { name: 'Quick navigation' })
     expect(within(palette).queryByRole('option', { name: /Ask the assistant/ })).not.toBeInTheDocument()
+  })
+
+  it('has a visible Search button with the shortcut hint that opens the smart search, with role quick actions', async () => {
+    h.user = { id: 2, fullName: 'Hr', role: 'RECRUITER' }
+    renderAt('/recruiter')
+    const u = userEvent.setup()
+    const button = screen.getByRole('button', { name: /^Search CampusHire \(/ })
+    expect(button).toHaveTextContent(/Search/)
+    expect(button).toHaveTextContent(/K/)
+    await u.click(button)
+    const palette = await screen.findByRole('dialog', { name: 'Quick navigation' })
+    const actions = within(palette).getByRole('group', { name: 'Quick actions' })
+    for (const name of [/Post a job/, /New exam/, /Review applications/]) expect(within(actions).getByRole('option', { name })).toBeInTheDocument()
+  })
+
+  it('remembers visited pages per user for the Recent group', async () => {
+    h.user = { id: 7, fullName: 'Asha Rao', role: 'STUDENT' }
+    renderAt('/student/practice')
+    await waitFor(() => expect(JSON.parse(localStorage.getItem('ch_recent_7'))).toEqual([{ to: '/student/practice', label: 'Practice' }]))
   })
 
   it('shows the Resume Builder in the student sidebar, in the My profile group', () => {

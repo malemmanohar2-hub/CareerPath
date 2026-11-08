@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, User, FileText, FolderGit2, Award, Briefcase, ClipboardList, CalendarClock, Bell,
   BookOpen, Settings, Building2, PlusSquare, ListChecks, Users, Search, UserCheck, Mail, Handshake,
-  BarChart3, GraduationCap, Bookmark, ShieldCheck, Megaphone, Flag, ScrollText, FileBarChart, SlidersHorizontal, CalendarDays, ClipboardCheck, Brain, FilePenLine,
+  BarChart3, GraduationCap, Bookmark, ShieldCheck, Megaphone, Flag, ScrollText, FileBarChart, SlidersHorizontal, CalendarDays, ClipboardCheck, Brain, FilePenLine, Mic2,
 } from 'lucide-react'
 
 /**
@@ -24,6 +24,7 @@ export const NAV = {
     item('My Applications', ClipboardList, '/student/applications', 6, true),
     item('Online Exams', ClipboardCheck, '/student/exams', 11, true),
     item('Practice', Brain, '/student/practice', 12, true),
+    item('Mock interview', Mic2, '/student/mock-interview', 14, true),
     item('My Offers', Handshake, '/student/offers', 8, true),
     item('Interview Schedule', CalendarClock, '/student/interviews', 8, true),
     item('Notifications', Bell, '/student/notifications', 8, true),
@@ -75,7 +76,7 @@ const GROUPS = {
   STUDENT: [
     ['Overview', ['Dashboard']],
     ['My profile', ['My Profile', 'My Resume', 'Resume Builder', 'My Projects', 'Skills & Certifications']],
-    ['Opportunities', ['Browse Jobs', 'Saved Jobs', 'Companies', 'My Applications', 'Online Exams', 'Practice', 'My Offers', 'Interview Schedule']],
+    ['Opportunities', ['Browse Jobs', 'Saved Jobs', 'Companies', 'My Applications', 'Online Exams', 'Practice', 'Mock interview', 'My Offers', 'Interview Schedule']],
     ['More', ['Notifications', 'Placement Resources', 'Account Settings']],
   ],
   RECRUITER: [

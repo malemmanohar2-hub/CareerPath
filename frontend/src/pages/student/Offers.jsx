@@ -1,6 +1,6 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Award, CalendarDays, CheckCircle2, Clock, Copy, Download, ExternalLink, Handshake, Hourglass, MapPin, Wallet, XCircle } from 'lucide-react'
+import { Award, CalendarDays, CheckCircle2, Clock, Copy, Download, ExternalLink, Handshake, Hourglass, MapPin, Scale, Wallet, XCircle } from 'lucide-react'
 import PageHeader from '../../components/PageHeader'
 import StatCard from '../../components/StatCard'
 import LoadState from '../../components/LoadState'
@@ -10,7 +10,10 @@ import Button from '../../components/Button'
 import Alert from '../../components/Alert'
 import Avatar from '../../components/Avatar'
 import Confetti from '../../components/Confetti'
+import OfferComparison from '../../components/OfferComparison'
 import { ConfirmDialog } from '../../components/Modal'
+import { useAuth } from '../../context/AuthContext'
+import { MIN_COMPARE, openOffers } from '../../utils/offerCompare'
 import useAsync from '../../hooks/useAsync'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { useToast } from '../../context/ToastContext'
@@ -85,6 +88,13 @@ export default function StudentOffers() {
   const [fileError, setFileError] = useState(null)
   const [view, setView] = useState('all') // set by clicking a summary card
   const [celebrate, setCelebrate] = useState(false)
+  const { user } = useAuth()
+  const [comparing, setComparing] = useState(false)
+  const compareButton = useRef(null)
+  const comparable = openOffers(data) // published and not past their deadline
+  const canCompare = comparable.length >= MIN_COMPARE
+  useEffect(() => { if (comparing && !canCompare) setComparing(false) }, [comparing, canCompare])
+  const closeCompare = () => { setComparing(false); compareButton.current?.focus() }
 
   const answer = async () => {
     setBusy(true)
@@ -131,7 +141,12 @@ export default function StudentOffers() {
 
   return (
     <>
-      <PageHeader title="My offers" subtitle="Offers from companies appear here. Read the terms carefully before you answer." />
+      <PageHeader title="My offers" subtitle="Offers from companies appear here. Read the terms carefully before you answer."
+        actions={canCompare && (
+          <button ref={compareButton} type="button" className="btn btn-primary" aria-expanded={comparing} aria-controls="offer-compare" onClick={() => (comparing ? closeCompare() : setComparing(true))}>
+            <Scale className="h-4 w-4" aria-hidden="true" />{comparing ? 'Hide comparison' : 'Compare offers'}
+          </button>
+        )} />
       {stats && (
         <section aria-label="Offer summary" className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard icon={Handshake} label="Offers received" value={stats.total} tone="blue" onClick={() => setView('all')} />
@@ -144,8 +159,18 @@ export default function StudentOffers() {
       <LoadState loading={loading} error={error} onRetry={reload}>
         {fileError && <Alert tone="error" className="mb-4">{fileError}</Alert>}
         {open && <Alert tone="info" className="mb-4">You have an offer waiting for your answer. Accepting marks you as placed.</Alert>}
+        {comparing && canCompare && (
+          <OfferComparison key={user?.id ?? user?.email ?? 'me'} offers={comparable} userId={user?.id ?? user?.email} onClose={closeCompare}
+            onAnswer={(offer, kind) => setPending({ offer, kind })} />
+        )}
+        {comparable.length === 1 && (
+          <p className="card mb-4 flex items-start gap-2.5 p-4 text-sm text-slate-600" data-testid="compare-teaser">
+            <Scale className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" aria-hidden="true" />
+            <span>You have one open offer. When a second one arrives, a <strong>Compare offers</strong> button appears here to line them up side by side and weigh what matters to you.</span>
+          </p>
+        )}
         {data?.length === 0 ? (
-          <EmptyState icon={Handshake} title="No offers yet" description="When a company selects you and makes an offer, it will show up here and you will get a notification."
+          <EmptyState icon={Handshake} title="No offers yet" description="When a company selects you and makes an offer, it will show up here and you will get a notification. Once you have two or more open offers, you can compare them side by side."
             action={<Link to="/student/applications" className="btn btn-primary">See my applications</Link>} />
         ) : (
           <div className="space-y-5">

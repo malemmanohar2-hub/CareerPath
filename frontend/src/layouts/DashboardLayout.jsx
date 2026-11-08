@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { LogOut, Menu, Search, Sparkles, X } from 'lucide-react'
+import { LogOut, Menu, Search, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useToast } from '../context/ToastContext'
+import { useTheme } from '../context/ThemeContext'
 import { NAV_GROUPS } from '../utils/navigation'
+import { getQuickActions } from '../utils/quickActions'
+import { searchSourcesFor } from '../services/searchService'
+import useRecentItems from '../hooks/useRecentItems'
+import BackToTop from '../components/BackToTop'
 import Logo from '../components/Logo'
 import UserMenu from '../components/UserMenu'
 import NotificationBell from '../components/NotificationBell'
@@ -77,12 +82,20 @@ function DashboardShell() {
   }, [])
 
   const paletteItems = useMemo(
-    () => [
-      ...(assistant.enabled ? [{ label: 'Ask the assistant', icon: Sparkles, group: 'Assistant', action: () => assistant.open() }] : []),
-      ...groups.flatMap((g) => g.items.filter((i) => i.ready).map((i) => ({ label: i.label, to: i.to, icon: i.icon, group: g.title }))),
-    ],
-    [groups, assistant],
+    () => groups.flatMap((g) => g.items.filter((i) => i.ready).map((i) => ({ label: i.label, to: i.to, icon: i.icon, group: g.title }))),
+    [groups],
   )
+  const { resolved, toggle: toggleTheme } = useTheme()
+  const assistantEnabled = assistant.enabled
+  const openAssistant = assistant.open
+  const quickActions = useMemo(
+    () => getQuickActions(user.role, { assistant: { enabled: assistantEnabled, open: openAssistant }, theme: { dark: resolved === 'dark', toggle: toggleTheme } }),
+    [user.role, assistantEnabled, openAssistant, resolved, toggleTheme],
+  )
+  const searchSources = useMemo(() => searchSourcesFor(user.role), [user.role])
+  const shortcut = useMemo(() => (typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘ K' : 'Ctrl K'), [])
+  const pageLabels = useMemo(() => new Map(paletteItems.map((i) => [i.to, i.label])), [paletteItems])
+  const { recent, remember } = useRecentItems(user.id ?? user.email, location.pathname, pageLabels)
 
   const sidebar = (
     <div className="flex h-full flex-col bg-brand-gradient">
@@ -122,12 +135,13 @@ function DashboardShell() {
       <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/70 bg-white/80 px-4 backdrop-blur-md sm:px-6">
         <div className="flex items-center gap-2">
           <button className="rounded-lg p-2 text-navy-800 hover:bg-slate-100 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="h-5 w-5" /></button>
-          <button onClick={() => setPalette(true)} aria-label="Quick navigation (Ctrl K)"
-            className="hidden items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500 shadow-sm transition-colors hover:border-slate-300 hover:text-slate-700 sm:flex">
-            <Search className="h-4 w-4" aria-hidden /> Jump to...
-            <kbd className="ml-6 rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400">Ctrl K</kbd>
+          <button type="button" onClick={() => setPalette(true)} aria-label={`Search CampusHire (${shortcut})`} aria-haspopup="dialog"
+            className="group hidden w-52 items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 py-2 pl-3 pr-2 text-sm text-slate-500 shadow-sm transition-all hover:border-sky-300 hover:bg-white hover:text-slate-700 hover:shadow-card sm:flex lg:w-72">
+            <Search className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-sky-600" aria-hidden />
+            <span className="flex-1 truncate text-left">Search...</span>
+            <kbd className="rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-400">{shortcut}</kbd>
           </button>
-          <button onClick={() => setPalette(true)} aria-label="Quick navigation" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:hidden"><Search className="h-5 w-5" /></button>
+          <button onClick={() => setPalette(true)} aria-label="Search CampusHire" aria-haspopup="dialog" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 sm:hidden"><Search className="h-5 w-5" /></button>
         </div>
         <div className="flex items-center gap-1">
           <ThemeToggle className="hidden sm:inline-flex" />
@@ -137,8 +151,10 @@ function DashboardShell() {
       </header>
 
       <SiteBanner />
-      <main id="main" key={location.pathname} className="page-enter mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8"><Outlet /></main>
-      <CommandPalette open={palette} onClose={() => setPalette(false)} items={paletteItems} onLogout={handleLogout} />
+      <main id="main" key={location.pathname} tabIndex={-1} className="page-enter mx-auto max-w-6xl px-4 py-6 focus:outline-none focus-visible:ring-0 sm:px-6 sm:py-8"><Outlet /></main>
+      <CommandPalette open={palette} onClose={() => setPalette(false)} items={paletteItems} quickActions={quickActions} recent={recent}
+        searchSources={searchSources} onSelect={remember} onLogout={handleLogout} />
+      <BackToTop />
       <AssistantLauncher />
       <AssistantPanel />
     </div>

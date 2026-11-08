@@ -15,7 +15,7 @@ export function pageForPath(pathname = '') {
   if (/^\/student\/practice(\/|$)/.test(p)) return 'practice'
   if (/^\/student\/(jobs|saved|companies|applications)(\/|$)/.test(p)) return 'jobs'
   if (/^\/student\/exams(\/|$)/.test(p)) return 'exams'
-  if (/^\/student\/interviews(\/|$)/.test(p)) return 'interviews'
+  if (/^\/student\/(interviews|mock-interview)(\/|$)/.test(p)) return 'interviews'
   return 'other'
 }
 

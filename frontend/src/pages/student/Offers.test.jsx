@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -6,6 +6,7 @@ import StudentOffers from './Offers'
 
 const h = vi.hoisted(() => ({ list: [], responses: [], saved: [], respondFail: null, fileFail: null, toasts: [], certs: [], certsFail: false, created: [], createFail: null, createResult: null }))
 
+vi.mock('../../context/AuthContext', () => ({ useAuth: () => ({ user: { id: 42, email: 'student@college.edu', role: 'STUDENT' } }) }))
 vi.mock('../../context/ToastContext', () => ({ useToast: () => ({ success: (m) => h.toasts.push(['ok', m]), error: (m) => h.toasts.push(['err', m]), info: () => {} }) }))
 vi.mock('../../utils/files', async (orig) => ({ ...(await orig()), saveBlob: (blob, name) => { h.saved.push(name) } }))
 vi.mock('../../services/certificateService', () => ({
@@ -200,6 +201,101 @@ describe('Student offers page', () => {
       await screen.findByText('No offers yet')
       expect(screen.queryByRole('region', { name: 'Offer summary' })).not.toBeInTheDocument()
     })
+  })
+})
+
+describe('Student offers page: compare mode', () => {
+  const two = () => [offer({ id: 1, companyName: 'Acme Corp', packageLpa: 8.5 }), offer({ id: 2, companyName: 'Beta Labs', designation: 'Data Analyst', packageLpa: 11, validUntil: days(2) })]
+  beforeEach(() => {
+    h.list = two(); h.responses.length = 0; h.toasts.length = 0; h.respondFail = null; h.certs = []
+    try { localStorage.clear() } catch { /* ignore */ }
+  })
+
+  it('offers no comparison with a single open offer, and explains how it unlocks', async () => {
+    h.list = [offer()]
+    renderPage()
+    await screen.findByRole('article', { name: 'Offer from Acme Corp' })
+    expect(screen.queryByRole('button', { name: /Compare offers/ })).not.toBeInTheDocument()
+    expect(screen.getByTestId('compare-teaser')).toHaveTextContent(/one open offer/)
+  })
+
+  it('explains the unlock in the empty state too', async () => {
+    h.list = []
+    renderPage()
+    expect(await screen.findByText(/compare them side by side/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Compare offers/ })).not.toBeInTheDocument()
+  })
+
+  it('does not count declined, expired, withdrawn or accepted offers as comparable', async () => {
+    h.list = [offer({ id: 1 }), offer({ id: 2, status: 'DECLINED', allowedActions: [] }), offer({ id: 3, status: 'EXPIRED', allowedActions: [] }),
+      offer({ id: 4, status: 'ACCEPTED', allowedActions: [] }), offer({ id: 5, validUntil: days(-1), allowedActions: [] })]
+    renderPage()
+    await screen.findAllByRole('article')
+    expect(screen.queryByRole('button', { name: /Compare offers/ })).not.toBeInTheDocument()
+  })
+
+  it('opens the comparison, moves focus into it and closes it again, returning focus to the button', async () => {
+    const user = userEvent.setup()
+    renderPage()
+    const toggle = await screen.findByRole('button', { name: 'Compare offers' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await user.click(toggle)
+    expect(screen.getByRole('heading', { name: 'Compare offers' })).toHaveFocus()
+    const button = screen.getByRole('button', { name: 'Hide comparison' })
+    expect(button).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('table')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Close comparison' }))
+    expect(screen.queryByRole('table')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Compare offers' })).toHaveFocus()
+  })
+
+  it('accepts from the comparison through the same confirmation dialog', async () => {
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: 'Compare offers' }))
+    await user.click(screen.getByRole('button', { name: 'Accept the offer from Beta Labs' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Accept this offer?' })
+    expect(within(dialog).getByText(/Data Analyst at Beta Labs, 11 LPA/)).toBeInTheDocument()
+    expect(h.responses).toHaveLength(0)
+    h.list = [two()[0], { ...two()[1], status: 'ACCEPTED', allowedActions: [] }] // what the server returns afterwards
+    await user.click(within(dialog).getByRole('button', { name: 'Accept offer' }))
+    await waitFor(() => expect(h.responses).toEqual([[2, true]]))
+    expect(h.toasts.some(([k, m]) => k === 'ok' && /Congratulations/.test(m))).toBe(true)
+    // only one open offer is left, so the comparison closes by itself
+    await waitFor(() => expect(screen.queryByRole('table')).not.toBeInTheDocument())
+    expect(screen.queryByRole('button', { name: /Compare offers/ })).not.toBeInTheDocument()
+  })
+
+  it('declines from the comparison after the stronger warning, and cancelling sends nothing', async () => {
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: 'Compare offers' }))
+    await user.click(screen.getByRole('button', { name: 'Decline the offer from Acme Corp' }))
+    let dialog = await screen.findByRole('dialog', { name: 'Decline this offer?' })
+    await user.click(within(dialog).getByRole('button', { name: 'Cancel' }))
+    expect(h.responses).toHaveLength(0)
+    await user.click(screen.getByRole('button', { name: 'Decline the offer from Acme Corp' }))
+    dialog = await screen.findByRole('dialog', { name: 'Decline this offer?' })
+    await user.click(within(dialog).getByRole('button', { name: 'Decline offer' }))
+    await waitFor(() => expect(h.responses).toEqual([[1, false]]))
+  })
+
+  it('keeps the offer cards and their own buttons available under the comparison', async () => {
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: 'Compare offers' }))
+    expect(screen.getAllByRole('article')).toHaveLength(2)
+    expect(screen.getAllByRole('button', { name: 'Accept offer' })).toHaveLength(2)
+  })
+
+  it('saves the sliders for this user', async () => {
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: 'Compare offers' }))
+    const slider = screen.getByRole('slider', { name: 'Salary' })
+    fireEvent.change(slider, { target: { value: '5' } }) // user-event cannot drive a range input in jsdom
+    expect(slider).toHaveValue('5')
+    expect(JSON.parse(localStorage.getItem('campushire.offers.compare.42')).weights.salary).toBe(5)
   })
 })
 
