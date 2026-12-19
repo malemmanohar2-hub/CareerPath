@@ -7,7 +7,6 @@ import SelectField from '../../components/SelectField'
 import PasswordChecklist from '../../components/PasswordChecklist'
 import Button from '../../components/Button'
 import Alert from '../../components/Alert'
-import CheckEmail from './CheckEmail'
 import RegisterTabs from './RegisterTabs'
 import { authService } from '../../services/authService'
 import { parseApiError } from '../../services/api'
@@ -23,7 +22,6 @@ export default function RegisterStudent() {
   useDocumentTitle('Student registration')
   const navigate = useNavigate()
   const toast = useToast()
-  const [done, setDone] = useState(null)
   const [error, setError] = useState(null)
   const { register, handleSubmit, watch, setError: setFieldError, formState: { errors, isSubmitting } } = useForm({
     defaultValues: { department: '', academicYear: '' },
@@ -42,10 +40,6 @@ export default function RegisterStudent() {
       const applied = applyFieldErrors(setFieldError, err.fieldErrors, FIELDS)
       if (!applied || err.status !== 400) setError(err.message)
     }
-  }
-
-  if (done) {
-    return <AuthLayout title="Almost there"><CheckEmail email={done.email} message={done.message} /></AuthLayout>
   }
 
   return (

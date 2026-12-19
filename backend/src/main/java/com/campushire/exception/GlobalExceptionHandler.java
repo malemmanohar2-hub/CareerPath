@@ -37,10 +37,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return build(HttpStatus.CONFLICT, "This record already exists or conflicts with existing data.", List.of());
     }
 
-    @ExceptionHandler(java.io.IOException.class)
-    public void handleIo(java.io.IOException ex) {
-        // Client aborted / closed socket (e.g. browser navigation or closed tab); ignore safely
-        log.debug("Client I/O connection closed: {}", ex.getMessage());
+    @ExceptionHandler({
+            org.apache.catalina.connector.ClientAbortException.class,
+            org.springframework.web.context.request.async.AsyncRequestNotUsableException.class
+    })
+    public void handleClientDisconnect(Exception ex) {
+        // Client aborted / closed socket (e.g. browser navigation or closed tab); ignore safely without turning real IOExceptions into 200 OK
+        log.debug("Client connection closed: {}", ex.getMessage());
     }
 
     @ExceptionHandler(Exception.class)

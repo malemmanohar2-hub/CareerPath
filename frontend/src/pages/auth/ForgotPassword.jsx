@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { ArrowLeft, RefreshCw, Mail, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, RefreshCw } from 'lucide-react'
 import AuthLayout from '../../layouts/AuthLayout'
 import TextField from '../../components/TextField'
 import PasswordChecklist from '../../components/PasswordChecklist'

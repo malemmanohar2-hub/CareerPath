@@ -33,6 +33,7 @@ import com.campushire.repository.UserRepository;
 import com.campushire.repository.VerificationTokenRepository;
 import com.campushire.security.JwtService;
 import jakarta.annotation.PostConstruct;
+import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -53,6 +54,7 @@ public class AuthService {
 
     private static final String BAD_CREDENTIALS = "Invalid email or password.";
     private static final String BAD_TOKEN = "This link is invalid or has expired.";
+    private static final SecureRandom OTP_RANDOM = new SecureRandom();
 
     /** Personal mail providers: a recruiter must register with an official company address. */
     private static final Set<String> FREE_MAIL_DOMAINS = Set.of(
@@ -230,6 +232,16 @@ public class AuthService {
             throw ApiException.unauthorized(BAD_CREDENTIALS);
         }
 
+        Instant now = Instant.now();
+
+        // If exactly one account matches, check lockout before verifying password so repeated guesses keep returning 423.
+        if (roleMatched.size() == 1) {
+            User single = roleMatched.get(0);
+            if (single.getLockedUntil() != null && single.getLockedUntil().isAfter(now)) {
+                throw ApiException.locked("Too many failed attempts. Try again in a few minutes.");
+            }
+        }
+
         // When multiple accounts share the same phone number, match by password!
         User user = null;
         for (User candidate : roleMatched) {
@@ -243,7 +255,6 @@ public class AuthService {
             if (roleMatched.size() == 1) {
                 User single = roleMatched.get(0);
                 int failures = single.getFailedLoginCount() + 1;
-                Instant now = Instant.now();
                 if (failures >= props.auth().maxFailedLogins()) {
                     single.setLockedUntil(now.plus(Duration.ofMinutes(props.auth().lockMinutes())));
                     single.setFailedLoginCount(0);
@@ -255,7 +266,6 @@ public class AuthService {
             throw ApiException.unauthorized(BAD_CREDENTIALS);
         }
 
-        Instant now = Instant.now();
         if (user.getLockedUntil() != null && user.getLockedUntil().isAfter(now)) {
             throw ApiException.locked("Too many failed attempts. Try again in a few minutes.");
         }
@@ -373,18 +383,13 @@ public class AuthService {
         }
 
         Duration ttl = Duration.ofMinutes(15);
-        String primaryOtp = null;
 
         for (User user : userList) {
-            // Generate a unique 6-digit OTP per user account to avoid duplicate hash collision
+            // Generate a unique, cryptographically secure 6-digit OTP per account to avoid duplicate hash collision
             String userOtp;
             do {
-                userOtp = String.format(Locale.ROOT, "%06d", java.util.concurrent.ThreadLocalRandom.current().nextInt(1_000_000));
+                userOtp = String.format(Locale.ROOT, "%06d", OTP_RANDOM.nextInt(1_000_000));
             } while (verificationTokens.findByTokenHash(TokenService.hash(userOtp)).isPresent());
-
-            if (primaryOtp == null) {
-                primaryOtp = userOtp;
-            }
 
             TokenService.IssuedToken t = tokens.issueOtp(user.getId(), TokenType.PASSWORD_RESET, userOtp, ttl);
             log.info("=== [CampusHire OTP] Generated Password Reset OTP for user '{}' (id: {}, email: {}) ===",
