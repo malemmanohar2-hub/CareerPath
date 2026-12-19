@@ -1,0 +1,79 @@
+# Render Blueprint for CampusHire (safe to commit: NO secrets are stored here).
+# Render reads this file automatically when you connect the repo via "New > Blueprint".
+# Secrets marked "sync: false" are entered privately in Render's Environment tab during setup.
+
+services:
+  - type: web
+    name: campushire-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    plan: free
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: PORT
+        value: "8085"
+      - key: SERVER_PORT
+        value: "8085"
+      - key: STORAGE_ROOT
+        value: /data/storage
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEMO_DATA
+        value: "false"
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      # Auto-generated securely by Render (never committed to Git)
+      - key: JWT_SECRET
+        generateValue: true
+      # External cloud MySQL (Render does not include managed MySQL)
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: campushire
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_USE_SSL
+        value: "false"
+      # Public URL of your deployed Render frontend (no trailing slash)
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      # First admin account (created automatically if no admin exists yet)
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: Placement Officer
+      # Email / SMTP settings
+      - key: MAIL_HOST
+        value: smtp.gmail.com
+      - key: MAIL_PORT
+        value: "587"
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: MAIL_DEV_CONSOLE
+        value: "false"
+
+  - type: web
+    name: campushire-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
