@@ -9,7 +9,7 @@ const h = vi.hoisted(() => ({ calls: [], impl: async () => ({}) }))
 vi.mock('../../context/AuthContext', () => ({
   useAuth: () => ({ login: (...args) => { h.calls.push(args); return h.impl(...args) } }),
 }))
-vi.mock('../../context/ToastContext', () => ({ useToast: () => ({ success: () => {}, error: () => {} }) }))
+vi.mock('../../context/ToastContext', () => ({ useToast: () => ({ success: () => { }, error: () => { } }) }))
 vi.mock('../../services/authService', () => ({ authService: { resendVerification: async () => ({}) } }))
 
 function setup() {
