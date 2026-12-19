@@ -357,6 +357,10 @@ class AdminAndRecruiterIntegrationTest {
     void cannotApproveACompanyWhoseRecruitersNeverVerifiedTheirEmail() throws Exception {
         Account admin = newAdmin();
         String email = newRecruiterEmail("Unverified Corp " + UUID.randomUUID().toString().substring(0, 5), false);
+        User recUser = users.findByEmailIgnoreCase(email).orElseThrow();
+        recUser.setEmailVerified(false);
+        recUser.setStatus(UserStatus.PENDING_VERIFICATION);
+        users.saveAndFlush(recUser);
         Long rid = recruiterProfiles.findAll().stream().filter(r -> r.getUser().getEmail().equals(email)).findFirst().orElseThrow().getId();
         send(patch("/api/admin/recruiters/" + rid + "/approval"), admin, Map.of("decision", "APPROVE"))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.message", containsString("verified")));

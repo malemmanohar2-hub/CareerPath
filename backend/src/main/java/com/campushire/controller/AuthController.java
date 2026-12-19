@@ -1,14 +1,17 @@
 package com.campushire.controller;
 
 import com.campushire.dto.EmailRequest;
+import com.campushire.dto.ForgotPasswordOtpRequest;
 import com.campushire.dto.LoginRequest;
 import com.campushire.dto.LoginResult;
 import com.campushire.dto.MessageResponse;
 import com.campushire.dto.RecruiterRegistrationRequest;
+import com.campushire.dto.ResetPasswordOtpRequest;
 import com.campushire.dto.ResetPasswordRequest;
 import com.campushire.dto.StudentRegistrationRequest;
 import com.campushire.dto.TokenRequest;
 import com.campushire.dto.UserResponse;
+import com.campushire.dto.VerifyOtpRequest;
 import com.campushire.security.AuthUser;
 import com.campushire.security.CookieService;
 import com.campushire.security.JwtService;
@@ -88,9 +91,24 @@ public class AuthController {
         return auth.forgotPassword(body, req.getRemoteAddr());
     }
 
+    @PostMapping("/forgot-password/otp")
+    public MessageResponse forgotPasswordOtp(@Valid @RequestBody ForgotPasswordOtpRequest body, HttpServletRequest req) {
+        return auth.forgotPasswordOtp(body, req.getRemoteAddr());
+    }
+
+    @PostMapping("/verify-otp")
+    public MessageResponse verifyOtp(@Valid @RequestBody VerifyOtpRequest body) {
+        return auth.verifyOtp(body);
+    }
+
     @PostMapping("/reset-password")
     public MessageResponse resetPassword(@Valid @RequestBody ResetPasswordRequest body, HttpServletRequest req) {
         return auth.resetPassword(body, req.getRemoteAddr());
+    }
+
+    @PostMapping("/reset-password/otp")
+    public MessageResponse resetPasswordOtp(@Valid @RequestBody ResetPasswordOtpRequest body, HttpServletRequest req) {
+        return auth.resetPasswordOtp(body, req.getRemoteAddr());
     }
 
     /** Logged-in users only (and CSRF-protected). Signs out all other devices and keeps this one signed in. */

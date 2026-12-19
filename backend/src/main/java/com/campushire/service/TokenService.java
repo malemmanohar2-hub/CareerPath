@@ -56,4 +56,18 @@ public class TokenService {
         tokens.save(t);
         return new IssuedToken(t.getId(), raw);
     }
+
+    /** Issues a 6-digit OTP token and invalidates any earlier still-open token of the same type for the user. */
+    @Transactional
+    public IssuedToken issueOtp(Long userId, TokenType type, String otp, Duration ttl) {
+        Instant now = Instant.now();
+        tokens.invalidateOpenTokens(userId, type, now);
+        VerificationToken t = new VerificationToken();
+        t.setUserId(userId);
+        t.setType(type);
+        t.setTokenHash(hash(otp));
+        t.setExpiresAt(now.plus(ttl));
+        tokens.save(t);
+        return new IssuedToken(t.getId(), otp);
+    }
 }

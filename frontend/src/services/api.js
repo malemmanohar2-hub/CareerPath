@@ -17,7 +17,17 @@ const api = axios.create({
 
 // Paths where a 401 is a legitimate answer (wrong password...) and must not trigger a refresh.
 // '/public/' is the unauthenticated area (certificate verification): there is no session to refresh, so a 401 or 429 there is final.
-export const NO_REFRESH = ['/auth/login', '/auth/refresh', '/auth/logout', '/auth/me', '/auth/register', '/public/']
+export const NO_REFRESH = [
+  '/auth/login',
+  '/auth/refresh',
+  '/auth/logout',
+  '/auth/me',
+  '/auth/register',
+  '/auth/forgot-password',
+  '/auth/verify-otp',
+  '/auth/reset-password',
+  '/public/',
+]
 
 let refreshing = null
 let onSessionExpired = () => {}

@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class EmailService {
 
     /** Templates that carry tokens or are purely transactional: never mirrored into the notification centre. */
-    private static final Set<String> NO_IN_APP = Set.of("VERIFY_EMAIL", "PASSWORD_RESET");
+    private static final Set<String> NO_IN_APP = Set.of("VERIFY_EMAIL", "PASSWORD_RESET", "PASSWORD_RESET_OTP");
 
     private final EmailLogRepository logs;
     private final ApplicationEventPublisher events;

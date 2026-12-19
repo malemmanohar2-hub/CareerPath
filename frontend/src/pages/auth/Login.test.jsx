@@ -1,4 +1,4 @@
-﻿import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -28,7 +28,7 @@ function setup() {
 const apiError = (status, message) => Object.assign(new Error(message), { response: { status, data: { message } } })
 
 async function fillAndSubmit(user, email = 'asha@college.edu', password = 'Str0ng!Passw0rd') {
-  await user.type(screen.getByLabelText('Email'), email)
+  await user.type(screen.getByLabelText('Email or Mobile Number'), email)
   await user.type(screen.getByLabelText('Password'), password)
   await user.click(screen.getByRole('button', { name: 'Log in' }))
 }
@@ -39,16 +39,25 @@ describe('Login page', () => {
   it('validates required fields before calling the server', async () => {
     const user = setup()
     await user.click(screen.getByRole('button', { name: 'Log in' }))
-    expect(await screen.findByText('Email is required')).toBeInTheDocument()
+    expect(await screen.findByText('Email or mobile number is required')).toBeInTheDocument()
     expect(screen.getByText('Password is required')).toBeInTheDocument()
     expect(h.calls).toHaveLength(0)
   })
 
-  it('rejects a malformed email', async () => {
+  it('rejects a malformed email or invalid mobile number', async () => {
     const user = setup()
     await fillAndSubmit(user, 'not-an-email', 'whatever')
-    expect(await screen.findByText('Enter a valid email address')).toBeInTheDocument()
+    expect(await screen.findByText('Enter a valid 10-digit mobile number or email address')).toBeInTheDocument()
     expect(h.calls).toHaveLength(0)
+  })
+
+  it('allows logging in with a 10-digit mobile number', async () => {
+    h.impl = async () => ({ role: 'STUDENT' })
+    const user = setup()
+    await fillAndSubmit(user, '9876543210')
+    await waitFor(() => expect(h.calls).toHaveLength(1))
+    expect(h.calls[0][0]).toEqual({ email: '9876543210', password: 'Str0ng!Passw0rd', role: 'STUDENT' })
+    expect(await screen.findByText('student home')).toBeInTheDocument()
   })
 
   it('sends the selected role tab with the credentials and redirects by the SERVER role', async () => {

@@ -34,7 +34,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Runs against the campushire_test MySQL database; each test is rolled back. */
+/**
+ * Runs against the campushire_test MySQL database; each test is rolled back.
+ */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
@@ -43,11 +45,16 @@ class AuthControllerIntegrationTest {
 
     private static final String PW = "Str0ng!Passw0rd";
 
-    @Autowired MockMvc mvc;
-    @Autowired ObjectMapper mapper;
-    @Autowired UserRepository users;
-    @Autowired CompanyRepository companies;
-    @Autowired TokenService tokens;
+    @Autowired
+    MockMvc mvc;
+    @Autowired
+    ObjectMapper mapper;
+    @Autowired
+    UserRepository users;
+    @Autowired
+    CompanyRepository companies;
+    @Autowired
+    TokenService tokens;
 
     // ---------------------------------------------------------------- helpers
 
@@ -93,7 +100,10 @@ class AuthControllerIntegrationTest {
         return m;
     }
 
-    /** Registers a student through the API and activates the account directly (email step tested separately). */
+    /**
+     * Registers a student through the API and activates the account directly (email
+     * step tested separately).
+     */
     private String registerActiveStudent() throws Exception {
         String email = uniqueEmail();
         postJson("/api/auth/register/student", studentBody(email, "R" + UUID.randomUUID().toString().substring(0, 8)))
@@ -113,17 +123,19 @@ class AuthControllerIntegrationTest {
         return postJson("/api/auth/login", login(email, PW)).andExpect(status().isOk()).andReturn();
     }
 
-    // ---------------------------------------------------------------- student registration
+    // ---------------------------------------------------------------- student
+    // registration
 
     @Test
-    void studentRegistration_createsPendingUserAndHidesSecrets() throws Exception {
+    void studentRegistration_createsActiveUserAndHidesSecrets() throws Exception {
         String email = uniqueEmail();
         postJson("/api/auth/register/student", studentBody(email, "CS001"))
                 .andExpect(status().isCreated())
                 .andExpect(content().string(not(containsString(PW))));
 
         User u = users.findByEmailIgnoreCase(email).orElseThrow();
-        assertEquals(UserStatus.PENDING_VERIFICATION, u.getStatus());
+        assertEquals(UserStatus.ACTIVE, u.getStatus());
+        assertTrue(u.isEmailVerified());
         assertEquals("STUDENT", u.getRole().getName().name());
         assertTrue(u.getPasswordHash().startsWith("$2"), "password must be BCrypt hashed");
     }
@@ -187,7 +199,8 @@ class AuthControllerIntegrationTest {
                 .andExpect(jsonPath("$.fieldErrors").isNotEmpty());
     }
 
-    // ---------------------------------------------------------------- recruiter registration
+    // ---------------------------------------------------------------- recruiter
+    // registration
 
     @Test
     void recruiterRegistration_createsPendingCompany() throws Exception {
@@ -195,7 +208,8 @@ class AuthControllerIntegrationTest {
         String email = "hr" + UUID.randomUUID().toString().substring(0, 6) + "@acme-corp.com";
         postJson("/api/auth/register/recruiter", recruiterBody(email, company)).andExpect(status().isCreated());
 
-        assertEquals(CompanyStatus.PENDING, companies.findByNameIgnoreCase(company).orElseThrow().getVerificationStatus());
+        assertEquals(CompanyStatus.PENDING,
+                companies.findByNameIgnoreCase(company).orElseThrow().getVerificationStatus());
         assertEquals("RECRUITER", users.findByEmailIgnoreCase(email).orElseThrow().getRole().getName().name());
     }
 
@@ -209,30 +223,37 @@ class AuthControllerIntegrationTest {
     @Test
     void recruiterRegistration_existingCompanyFromOtherDomain_conflict() throws Exception {
         String company = "Globex " + UUID.randomUUID().toString().substring(0, 6);
-        postJson("/api/auth/register/recruiter", recruiterBody("a" + UUID.randomUUID().toString().substring(0, 5) + "@globex.com", company))
+        postJson("/api/auth/register/recruiter",
+                recruiterBody("a" + UUID.randomUUID().toString().substring(0, 5) + "@globex.com", company))
                 .andExpect(status().isCreated());
-        postJson("/api/auth/register/recruiter", recruiterBody("b" + UUID.randomUUID().toString().substring(0, 5) + "@evil-site.com", company))
+        postJson("/api/auth/register/recruiter",
+                recruiterBody("b" + UUID.randomUUID().toString().substring(0, 5) + "@evil-site.com", company))
                 .andExpect(status().isConflict());
     }
 
     @Test
     void recruiterRegistration_existingCompanySameDomain_joinsCompany() throws Exception {
         String company = "Initech " + UUID.randomUUID().toString().substring(0, 6);
-        postJson("/api/auth/register/recruiter", recruiterBody("a" + UUID.randomUUID().toString().substring(0, 5) + "@initech.com", company))
+        postJson("/api/auth/register/recruiter",
+                recruiterBody("a" + UUID.randomUUID().toString().substring(0, 5) + "@initech.com", company))
                 .andExpect(status().isCreated());
-        postJson("/api/auth/register/recruiter", recruiterBody("b" + UUID.randomUUID().toString().substring(0, 5) + "@initech.com", company))
+        postJson("/api/auth/register/recruiter",
+                recruiterBody("b" + UUID.randomUUID().toString().substring(0, 5) + "@initech.com", company))
                 .andExpect(status().isCreated());
     }
 
-    // ---------------------------------------------------------------- email verification
+    // ---------------------------------------------------------------- email
+    // verification
 
     @Test
-    void login_beforeEmailVerification_forbidden() throws Exception {
+    void login_afterRegistration_succeedsImmediately_byEmailAndPhone() throws Exception {
         String email = uniqueEmail();
-        postJson("/api/auth/register/student", studentBody(email, "CS010")).andExpect(status().isCreated());
-        postJson("/api/auth/login", login(email, PW))
-                .andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.message").value(containsString("verify your email")));
+        Map<String, Object> body = studentBody(email, "CS010");
+        String uniquePhone = "98" + String.format("%08d", Math.abs(email.hashCode()) % 100_000_000);
+        body.put("phone", uniquePhone);
+        postJson("/api/auth/register/student", body).andExpect(status().isCreated());
+        postJson("/api/auth/login", login(email, PW)).andExpect(status().isOk());
+        postJson("/api/auth/login", login(uniquePhone, PW)).andExpect(status().isOk());
     }
 
     @Test
@@ -276,14 +297,16 @@ class AuthControllerIntegrationTest {
         postJson("/api/auth/verify-email", Map.of("token", raw)).andExpect(status().isBadRequest());
     }
 
-    // ---------------------------------------------------------------- login & session
+    // ---------------------------------------------------------------- login &
+    // session
 
     @Test
     void login_success_setsHttpOnlyStrictCookies_andReturnsSafeUser() throws Exception {
         String email = registerActiveStudent();
         MvcResult res = loginOk(email);
 
-        // the XSRF-TOKEN cookie is intentionally readable by JS; only the auth cookies must be HttpOnly
+        // the XSRF-TOKEN cookie is intentionally readable by JS; only the auth cookies
+        // must be HttpOnly
         var all = res.getResponse().getHeaders("Set-Cookie");
         var cookies = all.stream().filter(c -> c.startsWith("ch_access") || c.startsWith("ch_refresh")).toList();
         assertEquals(2, cookies.size());
@@ -391,7 +414,8 @@ class AuthControllerIntegrationTest {
         mvc.perform(get("/api/auth/me").cookie(access)).andExpect(status().isUnauthorized());
     }
 
-    // ---------------------------------------------------------------- authorization
+    // ----------------------------------------------------------------
+    // authorization
 
     @Test
     void studentCannotReachAdminOrRecruiterAreas() throws Exception {
@@ -407,7 +431,8 @@ class AuthControllerIntegrationTest {
         mvc.perform(get("/api/students/me")).andExpect(status().isUnauthorized());
     }
 
-    // ---------------------------------------------------------------- refresh / logout / csrf
+    // ---------------------------------------------------------------- refresh /
+    // logout / csrf
 
     @Test
     void refresh_rotatesToken_andReuseOfOldTokenRevokesEverySession() throws Exception {
@@ -447,7 +472,8 @@ class AuthControllerIntegrationTest {
         mvc.perform(post("/api/auth/logout")).andExpect(status().isForbidden());
     }
 
-    // ---------------------------------------------------------------- password reset
+    // ---------------------------------------------------------------- password
+    // reset
 
     @Test
     void forgotPassword_answersTheSameForKnownAndUnknownEmails() throws Exception {
@@ -493,6 +519,33 @@ class AuthControllerIntegrationTest {
         String raw = tokens.issue(u.getId(), TokenType.EMAIL_VERIFY, Duration.ofMinutes(30)).raw();
         postJson("/api/auth/reset-password", Map.of("token", raw, "password", PW, "confirmPassword", PW))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void otpPasswordReset_flow_hidesOtpFromResponse_verifiesAndResetsPassword() throws Exception {
+        String email = registerActiveStudent();
+        User u = users.findByEmailIgnoreCase(email).orElseThrow();
+
+        String otpRes = postJson("/api/auth/forgot-password/otp", Map.of("identifier", email))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        assertTrue(!otpRes.matches(".*\\b\\d{6}\\b.*"), "OTP must never be leaked in API response");
+
+        // Issue a known OTP via TokenService and verify multi-step verify -> reset
+        String knownOtp = "654321";
+        tokens.issueOtp(u.getId(), TokenType.PASSWORD_RESET, knownOtp, Duration.ofMinutes(10));
+
+        postJson("/api/auth/verify-otp", Map.of("identifier", email, "otp", "000000"))
+                .andExpect(status().isBadRequest());
+        postJson("/api/auth/verify-otp", Map.of("identifier", email, "otp", knownOtp))
+                .andExpect(status().isOk());
+
+        String newPw = "N3w!Otp#Passw0rd";
+        postJson("/api/auth/reset-password/otp",
+                Map.of("identifier", email, "otp", knownOtp, "password", newPw, "confirmPassword", newPw))
+                .andExpect(status().isOk());
+
+        postJson("/api/auth/login", login(email, newPw)).andExpect(status().isOk());
     }
 
     // ---------------------------------------------------------------- misc

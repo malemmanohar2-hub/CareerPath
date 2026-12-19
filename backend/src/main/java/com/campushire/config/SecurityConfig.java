@@ -36,7 +36,10 @@ public class SecurityConfig {
     /** Public POST endpoints. Everything else that changes state must carry the CSRF header. */
     private static final String[] PUBLIC_POSTS = {
             "/api/auth/register/**", "/api/auth/login", "/api/auth/verify-email",
-            "/api/auth/resend-verification", "/api/auth/forgot-password", "/api/auth/reset-password"
+            "/api/auth/resend-verification",
+            "/api/auth/forgot-password", "/api/auth/forgot-password/**",
+            "/api/auth/verify-otp",
+            "/api/auth/reset-password", "/api/auth/reset-password/**"
     };
 
     @Bean
@@ -54,14 +57,16 @@ public class SecurityConfig {
         var jwtFilter = new JwtAuthenticationFilter(jwtService, users);
         var rateLimitFilter = new RateLimitFilter(props.auth().rateLimitPerMinute(), mapper);
 
+        var publicPostMatchers = java.util.Arrays.stream(PUBLIC_POSTS)
+                .map(p -> AntPathRequestMatcher.antMatcher(HttpMethod.POST, p))
+                .toArray(AntPathRequestMatcher[]::new);
+
         http
             .cors(cors -> cors.configurationSource(corsSource(props)))
             .csrf(csrf -> csrf
                 .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                 .csrfTokenRequestHandler(csrfHandler)
-                .ignoringRequestMatchers(java.util.Arrays.stream(PUBLIC_POSTS)
-                        .map(p -> new AntPathRequestMatcher(p, "POST"))
-                        .toArray(AntPathRequestMatcher[]::new)))
+                .ignoringRequestMatchers(publicPostMatchers))
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .httpBasic(AbstractHttpConfigurer::disable)
             .formLogin(AbstractHttpConfigurer::disable)
@@ -73,7 +78,7 @@ public class SecurityConfig {
                         org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER)))
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers(HttpMethod.POST, PUBLIC_POSTS).permitAll()
+                .requestMatchers(publicPostMatchers).permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/refresh", "/api/auth/logout").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/auth/csrf", "/api/auth/session", "/actuator/health", "/api/public/settings").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/public/verify/*").permitAll()

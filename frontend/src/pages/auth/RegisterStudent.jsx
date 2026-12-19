@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import AuthLayout from '../../layouts/AuthLayout'
 import TextField from '../../components/TextField'
@@ -11,6 +11,7 @@ import CheckEmail from './CheckEmail'
 import RegisterTabs from './RegisterTabs'
 import { authService } from '../../services/authService'
 import { parseApiError } from '../../services/api'
+import { useToast } from '../../context/ToastContext'
 import { applyFieldErrors, EMAIL_PATTERN, PHONE_PATTERN, NO_HTML } from '../../utils/forms'
 import { passwordValidate } from '../../utils/password'
 import { ACADEMIC_YEARS, DEPARTMENTS } from '../../utils/constants'
@@ -20,6 +21,8 @@ const FIELDS = ['fullName', 'email', 'rollNumber', 'collegeName', 'department', 
 
 export default function RegisterStudent() {
   useDocumentTitle('Student registration')
+  const navigate = useNavigate()
+  const toast = useToast()
   const [done, setDone] = useState(null)
   const [error, setError] = useState(null)
   const { register, handleSubmit, watch, setError: setFieldError, formState: { errors, isSubmitting } } = useForm({
@@ -32,7 +35,8 @@ export default function RegisterStudent() {
     try {
       const payload = { ...data, email: data.email.trim(), academicYear: Number(data.academicYear) }
       const res = await authService.registerStudent(payload)
-      setDone({ email: payload.email, message: res.message })
+      toast.success(res.message || 'Registration successful! Please log in.')
+      navigate('/login')
     } catch (e) {
       const err = parseApiError(e)
       const applied = applyFieldErrors(setFieldError, err.fieldErrors, FIELDS)

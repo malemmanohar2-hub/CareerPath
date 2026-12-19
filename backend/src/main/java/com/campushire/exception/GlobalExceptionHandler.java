@@ -37,6 +37,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return build(HttpStatus.CONFLICT, "This record already exists or conflicts with existing data.", List.of());
     }
 
+    @ExceptionHandler(java.io.IOException.class)
+    public void handleIo(java.io.IOException ex) {
+        // Client aborted / closed socket (e.g. browser navigation or closed tab); ignore safely
+        log.debug("Client I/O connection closed: {}", ex.getMessage());
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleOther(Exception ex) {
         log.error("Unhandled exception", ex);

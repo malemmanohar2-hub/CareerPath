@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { Building2, GraduationCap, ShieldCheck } from 'lucide-react'
@@ -33,6 +33,19 @@ export default function Login() {
   const { register, handleSubmit, getValues, formState: { errors, isSubmitting } } = useForm({
     defaultValues: { email: '', password: '' },
   })
+
+  const validateIdentifier = (val) => {
+    if (!val || !val.trim()) return 'Email or mobile number is required'
+    const trimmed = val.trim()
+    if (trimmed.includes('@')) {
+      return EMAIL_PATTERN.value.test(trimmed) || 'Enter a valid email address'
+    }
+    const digits = trimmed.replace(/[^0-9]/g, '')
+    if (digits.length < 7 || digits.length > 15) {
+      return 'Enter a valid 10-digit mobile number or email address'
+    }
+    return true
+  }
 
   const onSubmit = async ({ email, password }) => {
     setError(null)
@@ -93,12 +106,12 @@ export default function Login() {
           </Alert>
         )}
         <TextField
-          label="Email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@college.edu"
+          label="Email or Mobile Number"
+          type="text"
+          autoComplete="username"
+          placeholder="you@college.edu or 9876543210"
           error={errors.email?.message}
-          {...register('email', { required: 'Email is required', pattern: EMAIL_PATTERN })}
+          {...register('email', { required: 'Email or mobile number is required', validate: validateIdentifier })}
         />
         <TextField
           label="Password"

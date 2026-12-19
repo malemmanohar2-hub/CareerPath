@@ -1,4 +1,4 @@
-﻿spring:
+spring:
   application:
     name: campushire
   datasource:
@@ -30,6 +30,8 @@
     properties:
       mail.smtp.auth: true
       mail.smtp.starttls.enable: true
+      mail.smtp.ssl.trust: "*"
+      mail.smtp.ssl.protocols: "TLSv1.2 TLSv1.3"
 
 server:
   port: ${SERVER_PORT:8085}       # 8085 chosen to avoid clashing with other local projects

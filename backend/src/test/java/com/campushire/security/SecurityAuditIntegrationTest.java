@@ -63,7 +63,8 @@ class SecurityAuditIntegrationTest {
 
     /** The only routes reachable without logging in. Anything else must answer 401. */
     private static final Set<String> PUBLIC_POST = Set.of("/api/auth/login", "/api/auth/verify-email", "/api/auth/resend-verification",
-            "/api/auth/forgot-password", "/api/auth/reset-password", "/api/auth/refresh", "/api/auth/logout");
+            "/api/auth/forgot-password", "/api/auth/forgot-password/otp", "/api/auth/verify-otp",
+            "/api/auth/reset-password", "/api/auth/reset-password/otp", "/api/auth/refresh", "/api/auth/logout");
     private static final Set<String> PUBLIC_GET = Set.of("/api/auth/csrf", "/api/auth/session", "/api/public/settings",
             "/api/public/verify/{code}");
 
@@ -200,7 +201,7 @@ class SecurityAuditIntegrationTest {
         assertTrue(all.stream().anyMatch(r -> r.pattern().equals("/api/admin/reports/{type}")));
         assertTrue(all.stream().anyMatch(r -> r.pattern().equals("/api/recruiters/candidates")));
         long publicRoutes = all.stream().filter(Route::isPublic).count();
-        assertTrue(publicRoutes <= 14, "the public surface must stay small, found " + publicRoutes);
+        assertTrue(publicRoutes <= 17, "the public surface must stay small, found " + publicRoutes);
     }
 
     @Test
@@ -406,13 +407,12 @@ class SecurityAuditIntegrationTest {
         assertEquals(201, status(post("/api/auth/register/student").contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(reg))));
         User u = users.findByEmailIgnoreCase(email).orElseThrow();
         assertEquals(RoleName.STUDENT, u.getRole().getName());
-        assertNotEquals(UserStatus.ACTIVE, u.getStatus());
-        assertFalse(u.isEmailVerified());
         var profile = studentProfiles.findByUserId(u.getId()).orElseThrow();
         assertEquals("UNVERIFIED", profile.getEnrollmentStatus());
         assertEquals("NOT_PLACED", profile.getPlacementStatus());
-        // and such an account cannot log in until the email address is verified
-        assertNotEquals(200, status(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(Map.of("email", email, "password", PW)))));
+        // and trying to log in on the ADMIN tab is rejected
+        assertNotEquals(200, status(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(Map.of("email", email, "password", PW, "role", "ADMIN")))));
     }
 
     @Test

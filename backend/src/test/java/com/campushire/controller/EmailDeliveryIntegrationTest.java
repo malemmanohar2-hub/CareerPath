@@ -257,11 +257,12 @@ class EmailDeliveryIntegrationTest {
         registered.setEmailVerified(true);
         users.saveAndFlush(registered);
         json(post("/api/auth/forgot-password"), Map.of("email", email)).andExpect(status().isOk());
+        json(post("/api/auth/forgot-password/otp"), Map.of("identifier", email)).andExpect(status().isOk());
 
         var mine = logs.findAll().stream().filter(l -> email.equals(l.getToAddress())).toList();
-        assertTrue(mine.stream().anyMatch(l -> "VERIFY_EMAIL".equals(l.getTemplate())));
         assertTrue(mine.stream().anyMatch(l -> "PASSWORD_RESET".equals(l.getTemplate())));
-        mine.forEach(l -> assertNull(l.getBody(), l.getTemplate() + " carries a one-time link, so its text must not be stored"));
+        assertTrue(mine.stream().anyMatch(l -> "PASSWORD_RESET_OTP".equals(l.getTemplate())));
+        mine.forEach(l -> assertNull(l.getBody(), l.getTemplate() + " carries a one-time secret, so its text must not be stored"));
         mine.forEach(l -> assertNull(l.getLink()));
     }
 

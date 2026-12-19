@@ -3,7 +3,17 @@
 param([Parameter(ValueFromRemainingArguments = $true)] [string[]] $MvnArgs)
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
+$localJdk = Join-Path $here '..\.tools\jdk-21'
+if (Test-Path $localJdk) {
+    $env:JAVA_HOME = (Resolve-Path $localJdk).Path
+} elseif (-not $env:JAVA_HOME -or -not (Test-Path $env:JAVA_HOME)) {
+    if (Test-Path 'C:\Program Files\Java\jdk-21') {
+        $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
+    } else {
+        $found = Get-ChildItem 'C:\Program Files\Java\jdk*' -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($found) { $env:JAVA_HOME = $found.FullName }
+    }
+}
 $mvn = Join-Path $here '..\.tools\apache-maven-3.9.9\bin\mvn.cmd'
 
 $envFile = Join-Path $here '.env'

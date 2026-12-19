@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import AuthLayout from '../../layouts/AuthLayout'
 import TextField from '../../components/TextField'
@@ -10,6 +10,7 @@ import CheckEmail from './CheckEmail'
 import RegisterTabs from './RegisterTabs'
 import { authService } from '../../services/authService'
 import { parseApiError } from '../../services/api'
+import { useToast } from '../../context/ToastContext'
 import { applyFieldErrors, EMAIL_PATTERN, PHONE_PATTERN, NO_HTML } from '../../utils/forms'
 import { passwordValidate } from '../../utils/password'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
@@ -18,6 +19,8 @@ const FIELDS = ['fullName', 'companyName', 'designation', 'email', 'companyWebsi
 
 export default function RegisterRecruiter() {
   useDocumentTitle('Recruiter registration')
+  const navigate = useNavigate()
+  const toast = useToast()
   const [done, setDone] = useState(null)
   const [error, setError] = useState(null)
   const { register, handleSubmit, watch, setError: setFieldError, formState: { errors, isSubmitting } } = useForm()
@@ -28,7 +31,8 @@ export default function RegisterRecruiter() {
     try {
       const payload = { ...data, email: data.email.trim(), companyWebsite: data.companyWebsite.trim() }
       const res = await authService.registerRecruiter(payload)
-      setDone({ email: payload.email, message: res.message })
+      toast.success(res.message || 'Registration successful! Please log in.')
+      navigate('/login')
     } catch (e) {
       const err = parseApiError(e)
       const applied = applyFieldErrors(setFieldError, err.fieldErrors, FIELDS)

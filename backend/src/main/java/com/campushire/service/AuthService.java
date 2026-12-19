@@ -2,13 +2,16 @@ package com.campushire.service;
 
 import com.campushire.config.AppProperties;
 import com.campushire.dto.EmailRequest;
+import com.campushire.dto.ForgotPasswordOtpRequest;
 import com.campushire.dto.LoginRequest;
 import com.campushire.dto.LoginResult;
 import com.campushire.dto.MessageResponse;
 import com.campushire.dto.RecruiterRegistrationRequest;
+import com.campushire.dto.ResetPasswordOtpRequest;
 import com.campushire.dto.ResetPasswordRequest;
 import com.campushire.dto.StudentRegistrationRequest;
 import com.campushire.dto.UserResponse;
+import com.campushire.dto.VerifyOtpRequest;
 import com.campushire.entity.Company;
 import com.campushire.entity.RecruiterProfile;
 import com.campushire.entity.RefreshToken;
@@ -32,16 +35,20 @@ import com.campushire.security.JwtService;
 import jakarta.annotation.PostConstruct;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class AuthService {
 
     private static final String BAD_CREDENTIALS = "Invalid email or password.";
@@ -104,9 +111,9 @@ public class AuthService {
         profile.setAcademicYear(r.academicYear());
         students.save(profile);
 
-        sendVerificationEmail(user);
+        // Email verification bypassed: auto-activate new student
         audit.log(user.getId(), "STUDENT_REGISTERED", "USER", user.getId(), ip);
-        return new MessageResponse("Registration successful. Please check your email to verify your account.");
+        return new MessageResponse("Registration successful. Please log in.");
     }
 
     @Transactional
@@ -152,7 +159,7 @@ public class AuthService {
         profile.setDesignation(r.designation().trim());
         recruiters.save(profile);
 
-        sendVerificationEmail(user);
+        // Email verification bypassed: auto-activate new recruiter
         audit.log(user.getId(), "RECRUITER_REGISTERED", "USER", user.getId(), ip);
         for (User admin : users.findByRole_NameAndStatus(RoleName.ADMIN, UserStatus.ACTIVE)) {
             email.queue(admin, "NEW_COMPANY_REGISTRATION", "CampusHire: new company registration - " + companyName,
@@ -160,7 +167,7 @@ public class AuthService {
                             + companyName + "\" (" + mail + "). Open Recruiter Verification in CampusHire to review it.\n\n"
                             + "Regards,\nCampusHire", "newco:" + user.getId());
         }
-        return new MessageResponse("Registration successful. Verify your email; the placement office will then "
+        return new MessageResponse("Registration successful. Please log in; the placement office will "
                 + "review your company before you can post jobs.");
     }
 
@@ -207,9 +214,44 @@ public class AuthService {
     /** noRollbackFor: the failed-attempt counter must be saved even though we throw. */
     @Transactional(noRollbackFor = ApiException.class)
     public LoginResult login(LoginRequest r, String ip, String userAgent) {
-        User user = users.findByEmailIgnoreCase(normalizeEmail(r.email())).orElse(null);
-        if (user == null) {
+        List<User> candidates = findUsersByIdentifier(r.email());
+        if (candidates.isEmpty()) {
             encoder.matches(r.password(), dummyHash);
+            throw ApiException.unauthorized(BAD_CREDENTIALS);
+        }
+
+        // Filter by role tab if role was provided
+        List<User> roleMatched = candidates.stream()
+                .filter(u -> r.role() == null || u.getRole().getName() == r.role())
+                .toList();
+
+        if (roleMatched.isEmpty()) {
+            encoder.matches(r.password(), dummyHash);
+            throw ApiException.unauthorized(BAD_CREDENTIALS);
+        }
+
+        // When multiple accounts share the same phone number, match by password!
+        User user = null;
+        for (User candidate : roleMatched) {
+            if (encoder.matches(r.password(), candidate.getPasswordHash())) {
+                user = candidate;
+                break;
+            }
+        }
+
+        if (user == null) {
+            if (roleMatched.size() == 1) {
+                User single = roleMatched.get(0);
+                int failures = single.getFailedLoginCount() + 1;
+                Instant now = Instant.now();
+                if (failures >= props.auth().maxFailedLogins()) {
+                    single.setLockedUntil(now.plus(Duration.ofMinutes(props.auth().lockMinutes())));
+                    single.setFailedLoginCount(0);
+                    audit.log(single.getId(), "ACCOUNT_LOCKED", "USER", single.getId(), ip);
+                } else {
+                    single.setFailedLoginCount(failures);
+                }
+            }
             throw ApiException.unauthorized(BAD_CREDENTIALS);
         }
 
@@ -218,25 +260,11 @@ public class AuthService {
             throw ApiException.locked("Too many failed attempts. Try again in a few minutes.");
         }
 
-        if (!encoder.matches(r.password(), user.getPasswordHash())) {
-            int failures = user.getFailedLoginCount() + 1;
-            if (failures >= props.auth().maxFailedLogins()) {
-                user.setLockedUntil(now.plus(Duration.ofMinutes(props.auth().lockMinutes())));
-                user.setFailedLoginCount(0);
-                audit.log(user.getId(), "ACCOUNT_LOCKED", "USER", user.getId(), ip);
-            } else {
-                user.setFailedLoginCount(failures);
-            }
-            throw ApiException.unauthorized(BAD_CREDENTIALS);
-        }
-
-        // Role tab mismatch looks identical to a wrong password so roles cannot be probed.
-        if (r.role() != null && r.role() != user.getRole().getName()) {
-            throw ApiException.unauthorized(BAD_CREDENTIALS);
+        if (user.getStatus() == UserStatus.PENDING_VERIFICATION) {
+            user.setStatus(UserStatus.ACTIVE);
+            user.setEmailVerified(true);
         }
         switch (user.getStatus()) {
-            case PENDING_VERIFICATION ->
-                    throw ApiException.forbidden("Please verify your email before logging in.");
             case SUSPENDED ->
                     throw ApiException.forbidden("This account has been suspended. Contact the placement office.");
             case DELETED -> throw ApiException.unauthorized(BAD_CREDENTIALS);
@@ -335,6 +363,122 @@ public class AuthService {
         return new MessageResponse("Your password has been reset. Please log in.");
     }
 
+    @Transactional
+    public MessageResponse forgotPasswordOtp(ForgotPasswordOtpRequest r, String ip) {
+        List<User> userList = findUsersByIdentifier(r.identifier()).stream()
+                .filter(u -> u.getStatus() == UserStatus.ACTIVE || u.getStatus() == UserStatus.PENDING_VERIFICATION)
+                .toList();
+        if (userList.isEmpty()) {
+            return new MessageResponse("If an active account exists with that phone number or email, an OTP has been sent.");
+        }
+
+        Duration ttl = Duration.ofMinutes(15);
+        String primaryOtp = null;
+
+        for (User user : userList) {
+            // Generate a unique 6-digit OTP per user account to avoid duplicate hash collision
+            String userOtp;
+            do {
+                userOtp = String.format(Locale.ROOT, "%06d", java.util.concurrent.ThreadLocalRandom.current().nextInt(1_000_000));
+            } while (verificationTokens.findByTokenHash(TokenService.hash(userOtp)).isPresent());
+
+            if (primaryOtp == null) {
+                primaryOtp = userOtp;
+            }
+
+            TokenService.IssuedToken t = tokens.issueOtp(user.getId(), TokenType.PASSWORD_RESET, userOtp, ttl);
+            log.info("=== [CampusHire OTP] Generated Password Reset OTP for user '{}' (id: {}, email: {}) ===",
+                    user.getFullName(), user.getId(), user.getEmail());
+
+            // Queue real-time email
+            email.queue(user, "PASSWORD_RESET_OTP", "CampusHire: Password Reset OTP",
+                    "Dear " + user.getFullName() + ",\n\n"
+                            + "Your OTP to reset your CampusHire account password is:\n\n"
+                            + "    " + userOtp + "\n\n"
+                            + "This OTP is valid for 15 minutes. If you did not request this, please ignore this email.\n\n"
+                            + "Regards,\nCampusHire Placement Team",
+                    "otp:" + t.id());
+
+            audit.log(user.getId(), "PASSWORD_RESET_OTP_REQUESTED", "USER", user.getId(), ip);
+        }
+
+        User primary = userList.get(0);
+        String targetMask = maskEmail(primary.getEmail());
+
+        return new MessageResponse("A 6-digit verification OTP has been sent to your registered email address (" + targetMask + "). Please check your inbox (and Spam folder).");
+    }
+
+    @Transactional(readOnly = true)
+    public MessageResponse verifyOtp(VerifyOtpRequest r) {
+        List<User> userList = findUsersByIdentifier(r.identifier());
+        if (userList.isEmpty()) {
+            throw ApiException.badRequest("Invalid request or OTP.", "otp");
+        }
+
+        String hash = TokenService.hash(r.otp().trim());
+        Instant now = Instant.now();
+
+        boolean valid = false;
+        for (User user : userList) {
+            Optional<VerificationToken> opt = verificationTokens.findByTokenHash(hash)
+                    .filter(t -> t.getType() == TokenType.PASSWORD_RESET)
+                    .filter(t -> t.getUserId().equals(user.getId()))
+                    .filter(t -> t.getUsedAt() == null && t.getExpiresAt().isAfter(now));
+            if (opt.isPresent()) {
+                valid = true;
+                break;
+            }
+        }
+
+        if (!valid) {
+            throw ApiException.badRequest("Invalid or expired OTP. Please check your email and try again.", "otp");
+        }
+
+        return new MessageResponse("OTP verified successfully. You can now set your new password.");
+    }
+
+    @Transactional
+    public MessageResponse resetPasswordOtp(ResetPasswordOtpRequest r, String ip) {
+        requirePasswordsMatch(r.password(), r.confirmPassword());
+        List<User> userList = findUsersByIdentifier(r.identifier());
+        if (userList.isEmpty()) {
+            throw ApiException.badRequest("Invalid request or OTP.", "otp");
+        }
+
+        String hash = TokenService.hash(r.otp().trim());
+        Instant now = Instant.now();
+
+        VerificationToken validToken = null;
+        User matchedUser = null;
+        for (User user : userList) {
+            Optional<VerificationToken> opt = verificationTokens.findByTokenHash(hash)
+                    .filter(t -> t.getType() == TokenType.PASSWORD_RESET)
+                    .filter(t -> t.getUserId().equals(user.getId()))
+                    .filter(t -> t.getUsedAt() == null && t.getExpiresAt().isAfter(now));
+            if (opt.isPresent()) {
+                validToken = opt.get();
+                matchedUser = user;
+                break;
+            }
+        }
+
+        if (validToken == null || matchedUser == null) {
+            throw ApiException.badRequest("Invalid or expired OTP. Please request a new one.", "otp");
+        }
+
+        validToken.setUsedAt(now);
+        String encoded = encoder.encode(r.password());
+
+        // Update password for the matched user account
+        matchedUser.setPasswordHash(encoded);
+        matchedUser.setFailedLoginCount(0);
+        matchedUser.setLockedUntil(null);
+        refreshTokens.revokeAllForUser(matchedUser.getId(), now);
+        audit.log(matchedUser.getId(), "PASSWORD_RESET_OTP_SUCCESS", "USER", matchedUser.getId(), ip);
+
+        return new MessageResponse("Your password has been changed successfully. Please log in.");
+    }
+
     /** Verifies the current password, sets the new one, signs out every device and re-issues this device's session. */
     @Transactional
     public LoginResult changePassword(Long userId, String currentPassword, String newPassword, String confirm,
@@ -384,7 +528,8 @@ public class AuthService {
         user.setFullName(fullName.trim());
         user.setPhone(phone == null ? null : phone.trim());
         user.setPasswordHash(encoder.encode(rawPassword));
-        user.setStatus(UserStatus.PENDING_VERIFICATION);
+        user.setStatus(UserStatus.ACTIVE);
+        user.setEmailVerified(true);
         return user;
     }
 
@@ -411,6 +556,45 @@ public class AuthService {
         if (!password.equals(confirm)) {
             throw ApiException.badRequest("Passwords do not match.", "confirmPassword");
         }
+    }
+
+    public List<User> findUsersByIdentifier(String identifier) {
+        if (identifier == null || identifier.isBlank()) {
+            return List.of();
+        }
+        String clean = identifier.trim();
+        if (clean.contains("@")) {
+            return users.findByEmailIgnoreCase(normalizeEmail(clean))
+                    .map(List::of)
+                    .orElseGet(List::of);
+        }
+        String digits = clean.replaceAll("[^0-9]", "");
+        if (!digits.isBlank()) {
+            String searchDigits = digits.length() >= 10 ? digits.substring(digits.length() - 10) : digits;
+            List<User> matched = users.findByPhoneDigits(searchDigits);
+            if (!matched.isEmpty()) {
+                return matched;
+            }
+        }
+        return users.findByPhone(clean).map(List::of).orElseGet(List::of);
+    }
+
+    public User findUserByIdentifier(String identifier) {
+        List<User> list = findUsersByIdentifier(identifier);
+        return list.isEmpty() ? null : list.get(0);
+    }
+
+    private static String maskPhone(String phone) {
+        if (phone == null || phone.length() < 4) return phone;
+        String digits = phone.replaceAll("[^0-9]", "");
+        if (digits.length() <= 4) return phone;
+        return digits.substring(0, 2) + "******" + digits.substring(digits.length() - 2);
+    }
+
+    private static String maskEmail(String email) {
+        int at = email.indexOf('@');
+        if (at <= 2) return email;
+        return email.substring(0, 2) + "***" + email.substring(at);
     }
 
     private static String normalizeEmail(String email) {
